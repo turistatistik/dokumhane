@@ -1,0 +1,1001 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dökümhane</title><style>:root{--ink:#13211f;--wall:#17343b;--wall2:#214751;--wall3:#2d5a65;--steel:#dfe8e6;--white:#fbfdfc;--hotb:#e4502b;--hotd:#a93415;--yel:#f2bf3b;--slip:#ffe794;--ok:#2f8f5b;--bad:#c4321c;--txt2:#40534f;--batch:#8a9a9d;--hot:#4a5256;--liq:#6fb6c9;--fill:.8}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{font:500 17px/1.45 "Avenir Next","Avenir","Segoe UI",system-ui,sans-serif;background:var(--wall);color:var(--ink);overflow:hidden;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:left}
+:focus-visible{outline:4px solid #7fd6ff;outline-offset:2px}
+h1,h2,h3{line-height:1.15;font-weight:800;text-wrap:balance}
+.btn{background:var(--hotb);color:#fff;font-weight:800;padding:11px 22px;border:3px solid var(--ink);border-radius:10px;box-shadow:0 5px 0 var(--ink);text-align:center;transition:transform .08s,box-shadow .08s}
+.btn:hover{background:#f0623c}.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}
+.btn.y{background:var(--yel);color:var(--ink)}.btn.w{background:var(--white);color:var(--ink)}.btn.s{padding:6px 14px;font-size:15px;box-shadow:0 3px 0 var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+/* üst çubuk */
+#top{display:flex;align-items:center;gap:10px;padding:9px 18px;background:var(--ink);color:#fff;flex:none}
+#top b{font-weight:800}.logo{font-size:20px;font-weight:800;margin-right:auto;padding:2px 4px;color:#fff}
+.stat{padding:3px 12px;border-radius:8px;background:#253a38;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat.money{color:#ffd970}
+#top .btn{border-color:#000}
+#main{flex:1;min-height:0;display:flex;position:relative}
+.scroll{overflow:auto;-webkit-overflow-scrolling:touch}
+/* menü */
+.menu{flex:1;padding:26px max(26px,calc((100vw - 1240px)/2)) 40px;color:#fff}
+.hero{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;margin-bottom:22px}
+.hero h1{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.02em}.hero p{max-width:56ch;margin-top:10px;color:#d3e2e2;font-size:18px}
+.hero .acts{display:flex;flex-direction:column;gap:14px;min-width:270px}
+.shelf{margin-top:20px}.shelf header{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.shelf h2{font-size:22px}.shelf header span{color:#bcd0d1;flex:1}
+.plank{display:flex;flex-wrap:wrap;gap:6px 14px;padding:14px 16px 6px;background:var(--wall2);border-radius:10px 10px 0 0;border-bottom:12px solid #9a7a4f;box-shadow:0 5px 0 #6f5736}
+.item{width:132px;padding:8px 6px 8px;border-radius:10px;text-align:center;color:#fff;font-weight:700;font-size:15px;line-height:1.2}
+.item:hover{background:var(--wall3)}.item .prod{width:78px;height:78px;display:block;margin:0 auto 6px}
+.item.new .prod{filter:brightness(0) opacity(.42)}
+.item small{display:block;font-size:15px;color:var(--yel);letter-spacing:1px}.item.new small{color:#bcd0d1;letter-spacing:0;font-weight:600;font-size:13px}
+.weak{margin-top:26px;background:var(--steel);color:var(--ink);border-radius:10px;padding:16px 20px;border:3px solid var(--ink)}
+.weak li{display:flex;gap:14px;align-items:center;padding:7px 0;list-style:none;border-top:2px solid #c3d1ce}.weak li:first-child{border:0}.weak ul{padding:0;margin-top:6px}.weak li span{flex:1}
+/* sipariş fişi */
+.slip{width:268px;flex:none;background:var(--wall2);padding:18px 16px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.paper{background:var(--slip);padding:20px 16px 16px;border-radius:3px;position:relative;box-shadow:0 5px 0 rgba(0,0,0,.28)}
+.paper:before{content:"";position:absolute;top:-8px;left:50%;width:58px;height:18px;margin-left:-29px;background:#93a7aa;border:3px solid var(--ink);border-radius:5px}
+.paper h3{font-size:20px}.paper .prod{width:62px;height:62px;float:right;margin:0 0 4px 8px}
+.paper ul{padding-left:18px;margin-top:8px;font-size:15px}.paper p{font-size:15px;margin-top:6px}
+.mat{color:#fff;font-size:15px}.mat b{display:flex;gap:10px;align-items:center;font-size:17px;margin-top:3px;line-height:1.2}
+.chip{width:26px;height:26px;border-radius:7px;border:3px solid var(--ink);flex:none}
+.sat{color:#fff;font-size:15px}.bar{height:16px;background:var(--ink);border-radius:8px;padding:3px;margin-top:5px}.bar i{display:block;height:100%;border-radius:5px;background:#5cc98a;transition:width .3s}
+.track{color:#d3e2e2;font-size:14px;list-style:none;padding:0}.track li{padding:2px 0 2px 22px;position:relative}.track li:before{content:"✓";position:absolute;left:2px;color:#79dba2;font-weight:800}
+/* sahne */
+.work{flex:1;min-width:0;display:flex;flex-direction:column}
+.scene{flex:1 1 40%;min-height:170px;position:relative;overflow:hidden;background:var(--wall3)}
+.scene>svg{overflow:visible;width:100%;height:100%;display:block}
+.sign{position:absolute;left:16px;top:14px;background:var(--ink);color:#fff;padding:6px 14px;border-radius:8px;font-weight:800;font-size:18px;z-index:2}
+.talk{display:flex;gap:14px;align-items:center;background:var(--white);padding:10px 22px 10px 14px;border-top:4px solid var(--ink);flex:none;min-height:82px}
+.talk svg{width:62px;height:66px;flex:none}.talk div{flex:1;max-width:80ch}.talk i{font-style:normal;color:#5b6f6b;font-size:.88em}
+.talk.ok{background:#dbf3e4}.talk.no{background:#ffdcd3}.talk .who{font-weight:800}
+.ctl{flex:none;background:var(--steel);padding:14px 22px 20px;border-top:4px solid var(--ink);max-height:52%;overflow:auto}
+.q{font-size:20px;font-weight:800;margin-bottom:12px;display:flex;gap:16px;align-items:center}.q span{flex:1;text-wrap:balance}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.opt{background:var(--white);border:3px solid var(--ink);border-radius:10px;box-shadow:0 4px 0 var(--ink);padding:12px 14px;font-weight:700;display:flex;gap:10px;align-items:center;min-height:58px;transition:transform .08s,box-shadow .08s}
+.opt:hover{background:#fff3c4}.opt:active{transform:translateY(4px);box-shadow:none}
+.opt kbd{font:800 14px "Avenir Next",sans-serif;background:var(--ink);color:#fff;border-radius:6px;min-width:25px;text-align:center;padding:2px 0;flex:none}
+.opt.bad{background:#ffdcd3;opacity:.62;pointer-events:none;text-decoration:line-through}.opt.good{background:#a9e5c1}.opt.hint{background:#ffe48a}
+.opt.used{background:#c9d6d3;pointer-events:none}
+.opt .mic{width:110px;margin:auto}.opt.m{justify-content:center;position:relative}.opt.m kbd{position:absolute;left:8px;top:8px}.opt.m svg{width:112px;height:112px}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.read{font-size:42px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--ink);color:#ffb648;padding:2px 18px;border-radius:10px;min-width:196px;text-align:right;line-height:1.3}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:180px;height:34px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:16px;border-radius:9px;border:3px solid var(--ink);background:var(--tr,#93a7aa)}
+input[type=range]::-moz-range-track{height:12px;border-radius:9px;border:3px solid var(--ink);background:var(--tr,#93a7aa)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:34px;margin-top:-12px;background:var(--yel);border:3px solid var(--ink);border-radius:8px}
+input[type=range]::-moz-range-thumb{width:26px;height:30px;background:var(--yel);border:3px solid var(--ink);border-radius:8px}
+.heat{--tr:linear-gradient(90deg,#4a5256,#a82a18 35%,#fa8820 60%,#ffe28a 85%,#fff8d8)}
+.els{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:8px 26px;margin-bottom:14px}
+.el{display:flex;gap:12px;align-items:center;border-radius:8px;padding:2px 8px}.el b{width:42px;font-size:22px}.el output{width:74px;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.el.bad{background:#ffc9bb}.el.good{background:#b9ebcd}
+.gauge{flex:1;min-width:220px;height:40px;border:3px solid var(--ink);border-radius:9px;background:var(--white);position:relative;overflow:hidden}
+.gauge .zone{position:absolute;top:0;bottom:0;background:#67cf94}.gauge .v{position:absolute;inset:0 auto 0 0;background:var(--hotb);opacity:.82}.gauge .nd{position:absolute;top:0;bottom:0;width:7px;margin-left:-3px;background:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.slot{border:3px dashed var(--ink);border-radius:10px;padding:9px 14px;min-height:66px;background:#cbd8d5}.slot small{display:block;font-weight:700;color:var(--txt2);font-size:15px}.slot b{font-size:17px}.slot.on{background:#fff3c4;border-style:solid}.slot.full{background:var(--white);border-style:solid}.slot.bad{background:#ffc9bb}
+/* harita */
+.floor{flex:1;min-height:0;position:relative;overflow:hidden;background:#7fae74}
+.map{position:absolute;inset:0;width:100%;height:100%;display:block;font-family:inherit;touch-action:manipulation}
+.mh{position:absolute;right:16px;top:14px;z-index:2}.floor .sign{font-size:20px;padding:8px 16px}
+.map *{animation:none!important}.map text{text-anchor:middle;font-weight:800;pointer-events:none}
+.rg{font-size:23px;fill:#13211f;paint-order:stroke;stroke:rgba(255,255,255,.6);stroke-width:5px;stroke-linejoin:round}
+.pt{font-size:19.5px;fill:#fff}.pad{fill:#13211f;opacity:.22}.plate{fill:#13211f;stroke:#13211f;stroke-width:3}
+.mp[data-s]{cursor:pointer;outline:none}.mp[data-s]:hover .plate,.mp:focus-visible .plate{fill:#f2bf3b}.mp[data-s]:hover .pt,.mp:focus-visible .pt{fill:#13211f}.mp[data-s]:hover .pad{opacity:.5}
+.mp.hint .plate{fill:#f2bf3b;stroke-width:6}.mp.hint .pt{fill:#13211f}.mp.hint .pad{fill:#f2bf3b;opacity:1}
+.mp.bad{cursor:default}.mp.bad>svg{opacity:.4}.mp.bad .plate{fill:#c4321c!important}.mp.bad .pt{fill:#fff!important}
+.bdg circle{fill:#2f8f5b;stroke:#13211f;stroke-width:3}.bdg text{fill:#fff;font-size:18px}
+.trail{fill:none;stroke:#ffd84d;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.85}.truck{pointer-events:none}
+.map .truck.go .tf>g{animation:bump .16s linear infinite alternate!important}@keyframes bump{to{transform:translateY(-2.5px)}}
+/* dükkan */
+.shop{flex:1;position:relative;display:flex;flex-direction:column;background:var(--w1);overflow:hidden}
+.shopbg{position:absolute;inset:0;background:linear-gradient(90deg,transparent 48.5%,var(--w2) 48.5% 51.5%,transparent 51.5%) 0 0/160px 100%,var(--w1)}
+.shopbg:before{content:"";position:absolute;left:6%;top:9%;width:32%;height:44%;background:linear-gradient(#a9dbe4 62%,#86b58a 62%);border:10px solid #7a5529;border-radius:6px}
+.cust{position:relative;flex:1;min-height:0;display:flex;align-items:flex-end;padding:20px 4% 0 8%;gap:3%}
+.cust .pp{height:92%;max-height:430px;flex:none;animation:in .5s cubic-bezier(.2,.9,.3,1)}.cust .pp svg{height:100%;display:block}
+.say{align-self:center;background:var(--white);border:4px solid var(--ink);border-radius:18px;padding:22px 26px;font-size:clamp(18px,1.8vw,23px);max-width:620px;position:relative;font-weight:600}
+.say:before{content:"";position:absolute;left:-19px;bottom:34px;width:28px;height:28px;background:var(--white);border:solid var(--ink);border-width:0 0 4px 4px;transform:rotate(45deg)}
+.say .prod{width:110px;height:110px;float:right;margin:0 0 4px 16px}
+.desk{position:relative;background:#7a5529;border-top:14px solid #9c7038;padding:18px 28px 24px;flex:none;box-shadow:0 -4px 0 var(--ink)}
+.desk .q{color:#fff}.desk .opts{max-width:1200px}
+.desk .talk{border:4px solid var(--ink);border-radius:12px;margin-bottom:14px}
+/* rapor ve defter */
+.veil{position:fixed;inset:0;background:rgba(10,24,27,.72);display:flex;align-items:center;justify-content:center;padding:26px;z-index:20}
+.card{background:var(--white);border:4px solid var(--ink);border-radius:14px;max-width:760px;width:100%;max-height:100%;overflow:auto;padding:26px 30px}
+.card h2{font-size:30px}.big{display:flex;gap:22px;align-items:center;margin-bottom:12px}.big .prod{width:120px;height:120px;flex:none}.stars{font-size:40px;color:#dd9a10;letter-spacing:4px;line-height:1.1}
+.card dl{display:grid;grid-template-columns:1fr auto;gap:4px 20px;margin:10px 0;font-variant-numeric:tabular-nums}.card dd{font-weight:800;margin:0}
+.miss{margin:14px 0;padding:0;list-style:none}.miss li{padding:9px 0;border-top:2px solid #cddad7}.miss b{display:block}
+.book{max-width:1000px;padding:0;display:flex;flex-direction:column;overflow:hidden;height:100%}
+.tabs{display:flex;gap:6px;padding:14px 18px 0;background:var(--wall2);flex-wrap:wrap;align-items:flex-end}.tabs button{background:#a9c0bf;padding:8px 14px;border-radius:9px 9px 0 0;font-weight:700;font-size:15px}.tabs button.on{background:var(--white)}.tabs .btn{margin:0 0 8px auto;background:var(--yel);border-radius:10px}
+.page{overflow:auto;padding:22px 30px 34px;user-select:text;-webkit-user-select:text}.page h3{font-size:21px;margin:20px 0 6px}.page h3:first-child{margin-top:0}.page p,.page li{max-width:76ch}.page ul,.page ol{padding-left:22px}.page li{margin:4px 0}
+.page table{border-collapse:collapse;margin:10px 0;width:100%}.page th,.page td{border-bottom:2px solid #cddad7;text-align:left;padding:7px 12px 7px 0;vertical-align:top}.page .fix{background:#ffe3da;padding:10px 14px;border-radius:8px;margin:10px 0}
+.page .f{font-weight:800;background:#e3eeeb;padding:1px 7px;border-radius:5px;white-space:nowrap}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--bad);color:#fff;font-weight:800;padding:7px 18px;border-radius:9px;border:3px solid var(--ink);z-index:30;animation:to 1.1s forwards;pointer-events:none}
+.toast.g{background:var(--ok)}
+/* hareket */
+.liq{transform:scaleY(var(--fill));transition:transform .25s,fill .6s}
+.scene svg [fill="var(--hot)"]{transition:fill .15s}
+@keyframes sp{to{transform:rotate(360deg)}}@keyframes bub{to{transform:translateY(var(--h));opacity:0}}@keyframes fl{to{transform:scale(.88,1.14)}}@keyframes gl{to{opacity:.72}}@keyframes in{from{transform:translateX(-60%);opacity:0}}@keyframes to{0%{opacity:0;margin-top:14px}15%,70%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-16px}}@keyframes pul{to{background:#ffe48a}}@keyframes flow{to{stroke-dashoffset:-40}}@keyframes fall{to{transform:translateY(130px);opacity:.1}}@keyframes hm{40%{transform:translateY(54px)}}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}@keyframes sway{to{transform:translateX(-14px)}}@keyframes pop{0%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.run .spin{animation:sp 1.4s linear infinite}.run .rev{animation-direction:reverse}.bubs circle{animation:bub 3s linear infinite}.flame{animation:fl .28s ease-in-out infinite alternate}.glow{animation:gl .9s ease-in-out infinite alternate}.flow{animation:flow 1s linear infinite}.fall circle{animation:fall 1.6s linear infinite}.kiln{animation:sway 1.2s linear infinite}
+.pour,.ladle{transition:.2s}.pour{opacity:0}.run .pour{opacity:1}.run .ladle{transform:rotate(38deg) translate(10px,-14px)}.ramh{transform:translateY(calc(var(--ram,0)*56px))}
+.hit .ram{animation:hm .28s}.shake{animation:shake .22s 2}
+.item *{animation:none!important}
+.rock{cursor:pointer}.rock:hover path:first-child{filter:brightness(1.18)}.rock.bad{opacity:.4}.rock.good path:first-child{stroke:#fff;stroke-width:7}.load{transform-origin:4px 20px;transform:scaleY(var(--fill))}
+.p{animation:pop .9s ease-out forwards}
+@media(max-width:1280px){.slip{width:216px;padding:18px 10px}}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}body{font-size:16px}}
+@media(max-width:760px){.slip{display:none}#top .rank{display:none}.slots{grid-template-columns:1fr}.cust .pp{height:55%}.els{grid-template-columns:1fr}}
+@media(max-height:760px){.opt{min-height:50px;padding:8px 12px}.talk{min-height:70px;padding-block:6px}.q{margin-bottom:8px}.opt.m svg{width:88px;height:88px}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+.card .row{margin-top:18px}
+.pn{position:absolute;right:190px;top:14px;z-index:2}
+.extra{margin-top:38px;padding-top:22px;border-top:4px dashed #4b7680}.extra h2{font-size:28px}.extra p{color:#bcd0d1;margin-top:4px}
+.ownb{margin-top:20px;display:flex;gap:20px;align-items:center;border:3px dashed #5d8791;border-radius:10px;padding:14px 18px}.ownb div{flex:1}.ownb h2{font-size:20px}.ownb p{color:#d3e2e2}
+input,select{-webkit-user-select:text;user-select:text}
+#of{display:flex;flex-direction:column;gap:12px;margin:14px 0}#of label{display:flex;flex-direction:column;gap:4px;font-weight:700}#of input,#of select{font:inherit;font-weight:500;padding:10px 12px;border:3px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+#of .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.err{color:var(--bad);font-weight:700}.err:empty{display:none}.ow{display:flex;gap:14px;align-items:center}.ow span{flex:1}
+.run .ramx{transform:translateX(34px)}.ramx{transition:transform 1.5s}
+.shelf{margin-top:30px}.shelf header{align-items:flex-end;margin-bottom:0;padding:0 12px}.front{width:112px;height:91px;flex:none;display:block;margin-bottom:-2px}.sh{flex:1;padding-bottom:12px}.sh h2{font-size:25px}.shelf header .sh span{color:#bcd0d1}.shelf header .btn{margin-bottom:14px}
+.buy{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none}.buy small{font-weight:700;color:#ffd970;font-size:14px}.card .buy small{color:var(--txt2)}.shelf header .buy{padding-bottom:10px}.shelf header .buy .btn{margin:0}
+.btn:disabled{opacity:1;background:#9fb0ae;color:#253a38;box-shadow:0 3px 0 var(--ink)}.btn:disabled:active{transform:none}
+.shut .item{cursor:default}.shut .item:hover{background:none}.shut .plank{background:#1b3c44;border-bottom-color:#5e5747;box-shadow:0 5px 0 #46412f}.own{color:var(--ok);flex:none}
+.open{text-align:center;max-width:520px}.open .front{width:230px;height:187px;margin:0 auto 12px}.open p{margin-top:8px}.open .row{justify-content:center}.can{background:#ffe794;padding:9px 14px;border-radius:8px;font-weight:700;margin-bottom:10px}
+.board{position:absolute;right:5%;top:7%;background:var(--sc);color:#fff;font-weight:800;font-size:clamp(18px,2vw,28px);padding:9px 24px;border:5px solid var(--ink);border-radius:10px;text-shadow:0 2px 0 var(--ink)}
+.board.neon{background:#13211f;color:#ffe48a;border-color:#ffd24a;text-shadow:0 0 12px #ffb52e;box-shadow:0 0 26px rgba(255,200,70,.75)}
+.shop .cust{z-index:1}.deco{position:absolute;right:4%;bottom:0;display:flex;gap:18px;align-items:flex-end}.deco svg{width:clamp(80px,9vw,124px);display:block;margin-bottom:-3px}
+</style></head><body><header id="top"></header><main id="main"></main><script>(()=>{"use strict";
+/* ================= DERS VERİSİ =================
+   Kaynak: Ders Notları Genişletilmiş.pdf. "ek" işaretli olanlar notlarda yok, dışarıdan eklendi. */
+const HALLS=[
+ ['saha','Doğa ve cevher hazırlama',['maden','kirma','flotasyon']],
+ ['hidro','Hidrometalurji (sulu çözelti)',['lic','filtre','coktur','sx']],
+ ['piro','Pirometalurji (yüksek sıcaklık)',['kalsin','yuksek','izabe','konvertor','anotf']],
+ ['elek','Elektroliz',['tuz','rafine','kazanim']],
+ ['celik','Ergitme ve pota',['ergit','pota','vakum']],
+ ['sekil','Şekillendirme',['kum','surekli','hadde','dovme']],
+ ['toz','Toz metalurjisi',['atom','karistir','pres','debind','sinter','emdir']],
+ ['isil','Isıl işlem ve laboratuvar',['isil','lab']]
+];
+const ST={
+ maden:{n:'Maden sahası',d:'Cevherin ya da hurdanın toplandığı yer. Her üretim buradan başlar.'},
+ kirma:{n:'Kırma ve öğütme',d:'Cevheri küçültür ki mineral serbest kalsın ve yüzey alanı artsın.'},
+ flotasyon:{n:'Flotasyon',d:'Sülfürlü mineralleri köpükle yüzdürüp zenginleştirir.'},
+ lic:{n:'Liç tankı',d:'Öğütülmüş cevherdeki metali bir çözeltiye alır.'},
+ filtre:{n:'Filtre presi',d:'Sıvı ile katıyı birbirinden ayırır.'},
+ coktur:{n:'Çöktürme tankı',d:'Çözünmüş maddeyi katı kristal olarak geri çıkarır.'},
+ sx:{n:'Solvent ekstraksiyon',d:'Liç çözeltisindeki bakırı seçici olarak ayırıp derişik hale getirir.'},
+ kalsin:{n:'Kalsinasyon fırını',d:'Katıyı ergitmeden ısıtıp suyunu uçurur, oksit elde eder.'},
+ yuksek:{n:'Yüksek fırın',d:'Demir cevherini kok ile indirgeyip sıvı pik demir verir.'},
+ izabe:{n:'Ergitme (izabe) fırını',d:'Bakır konsantresini ergitip mat ve cüruf olarak ayırır.'},
+ konvertor:{n:'Konvertör',d:'Mata hava üfleyip demiri ve kükürdü yakar, blister bakır verir.'},
+ anotf:{n:'Ateşte rafinasyon',d:'Blister bakırı temizleyip anot olarak döker.'},
+ tuz:{n:'Ergimiş tuz elektrolizi',d:'Alüminadan sıvı alüminyum üretir (Hall-Héroult).'},
+ rafine:{n:'Elektrolitik rafinasyon',d:'Saf olmayan metal anodu çözüp katotta saf metal toplar.'},
+ kazanim:{n:'Elektrokazanım',d:'Çözeltideki metali çözünmeyen anotla katotta toplar.'},
+ ergit:{n:'Ergitme ve alaşım fırını',d:'Metali ergitir, karbonu ve alaşım elementlerini ayarlar.'},
+ pota:{n:'Pota fırını (LF)',d:'Fırından alınmış sıvı metalin bileşimini ve temizliğini ayarlar.'},
+ vakum:{n:'Vakum ünitesi (VD/RH)',d:'Sıvı çelikte çözünmüş gazları vakumla uzaklaştırır.'},
+ kum:{n:'Kalıba döküm',d:'Sıvı metali kalıba döküp parçanın şeklini verir.'},
+ surekli:{n:'Sürekli döküm',d:'Sıvı metalden kesintisiz slab, blum veya kütük çıkarır.'},
+ hadde:{n:'Haddehane',d:'Katı metali merdaneler arasında inceltir ya da çubuk ve tel yapar.'},
+ dovme:{n:'Dövme çekici',d:'Sıcak katı metali darbeyle şekillendirir.'},
+ atom:{n:'Toz üretimi',d:'Metali toza çevirir.'},
+ karistir:{n:'Toz karıştırıcı',d:'Tozları ve katkıları homojen karıştırır.'},
+ pres:{n:'Pres',d:'Tozu kalıpta sıkıştırıp yeşil parça yapar.'},
+ debind:{n:'Bağlayıcı giderme',d:'Yağlayıcı ve bağlayıcıyı yavaş ısıtarak uzaklaştırır.'},
+ sinter:{n:'Sinterleme fırını',d:'Tozları birbirine difüzyonla bağlar.'},
+ emdir:{n:'Yağ emdirme',d:'Gözenekli parçanın gözeneklerine yağ doldurur.'},
+ isil:{n:'Isıl işlem fırını',d:'Katı parçanın iç yapısını ısıtma ve soğutmayla değiştirir.'},
+ lab:{n:'Laboratuvar',d:'Bitmiş parçayı kontrol eder.'}
+};
+const ORES={
+ hematit:['Hematit','Fe₂O₃','#9b3f34','demir cevheri. İçinden demir çıkar.'],
+ boksit:['Boksit','Al(OH)₃ içerir','#c9703f','alüminyum cevheri.'],
+ kalkopirit:['Kalkopirit','CuFeS₂','#c9a63a','sülfürlü bakır cevheri. Pirometalurji yoluna gider.'],
+ malakit:['Malakit','karbonatlı Cu','#2f9d72','karbonatlı bakır cevheri. Asitle çözünür, hidrometalurjiye uygundur.'],
+ kasiterit:['Kasiterit','SnO₂','#5b4a44','kalay cevheri.'],
+ sfalerit:['Sfalerit','ZnS','#8a7a3c','çinko cevheri.'],
+ kuvars:['Kuvars','SiO₂','#d9dfe0','silis. Metal değil, cüruf yapıcı olarak kullanılır.'],
+ hurda:['Çelik hurdası','geri dönüşüm','#7f939b','ergitilip yeniden çelik yapılır.']
+};
+const MATS={
+ gri:['Gri dökme demir','lamel grafitlidir: titreşim sönümler, kolay işlenir, basmaya dayanır ama çekmede gevrektir'],
+ beyaz:['Beyaz dökme demir','karbonu sementittir: çok sert ve gevrektir, aşınma parçalarında kullanılır'],
+ sfero:['Küresel (sfero) dökme demir','küre grafitlidir: sünekliği yüksektir, krank mili ve boru yapılır'],
+ temper:['Temperli dökme demir','beyaz dökme demirin tavlanmasıyla olur, rozet grafitlidir, boru bağlantılarında kullanılır'],
+ dusukC:['Düşük karbonlu çelik','karbonu 0,2 altındadır: sünek ve kaynaklanabilir'],
+ yuksekC:['Yüksek karbonlu çelik','karbonu 0,5 üstündedir: perlit ve sementiti çok, sert ve mukavemetlidir'],
+ alasim:['Düşük alaşımlı çelik (4140)','toplam alaşımı kabaca %5 altındadır: sertleşebilirliği ve tokluğu yüksektir'],
+ ost:['Östenitik paslanmaz (304)','18Cr 8Ni içerir: YMK, sünek ve manyetik değildir'],
+ fer:['Ferritik paslanmaz (430)','%15–20 Cr içerir: HMK ve manyetiktir'],
+ mar:['Martenzitik paslanmaz (420)','karbonu daha fazladır, su verilerek sertleştirilir'],
+ takim:['Takım çeliği','yüksek C ile W, Mo, V, Cr içerir: sert karbürler sıcakta da sert kalmasını sağlar'],
+ al:['Alüminyum','hafiftir, boksitten üretilir'],
+ cu:['Katot bakır (%99,99)','elektrik iletkenliği çok yüksektir'],
+ anotcu:['Anot bakır (%99,5)','saflığı yetersizdir, iletkenliği düşer'],
+ pirinc:['Pirinç','bakır ile çinko alaşımıdır'],
+ bronz:['Bronz','bakır ile kalay alaşımıdır'],
+ tmbronz:['Gözenekli bronz (toz metalurjisi)','gözeneklerine yağ emdirilir, kendinden yağlamalıdır'],
+ tmfiltre:['Gözenekli toz metal','gözenekliliği kontrol edilebilir, yüksek sıcaklık filtresi olur'],
+ wcco:['WC-Co sert metal','volfram karbürü kobaltla bağlar, dökümle yapılamaz'],
+ tmcelik:['Toz metal çelik','seri üretimde az talaşla net şekle yakın parça verir'],
+ super:['Süper alaşım tozu (HIP)','inert gazla atomize edilir, HIP ile gözenekleri kapatılır']
+};
+/* --- görev kurucuları --- ilk seçenek doğrudur, oyunda karıştırılır */
+const P=(c,n,q,opts,tip,why,x)=>({k:'pick',c,n,q,opts,tip,why,...x});
+const T=(c,n,q,lo,hi,max,tip,why,x)=>({k:'temp',c,n,q,lo,hi,max,tip,why,...x});
+const H=(q,verb,lo,hi,label,why,x)=>({k:'hold',q,verb,lo,hi,label,why,...x});
+const M=(c,n,q,els,tip,why)=>({k:'mix',c,n,q,els,tip,why});
+const SL=(c,n,q,slots,chips,tip,why)=>({k:'slots',c,n,q,slots,chips,tip,why});
+const O=(c,n,q,seq,tip,why)=>({k:'order',c,n,q,seq,tip,why});
+const S=(st,go,out,col,...tasks)=>({st,go,out,col,tasks});
+const EK=' <i>(ek bilgi, notlarda yok)</i>';
+
+const ore=(a,ratio,calc)=>S('maden','Önce hammadde lazım. Sahaya in.',ORES[a][0],ORES[a][2],{k:'ore',c:'cevher:'+a,n:'Cevher seçimi: '+ORES[a][0],a,ratio,calc,
+ tip:`Bu iş için aradığın: <b>${ORES[a][0]}</b>, yani ${ORES[a][3]} ${calc}`,why:`${ORES[a][0]}: ${ORES[a][3]} ${calc}`});
+const crush=(out,col)=>S('kirma','Koca kayalarla kimya yapılmaz. Önce boyut küçült.',out,col,
+ H('Cevheri öğüt. Tane boyutu yeşil bölgeye gelince bırak.','Öğüt',58,78,'İncelik','Tane küçüldükçe yüzey alanı artar, çözelti ve kimyasallar minerale daha kolay ulaşır.'));
+/* demir */
+const bf=S('yuksek','Demir oksitten oksijeni sökmek gerek. En büyük, dikey fırına götür.','Sıvı pik demir','#ff9a2e',
+ P('yf:kok','Yüksek fırında indirgeyici','Cevherin yanına ne yükleyeceksin?',[['Kok (karbon)'],['Alüminyum','Alüminyum deoksidan olarak potada kullanılır, burada çok pahalı kalır.'],['NaOH','NaOH boksit liçinde kullanılır.'],['Kriyolit','Kriyolit alüminyum elektrolizinin çözücüsüdür.']],
+ 'Demir oksitteki oksijeni karbon alır. Karbon kaynağı koktur.'+EK,'Kok hem yakıttır hem de demir oksidi indirger. Çıkan pik demirin karbonu yüksektir.'+EK));
+const ironMelt=(kind,siLo,siHi,out)=>S('ergit','Demiri ergitip karbonunu ve silisyumunu ayarlayacağız.',out,'#ffab3d',
+ M('dd:bilesim:'+kind,(kind=='beyaz'?'Beyaz':'Grafitli')+' dökme demir bileşimi','Karbonu ve silisyumu ayarla.',[['C',0,6,.1,2.2,4,'Dökme demirde karbon %2–4 arasındadır. Altı çelik olur (sınır yaklaşık %2,1).'],['Si',0,4,.1,siLo,siHi,kind=='beyaz'?'Silisyum fazla olursa karbon grafite döner, gri olur. Beyaz için silisyumu %1 civarında tut.':'Silisyum grafit oluşumunu destekler. %1–3 aralığının üst yarısına çık.']],
+ kind=='beyaz'?'Dökme demir: %2–4 C, %1–3 Si. Beyaz için silisyum alt sınırda, %1 civarında kalmalı.':'Dökme demir: %2–4 C, %1–3 Si. Grafit istiyorsan silisyum yüksek (%2 ve üstü) olmalı.',
+ 'Karbon eşdeğeri: CE = %C + (%Si + %P)/3. Ötektik %4,3 C ve yaklaşık 1147 °C olduğu için ergimesi kolay, akıcılığı iyidir.'),
+ T('dd:sicaklik','Dökme demir döküm sıcaklığı','Ocağı döküm sıcaklığına getir.',1350,1500,1800,'Ötektik 1147 °C. Kalıbı doldurana kadar soğuyacağı için bunun 200–350 °C üstüne çık: 1350–1500 °C.'+EK,'Dökme demir çelikten çok daha düşük sıcaklıkta ergir, dökümün sevilen malzemesi olması bundandır.'));
+const castIron=(fast,out)=>S('kum','Bileşim tamam, sıvıyı kalıba dökme zamanı.',out,'#6b7a80',
+ P('dd:soguma:'+(fast?'hizli':'yavas'),fast?'Sementit için soğuma hızı':'Grafit için soğuma hızı','Hangi kalıba döküp nasıl soğutacaksın?',
+ fast?[['Metal kalıp, hızlı soğuma'],['Kum kalıp, yavaş soğuma','Yavaş soğumada karbonun grafite dönüşecek zamanı olur, gri dökme demir çıkar.'],['Isıtılmış kum kalıp, çok yavaş soğuma','Bu en çok grafit veren koşuldur.']]
+ :[['Kum kalıp, yavaş soğuma'],['Metal kalıp, hızlı soğuma','Hızlı soğumada karbon sementit olarak kalır, beyaz dökme demir çıkar.'],['Su püskürtmeli kalıp','Çok hızlı soğur, sementit oluşur.']],
+ fast?'Hızlı soğuma ve düşük Si sementit (Fe₃C) verir.':'Yavaş soğuma ve yüksek Si grafit verir.',
+ fast?'Hızlı soğumada karbon grafite ayrılamaz, Fe₃C olarak kalır. Kırık yüzeyi beyaz görünür, adı oradan gelir.':'Yavaş soğumada karbon grafit olarak ayrılır.'),
+ H('Kalıbı doldur. Çizgiye gelince bırak, taşırma.','Dök',82,94,'Kalıp doluluğu','Kalıp doldu, parça katılaştı.',{pour:1}));
+const micro=(a,why)=>S('lab','Parça bitti gibi. Mikroskop altında doğru yapıyı görmeden teslim etme.','Kontrol edilmiş döküm','#6b7a80',
+ {k:'micro',c:'mikro:'+a,n:'Mikroyapı: '+{lamel:'lamel grafit',sementit:'sementit',kure:'küre grafit',rozet:'rozet grafit'}[a],a,q:'Bu siparişte mikroskopta hangi yapıyı görmelisin?',
+ tip:{lamel:'Gri dökme demirde grafit lamel (ince, kıvrık yaprak) şeklindedir.',sementit:'Beyaz dökme demirde grafit yoktur, açık renkli sementit ağı vardır.',kure:'Küresel dökme demirde grafit yuvarlak küreler halindedir.',rozet:'Temperli dökme demirde grafit, dağınık çiçek gibi rozetler halindedir.'}[a],why});
+/* çelik */
+const steelMelt=(els,q,tip,why,c,n)=>S('ergit','Metali ergitip bileşimi kuracağımız ocağa götür.','Sıvı çelik (kirli, gazlı)','#ffc04d',
+ M(c,n,q,els,tip,why),
+ T('celik:sicaklik','Çelik ergitme sıcaklığı','Ocağı çelik sıcaklığına çıkar.',1570,1680,1900,'Çelik yaklaşık 1500 °C üstünde tam sıvıdır. Fırından 1570–1680 °C arasında alınır.'+EK,'Çelik, dökme demirden daha az karbonlu olduğu için daha yüksek sıcaklıkta ergir.'));
+const deox=P('pota:al','Oksijen giderme (deoksidasyon)','Çelikte çözünmüş oksijen var. Ne atarsın?',[['Alüminyum'],['Kireç (CaO)','CaO kükürdü giderir. Oksijeni almaz.'],['Argon','Argon inerttir, oksijenle tepkimeye girmez. Karıştırır.'],['Kok','Kok karbonu yükseltir, çelik bileşimi bozulur.']],
+ 'Oksijen giderme: 2[Al] + 3[O] → Al₂O₃. FeMn ve FeSi de deoksidandır.','2[Al] + 3[O] → Al₂O₃. Oksit cürufa yüzer, cüruf sıyrılır.',{fx:'spark'});
+const desulf=P('pota:cao','Kükürt giderme','Kükürt yüksek çıktı. Cürufu nasıl kurarsın?',[['Bazik cüruf (CaO)'],['Asidik cüruf (SiO₂)','Kükürt giderme bazik cüruf ister. SiO₂ asidiktir.'],['Kükürde dokunma','Kükürt sünekliği ve tokluğu düşürür, sıcak kırılganlık yapar.'],['Magnezyum','Mg burada değil, küresel dökme demir modifikasyonunda kullanılır.']],
+ '[S] + CaO → CaS + [O]. Bazik cüruf, düşük oksijen ve iyi karıştırma gerekir.','[S] + CaO → CaS + [O]. Bazik cüruf, düşük oksijen ve iyi karıştırma üçü birlikte gerekir.');
+const argon=P('pota:ar','Homojenizasyon','Potanın altı sıcak, üstü soğuk; alaşım da dağılmamış. Alttan ne üflersin?',[['Argon'],['Oksijen','Çeliği yeniden oksitlersin, az önce giderdiğin oksijen geri gelir.'],['Hidrojen','Hidrojen çözünür ve iç çatlaklara (flake) yol açar.'],['Azot','Azot çözünür ve yaşlanma gevrekliği yapar.']],
+ 'Amaç homojen karışım ve sıcaklık. Gaz çelikle tepkimeye girmemeli, yani inert olmalı.','Argon inerttir. Kabarcıkları karıştırırken inklüzyonları da cürufa taşır.',{fx:'bub'});
+const mang=P('pota:mn','Mn ne işe yarar','Bir miktar kükürt kaldı ve parça sıcak haddelenecek. Çatlamasın diye ne eklersin?',[['Mangan (Mn)'],['Fosfor (P)','P gevreklik verir, soğuk kırılganlık yapar. Düşük istenir.'],['Silisyum (Si)','Si oksidasyon direnci verir ama kükürdü bağlamaz.'],['Karbon (C)','C sertliği artırır, sıcak kırılganlığı önlemez.']],
+ 'Fe-FeS ötektiği ~988 °C’de ergir ve tane sınırında çatlatır. Bunun yerine yüksek sıcaklıkta ergiyen MnS oluşmalı.','Mn, kükürdü MnS olarak bağlar. FeS ötektiği oluşmaz, sıcak kırılganlık önlenir.');
+const pota=(...t)=>S('pota','Çelik fırından çıktı ama kirli. İkincil çelik üretiminde bileşimi ve temizliği ayarlanır.','Temizlenmiş sıvı çelik','#ffc04d',...t);
+const vak=S('vakum','Çözünmüş hidrojen ve azot hâlâ içeride. Basınçla ilgili bir ünite lazım.','Gazı alınmış sıvı çelik','#ffc04d',
+ P('vakum:sieverts','Vakumla gaz giderme (Sieverts)','Hidrojenin çelikten çıkması için ne yaparsın?',[['Basıncı düşürürüm'],['Basıncı artırırım','[H] = K·√p(H₂). Basınç artarsa daha çok gaz çözünür.'],['Hidrojen üflerim','Kısmi basıncı artırırsın, çözünen hidrojen çoğalır.']],
+ 'Sieverts yasası: [H] = K·√p(H₂).','[H] = K·√p(H₂): basınç düşünce çözünen gaz azalır. Hidrojen flake çatlağına, azot yaşlanma gevrekliğine yol açar.',{fx:'bub'}));
+const cc=(a,out,full)=>{const o={slab:['Slab (yassı kesit)','Slab yassıdır, levha ve sac olur.'],blum:['Blum (büyük kare kesit)','Blum büyük karedir, ray ve profil olur.'],kutuk:['Kütük (küçük kare kesit)','Kütük küçük karedir, inşaat demiri ve tel olur.']};
+ const opts=[[o[a][0]],...Object.keys(o).filter(k=>k!=a).map(k=>o[k])];
+ return S('surekli','Sıvı metali kesintisiz dökerek yarı ürüne çevir.',out,'#e06a2c',
+ P('sd:'+a,'Sürekli döküm kesiti: '+a,'Bu ürün için hangi kesiti dökersin?',opts,'Slab → levha, sac. Blum → ray, profil. Kütük → inşaat demiri, tel.',o[a][1]+' İngot döküme göre verim yüksek, enerji düşük, yapı daha homojendir.'),
+ ...(full?[O('sd:sira','Sürekli döküm hattı sırası','Hattı kur. Sıvı metalin geçtiği sırayla dokun.',['Pota','Tandiş','Su soğutmalı bakır kalıp','Su spreyi','Doğrultma','Kesme'],'Pota → tandiş → bakır kalıp (kabuk oluşur) → su spreyi → doğrultma → kesme.','Katı kabuk bakır kalıpta oluşur, su spreyi ikincil soğutmayı yapar.')]:[]))};
+const roll=(out,lo,hi,mx,w)=>S('hadde','Yarı ürün hazır. Merdanelerden geçirip son kesite indir.',out,'#8c9ca2',
+ T('hadde:'+lo,'Sıcak haddeleme sıcaklığı ('+w+')','Yarı ürünü sıcak hadde sıcaklığına getir.',lo,hi,mx,`${w} için ${lo}–${hi} °C aralığını kullan. Metal katı kalmalı.`+EK,'Sıcak haddede metal katıdır ama yumuşaktır, kolay şekil alır.'),
+ H('Merdaneleri kapat. Kalınlık ölçüye gelince bırak.','Haddele',70,86,'Ezme','Ölçü tuttu.'));
+const quench=(lo,hi,mat)=>[T('isil:'+mat,'Su verme sıcaklığı ('+mat+')','Parçayı östenitleme sıcaklığına çıkar.',lo,hi,1300,`${mat} için ${lo}–${hi} °C.`+EK,'Bu sıcaklıkta yapı östenite döner, karbon çözünür.'),
+ P('isil:suverme','Martenzit nasıl oluşur','Şimdi nasıl soğutacaksın?',[['Hızla su ya da yağ ver'],['Fırının içinde yavaş soğut','Yavaş soğumada yumuşak yapı oluşur, sertleşmez.'],['Sıcak bekletmeye devam et','Bekletmek taneyi büyütür. Mukavemet de tokluk da düşer.']],
+ 'Martenzit hızlı soğumayla oluşur.','Hızlı soğumada karbon dışarı çıkamaz, sert martenzit oluşur.',{fx:'steam'})];
+/* alüminyum */
+const bayer=[
+ crush('Öğütülmüş boksit','#c9703f'),
+ S('lic','Boksitteki alüminyumu çözeltiye al. Bu bir hidrometalurji işlemi.','NaAl(OH)₄ çözeltisi ve çamur','#b0533a',
+  P('bayer:naoh','Bayer liçinin çözücüsü','Tanka ne dolduracaksın?',[['NaOH çözeltisi'],['H₂SO₄ çözeltisi','Sülfürik asit oksitli bakırın liçinde kullanılır.'],['Saf su','Al(OH)₃ suda çözünmez.'],['Ergimiş kriyolit','Kriyolit elektroliz aşamasında alüminayı çözer.']],
+  'Bayer prosesinde boksit bazla çözülür: Al(OH)₃ + NaOH → NaAl(OH)₄.','Al(OH)₃ + NaOH → NaAl(OH)₄. Alümina burada <b>çözünür</b>, çökelmez. Demir oksit çözünmez.',{fx:'bub'}),
+  T('bayer:sicaklik','Bayer liç sıcaklığı','Basınçlı tankı ısıt.',140,250,500,'Bayer liçi sıcak ve basınçlıdır: 140–250 °C.','Sıcak ve basınçlı ortamda (140–250 °C) çözünme hızlanır.')),
+ S('filtre','Tankta çözelti ile çözünmeyen çamur karışık. Ayır.','Temiz NaAl(OH)₄ çözeltisi','#7fc4cf',
+  P('bayer:camur','Kırmızı çamur ayırma','Filtreden ne geçti, neyi bir sonraki tanka yollarsın?',[['Berrak çözeltiyi yollarım, kırmızı çamur kalır'],['Kırmızı çamuru yollarım, çözeltiyi atarım','Alüminyum çözeltide. Çamur Fe₂O₃, SiO₂ ve TiO₂’dir.'],['İkisini birlikte yollarım','Çamur ürünü kirletir, alüminan saf olmaz.']],
+  'Alüminyum şu an çözeltide. Çözünmeyen Fe₂O₃, SiO₂, TiO₂ kırmızı çamurdur.','Kırmızı çamur Fe₂O₃, SiO₂, TiO₂ içerir. Çok bazik olduğu için çevre sorunudur.')),
+ S('coktur','Alüminyumu çözeltiden katı olarak geri al.','Al(OH)₃ kristalli bulamaç','#dfe9ea',
+  P('bayer:coktur','Al(OH)₃ çöktürme','Al(OH)₃ nasıl çöker?',[['Soğutur, Al(OH)₃ tohumu eklerim'],['Isıtır, NaOH eklerim','Bu tepkimeyi çözünme yönüne iter, çökelme olmaz.'],['Elektrik akımı veririm','Sulu çözeltide katotta Al yerine H₂ çıkar.'],['Kireç eklerim','Bu Bayer çöktürmesi değil. Tohum kristali gerekir.']],
+  'Liç sıcakta çözdü. Tersini yap: soğut ve tohum kristali ver.','Soğutma ve tohumla tepkime tersine döner, NaOH geri kazanılıp liçe yollanır.')),
+ S('filtre','Kristaller sıvının içinde yüzüyor. Bir kez daha ayır.','Al(OH)₃ kristali','#eef3f3',
+  P('bayer:ayir2','Al(OH)₃ ayırma','Bu sefer hangisi ürün?',[['Katı: Al(OH)₃'],['Sıvı: NaOH','Sıvı liçe geri döner. Ürün bu kez katıda.'],['İkisi de atık','Al(OH)₃ alüminanın hammaddesi.']],
+  'İlk filtrede ürün sıvıdaydı. Çöktürmeden sonra ürün katıya geçti.','İlk filtrede sıvıyı, ikincide katıyı aldın. NaOH liçe geri döner.')),
+ S('kalsin','Hidroksitten suyu uçurup oksit yap. Bu adım pirometalurji salonunda.','Alümina (Al₂O₃)','#f5f7f5',
+  T('bayer:kalsin','Kalsinasyon sıcaklığı','Döner fırını ısıt.',1000,1300,1800,'Kalsinasyon yaklaşık 1000 °C ve üzerindedir. Alüminanın ergimesine (~2070 °C) yaklaşma.','2Al(OH)₃ → Al₂O₃ + 3H₂O. Bacadan çıkan su buharıdır, ergime yoktur.'))];
+const hall=S('tuz','Alüminadan oksijeni sökmek için sulu çözelti işe yaramaz. Ergimiş tuz gerekir.','Sıvı alüminyum','#d5dee2',
+ SL('hh:hucre','Hall-Héroult hücresi','Hücreyi kur.',[['Anot','Karbon blok'],['Katot','Dipteki sıvı Al'],['Elektrolit','Kriyolitte çözünmüş Al₂O₃']],['Karbon blok','Dipteki sıvı Al','Kriyolitte çözünmüş Al₂O₃','Saf bakır levha','Sulu Al çözeltisi'],
+ 'Anot karbondur ve tükenir. Al dipte, katotta toplanır. Alümina kriyolitte (Na₃AlF₆) çözülür. Sulu çözelti olmaz, H₂ çıkar.','Katot: Al³⁺ + 3e⁻ → Al. Anot: C + 2O²⁻ → CO₂ + 4e⁻. Karbon anot tükendiği için düzenli değiştirilir.'),
+ T('hh:sicaklik','Hall-Héroult sıcaklığı','Banyoyu çalışma sıcaklığına getir.',930,990,2200,'Al₂O₃ tek başına ~2070 °C’de ergir. Kriyolit sayesinde ~960 °C yeter.','Kriyolit sayesinde 2070 yerine ~960 °C’de çalışırsın. 2Al₂O₃ + 3C → 4Al + 3CO₂.'));
+/* bakır */
+const cuSulf=[crush('Öğütülmüş kalkopirit','#b7983c'),
+ S('flotasyon','Cevherin yalnızca %1’i bakır. Sülfürlü minerali köpükle zenginleştir.','Bakır konsantresi (%25–30 Cu)','#8f7a34',
+  P('cu:flot','Flotasyonda ürün','Hücre köpürdü. Bakır minerali nerede?',[['Köpükte, sıyırıp alırım'],['Dipte, çamurla alırım','Dipte kalan gangdır (taş). Sülfürler köpüğe tutunur.'],['Suda çözündü, süzerim','Flotasyon çözme işlemi değildir. Mineral katı kalır.']],
+  'Sülfürlü mineral hava kabarcığına tutunup yükselir.','Bakır %1’den %25–30’a çıktı. Ürünün adı konsantre.',{fx:'bub'})),
+ S('izabe','Konsantreyi ergit. Bakır sülfürlü bir ara ürüne toplanacak.','Mat (%50–70 Cu)','#d9772b',
+  T('cu:izabe','Bakır ergitme sıcaklığı','Fırını ergitme sıcaklığına getir.',1150,1300,1800,'Mat ve cürufun ikisi de sıvı olmalı: 1150–1300 °C.'+EK,'İki sıvı katman oluştu: üstte cüruf, altta mat.'),
+  P('cu:mat','Ergitme ürünü','Alttan aldığın ürünün adı ne?',[['Mat (Cu₂S·FeS)'],['Blister bakır','Blister, konvertisajdan sonra çıkar (%98–99).'],['Konsantre','Konsantre flotasyonun ürünüydü.'],['Katot bakır','Katot en sonda, elektrolizden çıkar (%99,99).']],
+  'Sıra: konsantre → mat → blister → anot → katot.','Mat, Cu₂S·FeS karışımıdır ve %50–70 bakır içerir.')),
+ S('konvertor','Matın içinde demir ve kükürt var. Üfleyerek yak.','Blister bakır (%98–99)','#c9622f',
+  P('cu:hava','Konvertisajda üfleme','Mata ne üflersin?',[['Hava / oksijen'],['Argon','İnert gaz kükürdü yakmaz.'],['Hidrojen','İndirgeyici gaz burada iş görmez, FeS’yi oksitlemen lazım.']],
+  '2FeS + 3O₂ → 2FeO + 2SO₂, sonra Cu₂S + O₂ → 2Cu + SO₂.','Cu₂S + O₂ → 2Cu + SO₂. Tepkimeler ekzotermiktir, konvertör kendi ısısını üretir.',{fx:'spark'}),
+  P('cu:silis','Demirin cürufa alınması','FeO oluştu. Cürufa almak için ne eklersin?',[['Kuvars (SiO₂)'],['Kok','Kok FeO’yu geri indirger, demir bakıra karışır.'],['Alümina','Burada cüruf yapıcı SiO₂’dir.']],
+  'FeO, SiO₂ ile cüruf yapar.','FeO, SiO₂ ile birleşip cürufa geçer.')),
+ S('anotf','Blister hâlâ kirli. Elektrolizden önce ateşle temizle ve anot dök.','Anot bakır (~%99,5)','#c86a3a',
+  O('cu:ates','Ateşte rafinasyon sırası','İşlemleri doğru sırayla yap.',['Hava üfle, safsızlıkları oksitle','İndirgeyici gazla fazla oksijeni al (poling)','Anot kalıplarına dök'],'Önce oksitle, sonra fazla oksijeni geri al, en son dök.','Anotta kalan asıl safsızlıklar çözünmüş oksijen (Cu₂O), Ni, As, Sb, Bi ve soy metallerdir. Bir miktar H₂ de bulunabilir.')),
+ S('rafine','İletken için %99,5 yetmez. Bu anodu çözüp yeniden biriktir.','Katot bakır (%99,99)','#d9824f',
+  SL('cu:rafhucre','Elektrolitik rafinasyon hücresi','Hücreyi kur.',[['Anot','Saf olmayan bakır'],['Katot','Saf bakır levha'],['Elektrolit','CuSO₄ + H₂SO₄']],['Saf olmayan bakır','Saf bakır levha','CuSO₄ + H₂SO₄','Çözünmeyen anot','NaOH'],
+  'Kirli bakır anotta çözünür, saf bakır katotta birikir. Elektrolit asidik bakır sülfattır.','Anot: Cu → Cu²⁺ + 2e⁻. Katot: Cu²⁺ + 2e⁻ → Cu. Buna elektro<b>litik</b> rafinasyon denir.'),
+  P('cu:camur','Anot çamuru','Hücrenin dibinde çamur birikti. Ne yaparsın?',[['Saklarım: Au, Ag, Se, Te var'],['Atarım: kum ve taş','Soy metaller çözünmez ve dibe çöker. Değerli yan üründür.'],['Çözeltiye karıştırırım: Ni, Fe, Zn','Ni, Fe, Zn zaten çözeltide kalır, çamura inmez.']],
+  'Çözünmeyenler dibe iner: Au, Ag, Se, Te.','Au, Ag, Se, Te anot çamuruna çöker. Ni, Fe, Zn ise çözeltide kalır.'))];
+const cuOx=[crush('Öğütülmüş malakit','#2f9d72'),
+ S('lic','Bu cevher sülfürlü değil. Asitle çözülebilir, hidrometalurji yolunu izle.','Bakırlı liç çözeltisi','#3f9fc7',
+  P('cu:asit','Oksitli bakır liçi','Tanka ne dolduracaksın?',[['H₂SO₄ çözeltisi'],['NaOH çözeltisi','NaOH boksit (Bayer) liçinde kullanılır.'],['Kriyolit','Kriyolit alüminyum elektrolizi içindir.'],['Saf su','Bakır oksit ve karbonat suda çözünmez.']],
+  'CuO + H₂SO₄ → CuSO₄ + H₂O.','CuO + H₂SO₄ → CuSO₄ + H₂O. Çözelti mavi oldu, bakır artık sıvıda.',{fx:'bub'})),
+ S('sx','Çözelti seyrek ve kirli. Bakırı seçerek ayıracak bir organik gerekiyor.','Derişik CuSO₄ çözeltisi','#1f78c2',
+  P('cu:sx','Solvent ekstraksiyonun işi','Organik çözücü burada ne yapıyor?',[['Bakırı seçip derişik çözeltiye taşır'],['Cevheri çözer','Çözme liçte bitti.'],['Bakırı metal olarak çöktürür','Metal bakır ancak bir sonraki adımda, elektrikle oluşur.']],
+  'Liç → solvent ekstraksiyon → elektrokazanım. Ortadaki adım temizler ve derişiklendirir.','Demir gibi safsızlıklar geride kaldı, elektroliz için temiz ve derişik çözelti var.')),
+ S('kazanim','Bakır çözeltide. Elektrikle katotta topla. Dikkat: çözünecek bir anot yok.','Katot bakır (%99,99)','#d9824f',
+  SL('cu:ewhucre','Elektrokazanım hücresi','Hücreyi kur.',[['Anot','Çözünmeyen anot'],['Katot','Saf bakır levha'],['Bakırın kaynağı','CuSO₄ çözeltisi']],['Çözünmeyen anot','Saf bakır levha','CuSO₄ çözeltisi','Saf olmayan bakır','Kriyolit'],
+  'Rafinasyonda anot bakırdır ve çözünür. Kazanımda anot çözünmez, bakır çözeltiden gelir.','Sınav farkı: rafinasyonda anot Cu’dur ve çözünür. Elektrokazanımda anot çözünmez, Cu çözeltiden gelir.'))];
+const cuAlloy=(el,lo,hi,out,col,tlo,thi)=>S('ergit','Saf bakır yumuşak. İkinci elementi katmak için ergit.',out,col,
+ M('alasim:'+el,el=='Zn'?'Pirinç = Cu + Zn':'Bronz = Cu + Sn','Bakıra ikinci elementi kat. Gerisi bakır.',[['Zn',0,50,1,el=='Zn'?lo:0,el=='Zn'?hi:0,el=='Zn'?`Pirinçte ikinci element çinkodur. Müşteri %${lo}–${hi} istiyor.`:'Çinko katarsan pirinç olur. Bronzda sıfır bırak.'],['Sn',0,50,1,el=='Sn'?lo:0,el=='Sn'?hi:0,el=='Sn'?`Bronzda ikinci element kalaydır. Müşteri %${lo}–${hi} istiyor.`:'Kalay katarsan bronz olur. Pirinçte sıfır bırak.']],
+ (el=='Zn'?'Pirinç = Cu + Zn.':'Bronz = Cu + Sn.')+` Oran iş emrinde yazıyor: %${lo}–${hi}.`,el=='Zn'?'Pirinç = Cu + Zn.':'Bronz = Cu + Sn.'),
+ T('alasim:sicaklik:'+el,(el=='Zn'?'Pirinç':'Çan bronzu')+' döküm sıcaklığı','Döküm sıcaklığına getir.',tlo,thi,1600,(el=='Zn'?`Pirinç ~920 °C’de sıvıdır. 50–100 °C üstü yeter: ${tlo}–${thi} °C. Fazlası çinkoyu buharlaştırır.`:`Yüksek kalaylı bronz ~890 °C’de tam sıvıdır. ${tlo}–${thi} °C’de dök.`)+EK,'Saf bakırdan (1085 °C) daha düşük sıcaklıkta ergidi, alaşımlama bunu sağlar.'));
+const castSimple=(out,col)=>S('kum','Karmaşık şekil istiyor. Sıvıyken kalıba dök.',out,col,H('Kalıbı doldur. Çizgide bırak.','Dök',82,94,'Kalıp doluluğu','Döküm karmaşık şekilleri tek seferde verir.',{pour:1}));
+/* toz */
+const atom=(a,out,col)=>{const o={su:['Su atomizasyonu','Su: ucuz ve düzensiz taneli toz verir ama oksit fazladır.'],gaz:['Argonla gaz atomizasyonu','Gaz: küresel, akıcı, düşük oksitli toz verir ama pahalıdır.'],merkez:['Merkezkaç atomizasyon','Merkezkaç: küresel ve temiz çelik tozu, dar boyut dağılımı verir.'],ind:['Oksit indirgeme','Oksit indirgeme: sünger demir ve W tozu için kullanılır.'],ogut:['Mekanik öğütme','Öğütme gevrek malzemelere uygundur.']};
+ const tip={su:'Presleneceği için taneler birbirine kilitlenmeli (düzensiz) ve ucuz olmalı. Su atomizasyonunda su damlası ile metal damlası çarpışır.',gaz:'Oksijen afinitesi yüksek malzemede su kullanılırsa yüzey oksit olur. Ar gibi inert gazla ya da vakumda atomize et.',merkez:'Küresel, temiz ve dar boyutlu çelik tozu merkezkaç ile elde edilir.',ind:'W çok yüksek sıcaklıkta ergir, sıvı hale getirip atomize edilmez. Oksidinden indirgenir.'}[a];
+ const why={su:'Düzensiz taneler iyi kilitlenir, ham dayanım yüksek olur. Su damlası ile ergiyik damlasının çarpışması tozu oluşturur.',gaz:'İnert gaz oksit tabakasını önler. Küresel toz iyi akar, MIM ve 3B baskıya uygundur.',merkez:'Dönen diskten savrulan damlalar küresel çelik tozu olur, boyut dağılımı dardır.',ind:'WO₃ hidrojenle indirgenip W tozu olur, sonra karbürlenir.'}[a];
+ const others=Object.keys(o).filter(k=>k!=a&&!(a=='gaz'&&k=='merkez')&&!(a=='su'&&k=='merkez')&&!(a=='merkez'&&k=='gaz')).slice(0,3);
+ return S('atom','Önce toz lazım. Toz metalurjisi salonuna geç.',out,col,P('toz:'+a,'Toz üretimi: '+o[a][0],'Bu parça için tozu nasıl üreteceksin?',[[o[a][0]],...others.map(k=>o[k])],tip,why,{fx:'spark'}))};
+const mixlube=S('karistir','Tozu kalıba koymadan önce katkılarla karıştır.','Karışım toz','#9aa3a5',
+ P('toz:yaglayici','Yağlayıcının görevi','Parça kalıptan sıyrılırken çatlıyor. Karışıma ne eklersin?',[['Yağlayıcı'],['Bağlayıcı','Bağlayıcı tozları bir arada tutar. Kalıp sürtünmesini azaltan yağlayıcıdır.'],['Su','Metal tozunu oksitler.']],
+ 'Yağlayıcı toz-kalıp sürtünmesini azaltır. Bağlayıcı tozları bir arada tutar.','Yağlayıcı sürtünmeyi azaltır ve parçanın kalıptan çıkmasını sağlar. Bağlayıcı ise tozları bir arada tutar.'));
+const press=(lo,hi,w)=>S('pres','Toz karıştı. Kalıpta sıkıştır.','Yeşil parça','#9aa3a5',
+ H(w,'Presle',lo,hi,'Sıkıştırma','Sinterlenmemiş bu parçaya <b>yeşil parça</b> denir. Dayanımının çoğu tanelerin mekanik kilitlenmesinden gelir.'));
+const debind=S('debind','Yeşil parçanın içinde yağlayıcı var. Doğrudan yüksek ısıya sokma.','Temiz yeşil parça','#9aa3a5',
+ P('toz:debind','Bağlayıcı giderme nedeni','Isıtmayı nasıl yaparsın?',[['Yavaş: katkılar çatlatmadan uçsun'],['Aniden en yüksek ısıya çıkarım','Hızlı gazlaşma çatlak ve şişme yapar.'],['Hiç ısıtmam, katkı içeride kalsın','Kalan karbon bileşimi değiştirir, parça şişer.']],
+ 'Uzaklaştırılmazsa hızlı gazlaşma çatlak ve şişme, kalan karbon bileşim değişimi yapar.','Katkılar yavaşça uçtu. Hızlı gazlaşma çatlak ve şişme, kalan karbon bileşim değişimi yapardı.'));
+const sinter=(c,lo,hi,max,tip,why,atm)=>S('sinter','Taneler sadece birbirine değiyor. Bağlanmaları için ısı lazım.','Sinterlenmiş parça','#a8b2b5',
+ T('sinter:'+c,'Sinterleme sıcaklığı ('+c+')','Fırını sinterleme sıcaklığına getir.',lo,hi,max,tip,why),
+ ...(atm?[P('sinter:atm','Sinterleme atmosferi','Fırının içinde hangi gaz olsun?',[['H₂ / N₂ / Ar ya da vakum'],['Hava','Toz yüzeyi çok geniştir, havada oksitlenir.'],['Saf oksijen','Metali yakar, oksit yaparsın.']],'Amaç oksitlenmeyi önlemek.','Koruyucu atmosfer (H₂, N₂, Ar) ya da vakum oksitlenmeyi önler.')]:[]));
+const poro=(p,t)=>{const v=Math.round((1-p/t)*100);const f=x=>String(x).replace('.',',');return S('lab','Teslimden önce gözenek oranını ölç.','Ölçülmüş parça','#a8b2b5',
+ P('toz:gozenek','Gözeneklilik hesabı',`Parça yoğunluğu ${f(p)} g/cm³, teorik yoğunluk ${f(t)} g/cm³. Gözenek oranı kaç?`,[['%'+v],['%'+(100-v),'Bu doluluk oranı. 1’den çıkarmayı unuttun.'],['%'+(v+15),'Formül: (1 − ρparça/ρteorik) × 100.'],['%'+(v<5?v+7:Math.round(v/2)),'Formül: (1 − ρparça/ρteorik) × 100.']],
+ '% gözenek = (1 − ρparça/ρteorik) × 100',`(1 − ${f(p)}/${f(t)}) × 100 = %${v}. TM’nin güçlü yanı bu oranın kontrol edilebilmesidir.`))};
+const magnet=(tut)=>S('lab','Paslanmazın türünü mıknatısla doğrula.','Onaylı paslanmaz','#c4d0d3',
+ P('pasl:'+(tut?'fer':'ost'),tut?'Ferritik: HMK, manyetik':'Östenitik: YMK, manyetik değil','Mıknatısı yaklaştırdın. Doğru ürettiysen ne olmalı?',
+ tut?[['Yapışır: yapı HMK ferrit'],['Yapışmaz: yapı YMK östenit','Östenit için Ni gerekirdi, sen eklemedin.'],['Yapışmaz: yapı HMK ferrit','Ferrit manyetiktir.']]:[['Yapışmaz: yapı YMK östenit'],['Yapışır: yapı HMK ferrit','18Cr 8Ni östenitiktir.'],['Yapışır: yapı YMK östenit','Östenit YMK’dir ama manyetik değildir.']],
+ 'Östenitik: YMK, manyetik değil (304). Ferritik: HMK, manyetik (430).',tut?'Ferritik paslanmaz HMK’dir ve manyetiktir.':'Nikel östeniti (YMK) oda sıcaklığında kararlı tutar, mıknatıs tutmaz.'));
+const E=(s,mn,mx,st,lo,hi,no)=>[s,mn,mx,st,lo,hi,no];
+const FE2='Cevherin %50’si demir. İstenen tonajın 2 katını kaz.',CU1='Cevherin yalnızca %1’i bakır. İstenen tonajın 100 katını kaz.',AL4='4 birim boksit → 2 birim Al₂O₃ → 1 birim Al. Tonajın 4 katını kaz.',HU='Hurdada kayıp küçük, tonajı aynen al.';
+
+const CH=[['dokme','Dökme demirler','Gri, beyaz, küresel, temperli'],['celik','İkincil çelik üretimi','Pota, vakum, sürekli döküm'],['alum','Alüminyum','Bayer ve Hall-Héroult'],['bakir','Bakır, pirinç, bronz','Piro ve hidro yolları'],['sinif','Paslanmaz ve takım çeliği','Cr, Ni, C ve karbürler'],['toz','Toz metalurjisi','Atomizasyondan sinterlemeye']];
+/* id, bölüm, ürün, tonaj, müşteri sözü, malzeme, çeldirici malzemeler, ücret, iş emri şartları, aşamalar */
+const OR=[
+ {id:'motor',ch:'dokme',n:'Motor bloğu',t:5,say:'Usta, bana 5 ton motor bloğu lazım. Motor çalışırken titremesin, titreşimi yutsun. Tezgâhta da kolay işlensin.',m:'gri',x:['beyaz','ost','al'],pay:900,spec:['Titreşim sönümlemeli','Kolay işlenmeli'],steps:[ore('hematit',2,FE2),bf,ironMelt('gri',1.8,3,'Sıvı dökme demir'),castIron(0,'Gri döküm'),micro('lamel','Lamel uçları keskindir, gerilmeyi yığar ve çatlağı başlatır. Aynı lameller titreşimi sönümler.')]},
+ {id:'disk',ch:'dokme',n:'Fren diski',t:2,say:'Fren diski istiyorum, 2 ton. Fren yapınca ötmesin, titremesin. Sertliği 200 HB civarı olsun, torna yesin.',m:'gri',x:['beyaz','takim','pirinc'],pay:800,spec:['Yaklaşık 200 HB','Titreşim sönümlemeli'],steps:[ore('hematit',2,FE2),bf,ironMelt('gri',1.8,3,'Sıvı dökme demir'),castIron(0,'Gri döküm'),micro('lamel','Lamel grafit: titreşim sönümleme, işlenebilirlik ve yüksek basma dayanımı.')]},
+ {id:'cene',ch:'dokme',n:'Kırıcı çenesi',t:3,say:'Taş ocağım var. Kırıcı çenem iki haftada eriyor. 400 HB üstü, aşınmayan bir demir dök. Kırılgan olması dert değil.',m:'beyaz',x:['gri','sfero','dusukC'],pay:950,spec:['400 HB üstü sertlik','Aşınmaya dayanmalı'],steps:[ore('hematit',2,FE2),bf,ironMelt('beyaz',.8,1.4,'Sıvı dökme demir (düşük Si)'),castIron(1,'Beyaz döküm'),micro('sementit','Karbon Fe₃C olarak bağlı. Sertlik ve gevreklik buradan gelir.')]},
+ {id:'krank',ch:'dokme',n:'Krank mili',t:2,say:'Krank mili dökülsün istiyorum ama gri dökümden yaptırdım, çatlak yürüdü gitti. Çatlağı durduran, sünek bir döküm yok mu?',m:'sfero',x:['gri','beyaz','anotcu'],pay:1100,spec:['Sünek olmalı','Dökümle yapılmalı'],steps:[ore('hematit',2,FE2),bf,ironMelt('gri',1.8,3,'Sıvı dökme demir'),
+  S('pota','Dökmeden hemen önce sıvıya küçük bir ilave yapıp grafitin şeklini değiştir.','Modifiye sıvı demir','#ffb347',P('dd:mg','Küreselleştirme (modifikasyon)','Grafit küre olsun. Potaya ne atarsın?',[['Az miktarda Mg (ya da Ce)'],['Kireç (CaO)','CaO kükürt giderir, grafiti küreselleştirmez.'],['Alüminyum','Al deoksidandır.'],['Kükürt','Kükürt Mg’yi tüketir, küreselleşmeyi bozar.']],'Modifikasyon: döküm öncesi sıvıya az miktarda Mg veya Ce.','Mg grafiti küreye çevirir. Küre süreksizdir ve keskin ucu yoktur, çatlak ilerleyemez.',{fx:'spark'})),
+  castIron(0,'Sfero döküm'),micro('kure','Küreler birbirine bağlı değil, keskin uçları da yok. Çatlak ilerlemez.')]},
+ {id:'boru',ch:'dokme',n:'Boru bağlantısı',t:1,say:'Tesisatçıyım. Boru dirseği ve te lazım, 1 ton. Önce beyaz dökülüp sonra fırında sünekleştirilenlerden istiyorum.',m:'temper',x:['beyaz','gri','yuksekC'],pay:1200,spec:['Sünek ve tok','Beyaz dökümden tavlanmış'],steps:[ore('hematit',2,FE2),bf,ironMelt('beyaz',.8,1.4,'Sıvı dökme demir (düşük Si)'),castIron(1,'Beyaz döküm (gevrek)'),
+  S('isil','Sementit gevrek. Uzun bir tavlamayla karbonu grafite çevir.','Temperli döküm','#6b7a80',T('dd:temper','Temperleme sıcaklığı','Tavlama sıcaklığını ayarla.',800,900,1300,'Temperleme yaklaşık 800–900 °C’dedir.','Fe₃C → 3Fe + C.'),P('dd:sure','Temperleme süresi','Ne kadar bekletirsin?',[['Uzun süre'],['Birkaç dakika','Sementitin parçalanması difüzyonla olur, zaman ister.'],['Isınır ısınmaz su veririm','Su verme sertleştirir. Biz sünek yapmak istiyoruz.']],'Sementitin parçalanması yavaştır.','Uzun tavlamada Fe₃C → 3Fe + C olur, karbon rozet şeklinde toplanır.')),
+  micro('rozet','Rozet şekilli temper grafiti: sünek ve tok yapı.')]},
+
+ {id:'insaat',ch:'celik',n:'İnşaat demiri',t:10,say:'Şantiyeye 10 ton inşaat demiri. Bükerken çatlamasın, kaynak da tutsun. Hurdadan yapabilirsin.',m:'dusukC',x:['yuksekC','gri','takim'],pay:1000,spec:['Sünek, kaynaklanabilir','Düşük karbonlu'],steps:[ore('hurda',1,HU),
+  steelMelt([E('C',0,1.2,.02,.04,.2,'Düşük karbonlu çelikte C %0,2 altındadır. Fazlası sünekliği ve kaynaklanabilirliği düşürür.')],'Oksijen üfleyip karbonu ayarla.','Düşük karbonlu: C < 0,2. Orta: 0,2–0,5. Yüksek: > 0,5.','Karbon azaldıkça perlit azalır, süneklik ve kaynaklanabilirlik artar.','celik:dusukC','Düşük karbonlu çelik sınırı'),
+  pota(deox,desulf,argon),cc('kutuk','Kütük',1),roll('İnşaat demiri',1050,1250,1600,'Çelik')]},
+ {id:'levha',ch:'celik',n:'Gemi sacı',t:20,say:'Tersaneden geliyorum. 20 ton geniş sac lazım, geminin gövdesine kaynatacağız. İçinde gaz boşluğu istemem.',m:'dusukC',x:['yuksekC','beyaz','mar'],pay:1200,spec:['Yassı ürün','Düşük karbonlu','Gazsız'],steps:[ore('hematit',2,FE2),bf,
+  steelMelt([E('C',0,4,.02,.04,.2,'Pik demirden geldi, karbonu yüksek. Düşük karbonlu çelik için 0,2 altına indir.')],'Pik demirin karbonunu oksijenle yak.','Düşük karbonlu: C < 0,2.','Karbonu %4 dolayından 0,2 altına indirdin, artık dökme demir değil çelik.','celik:dusukC','Düşük karbonlu çelik sınırı'),
+  pota(deox,argon),vak,cc('slab','Slab'),roll('Sac levha',1050,1250,1600,'Çelik')]},
+ {id:'ray',ch:'celik',n:'Tren rayı',t:15,say:'Demiryolundan. 15 ton ray. Tekerlek altında ezilmesin, sert ve mukavim olsun. Geçen sefer içinden hidrojen çatlağı çıktı, bu sefer çıkmasın.',m:'yuksekC',x:['dusukC','gri','fer'],pay:1300,spec:['Sert ve mukavim','Yüksek karbonlu','Hidrojen çatlağı yok'],steps:[ore('hurda',1,HU),
+  steelMelt([E('C',0,2.5,.05,.55,1,'Yüksek karbonlu çelikte C %0,5 üstündedir. %1 üstü ray için fazla gevrek.')],'Karbonu ayarla.','Yüksek karbonlu: C > 0,5. Ray için 0,55–1 arasında kal.','Karbon arttıkça perlit ve sementit artar: sertlik yükselir, süneklik düşer.','celik:yuksekC','Yüksek karbonlu çelik sınırı'),
+  pota(desulf,mang),vak,cc('blum','Blum',1),roll('Ray profili',1050,1250,1600,'Çelik')]},
+ {id:'aks',ch:'celik',n:'Kamyon aksı',t:4,say:'Kamyon aksı lazım. Döküm olmaz, darbe yiyecek. Sertleşebilen, tok bir çelikten dövülsün.',m:'alasim',x:['dusukC','gri','pirinc'],pay:1500,spec:['Dövme parça','4140: %0,40 C, Cr-Mo'],steps:[ore('hurda',1,HU),
+  steelMelt([E('C',0,1.2,.02,.34,.46,'4140’taki son iki rakam karbonu verir: %0,40.'),E('Cr',0,6,.1,.7,1.3,'4140 yaklaşık %1 Cr içerir.'),E('Mo',0,3,.05,.1,.35,'4140 yaklaşık %0,2 Mo içerir.')],'4140 bileşimini kur.','4140: %0,40 C, yaklaşık %1 Cr, %0,2 Mo. Toplam alaşım %5 altında kalır.'+EK,'Düşük alaşımlı çelikte toplam alaşım kabaca %5 altındadır. Sertleşebilirlik ve tokluk artar.','celik:4140','Düşük alaşımlı çelik (4140)'),
+  pota(deox,argon),cc('blum','Blum'),
+  S('dovme','Darbe yiyecek parça. Sıcakken çekiçle şekil ver.','Dövülmüş aks','#8c9ca2',T('dovme:t','Çelik dövme sıcaklığı','Dövme sıcaklığına ısıt.',1000,1200,1600,'4140 için 1000–1200 °C. 850 °C altında dövme, çatlar.'+EK,'Metal katı ama yumuşak.'),{k:'hammer',q:'İbre yeşildeyken çekici indir. 4 isabet gerekiyor.',why:'Dövmede taneler parçanın şeklini izler, bu yüzden darbeye dökümden iyi dayanır.'+EK}),
+  S('isil','Şekil tamam, sıra sertleştirmede.','Islah edilmiş aks','#8c9ca2',...quench(830,880,'4140'))]},
+
+ {id:'jant',ch:'alum',n:'Alüminyum jant',t:5,say:'Arabama hafif jant istiyorum. Seri yapacağız, bana 5 ton hafif metal lazım. Doğadan, sıfırdan üret.',m:'al',x:['gri','pirinc','fer'],pay:1500,spec:['Hafif olmalı','Dökümle şekillenecek'],steps:[ore('boksit',4,AL4),...bayer,hall,S('kum','Sıvı alüminyum hazır, karmaşık şekli kalıpta ver.','Döküm jant','#cfd9dc',T('al:dokum','Alüminyum döküm sıcaklığı','Metali döküm sıcaklığına getir.',680,780,1200,'Al 660 °C’de ergir. Biraz üstü yeter: 680–780 °C.'+EK,'Fazla ısıtsan gaz çözünür, gözenek olur.'),H('Kalıbı doldur. Çizgide bırak.','Dök',82,94,'Kalıp doluluğu','Jant kalıptan çıktı.',{pour:1}))]},
+ {id:'folyo',ch:'alum',n:'Alüminyum folyo',t:3,say:'Mutfak folyosu üretiyorum. 3 ton hafif, ince açılabilen metal ver.',m:'al',x:['beyaz','bronz','takim'],pay:1500,spec:['İnce açılabilmeli','Yassı ürün'],steps:[ore('boksit',4,AL4),...bayer,hall,cc('slab','Alüminyum slab'),roll('Folyo',400,520,800,'Alüminyum')]},
+
+ {id:'kablo',ch:'bakir',n:'Elektrik kablosu',t:1,say:'Elektrikçiyim. 1 ton kablo bakırı. Direnci düşük olsun, saflığı en üst seviyede. Sahada sülfürlü damar varmış, onu kullan.',m:'cu',x:['anotcu','pirinc','bronz'],pay:1900,spec:['%99,99 Cu','Sülfürlü cevherden'],steps:[ore('kalkopirit',100,CU1),...cuSulf,cc('kutuk','Bakır kütük'),roll('Bakır tel',750,900,1200,'Bakır')]},
+ {id:'katot',ch:'bakir',n:'Katot bakır',t:2,say:'Bana 2 ton katot bakır. Bizim sahadaki cevher yeşil, karbonatlı. Fırına sokmadan çözeltiyle hallet.',m:'cu',x:['anotcu','bronz','al'],pay:1400,spec:['%99,99 Cu','Karbonatlı cevherden'],steps:[ore('malakit',100,CU1),...cuOx]},
+ {id:'musluk',ch:'bakir',n:'Pirinç musluk',t:1,say:'Musluk imalatçısıyım. Sarı, parlak pirinç istiyorum. Bakırı yeşil cevherden al, ikinci metali %35 civarı kat.',m:'pirinc',x:['bronz','cu','al'],pay:1600,spec:['İkinci element %33–39','Karbonatlı cevherden'],steps:[ore('malakit',100,CU1),...cuOx,cuAlloy('Zn',33,39,'Sıvı pirinç','#e8b93c',960,1060),castSimple('Musluk','#e0b23a')]},
+ {id:'can',ch:'bakir',n:'Bronz çan',t:1,say:'Saat kulesine çan dökülecek. Tok ve uzun çınlasın, bronz olsun. İkinci metali %20 civarı kat. Cevher yeşil damardan.',m:'bronz',x:['pirinc','gri','cu'],pay:1700,spec:['İkinci element %18–23','Karbonatlı cevherden'],steps:[ore('malakit',100,CU1),...cuOx,cuAlloy('Sn',18,23,'Sıvı bronz','#d08a3e',950,1150),castSimple('Çan','#b9783a')]},
+
+ {id:'tank',ch:'sinif',n:'Süt tankı',t:3,say:'Mandıracıyım. Paslanmayacak, kolay şekil alacak bir tank. Geçen aldığıma mıknatıs yapıştı, bu yapışmasın.',m:'ost',x:['fer','mar','dusukC'],pay:1500,spec:['Paslanmaz','Manyetik değil'],steps:[ore('hurda',1,HU),
+  steelMelt([E('Cr',0,30,.5,17,19.5,'Östenitik paslanmaz 18Cr 8Ni’dir. Cr yaklaşık 18 olmalı.'),E('Ni',0,20,.5,7,10,'Östenitik için Ni yaklaşık 8 olmalı. Ni yoksa ferritik olur.')],'Krom ve nikeli ayarla.','Östenitik: 18Cr 8Ni.','En az ~%10,5 Cr yüzeyde koruyucu Cr₂O₃ filmi yapar. Ni yapıyı östenitik tutar.','pasl:188','Östenitik paslanmaz: 18Cr 8Ni'),
+  pota(argon),cc('slab','Paslanmaz slab'),roll('Paslanmaz sac',1050,1250,1600,'Çelik'),magnet(0)]},
+ {id:'kapak',ch:'sinif',n:'Buzdolabı kapağı',t:3,say:'Buzdolabı kapağı için paslanmaz sac. Üstüne magnet yapışsın, nikel pahalı, koyma.',m:'fer',x:['ost','al','dusukC'],pay:1400,spec:['Paslanmaz','Manyetik, nikelsiz'],steps:[ore('hurda',1,HU),
+  steelMelt([E('Cr',0,30,.5,15,20,'Ferritik paslanmazda Cr %15–20’dir.'),E('Ni',0,20,.5,0,.5,'Nikel istemiyor. Ni eklersen yapı östenite döner, mıknatıs tutmaz.')],'Krom ve nikeli ayarla.','Ferritik: %15–20 Cr, nikelsiz.','Ferritik paslanmaz %15–20 Cr içerir, HMK yapıdadır.','pasl:1520','Ferritik paslanmaz: %15–20 Cr'),
+  pota(deox),cc('slab','Paslanmaz slab'),roll('Paslanmaz sac',1050,1250,1600,'Çelik'),magnet(1)]},
+ {id:'bicak',ch:'sinif',n:'Şef bıçağı',t:1,say:'Aşçıyım. Paslanmasın ama jilet gibi keskin kalsın. Yumuşak paslanmaz istemiyorum, su verilmişinden.',m:'mar',x:['ost','fer','yuksekC'],pay:1600,spec:['Paslanmaz','Su verilip sertleştirilmiş'],steps:[ore('hurda',1,HU),
+  steelMelt([E('Cr',0,30,.5,11,15,'420 paslanmazda Cr %12–14 civarıdır. En az %10,5 olmazsa paslanır.'),E('C',0,1.2,.02,.15,.5,'Martenzitik türde karbon daha fazladır. Bıçak için %0,15–0,5.')],'Krom ve karbonu ayarla.','Martenzitik: diğer paslanmazlardan daha fazla karbon. 420 için ~%13 Cr, %0,15–0,5 C.'+EK,'Karbon fazla olduğu için su verince sert martenzit oluşabilir.','pasl:mar','Martenzitik paslanmaz: daha fazla karbon'),
+  cc('slab','Paslanmaz slab'),roll('Bıçak sacı',1050,1250,1600,'Çelik'),S('isil','Şekli tamam ama hâlâ yumuşak.','Sertleştirilmiş bıçak','#d4dfe2',...quench(980,1070,'420'))]},
+ {id:'matkap',ch:'sinif',n:'Matkap ucu',t:1,say:'Matkap ucu üretiyorum. Delerken kızarıyor ama yine de sertliğini kaybetmesin.',m:'takim',x:['ost','yuksekC','beyaz'],pay:1700,spec:['Sıcak sertlik','Aşınma direnci'],steps:[ore('hurda',1,HU),
+  steelMelt([E('C',0,2,.05,.7,1.4,'Takım çeliğinde karbon yüksektir, karbür yapacak karbon lazım.'),E('W',0,20,.5,4,19,'W sert ve sıcakta dayanıklı karbür yapar. Belirgin miktarda ekle.'),E('Mo',0,12,.5,2,10,'Mo da karbür yapıcıdır, ekle.'),E('V',0,6,.25,.75,5,'V çok sert karbür yapar, ekle.'),E('Cr',0,30,.5,3,6,'Yaklaşık %4 Cr yeter. Bu paslanmaz değil.')],'Karbür yapıcıları ekle.','Takım çeliği: yüksek C ile W, Mo, V, Cr. Örnek (M2): 0,85C 6W 5Mo 2V 4Cr.'+EK,'W, Mo, V, Cr karbürleri aşınma direnci ve sıcak sertlik sağlar.','takim:karbur','Takım çeliği: C + W, Mo, V, Cr'),
+  cc('kutuk','Takım çeliği kütüğü'),roll('Matkap çubuğu',1000,1180,1600,'Takım çeliği'),S('isil','Ucu sertleştir.','Sertleştirilmiş uç','#b4c0c4',...quench(1190,1240,'Takım çeliği'))]},
+
+ {id:'burc',ch:'toz',n:'Yağlı burç',t:.2,say:'Motorun içine burç lazım, yağlamaya kimse ulaşamıyor. Kendi kendini yağlayan bir şey yok mu?',m:'tmbronz',x:['bronz','pirinc','wcco'],pay:1300,spec:['Kendinden yağlamalı','Gözenek ~%25'],start:'Bronz çubuk (depodan)',steps:[atom('su','Bronz tozu','#b9783a'),mixlube,press(45,60,'Az sıkıştır, gözenek kalsın. Yeşil bölgede bırak.'),debind,
+  sinter('bronz',780,840,1400,'90Cu-10Sn yaklaşık 855 °C’de sıvılaşmaya başlar. Altında kal: 780–840 °C.'+EK,'Katı hal sinterlemesinde ergime olmaz, bağ <b>atomsal difüzyonla</b> kurulur. Hoca “yüzeysel ergime” dediyse slayttan teyit et.',1),poro(6.6,8.8),
+  S('emdir','Gözenekler boş. İçlerine yağ doldur.','Yağ emdirilmiş burç','#b9783a',P('toz:yag','Kendinden yağlamalı yatak','Yağ nereye gider?',[['Birbirine bağlı gözeneklere'],['Tanelerin içine','Metal tanesi dolu katıdır, yağ girmez.'],['Yalnızca yüzeye','Yüzeydeki yağ kısa sürede biter.']],'TM’de gözeneklilik kontrol edilebilir. Gözenekler yağ deposudur.','Mil ısınınca yağ gözeneklerden çıkar, soğuyunca geri çekilir.',{fx:'bub'}))]},
+ {id:'filtre',ch:'toz',n:'Sıcak gaz filtresi',t:.2,say:'Baca gazı 600 derece, kumaş filtre yanıyor. Metalden ama içinden gaz geçen bir filtre istiyorum.',m:'tmfiltre',x:['ost','super','al'],pay:1400,spec:['Gaz geçirmeli','Gözenek ~%40'],start:'Paslanmaz çubuk (depodan)',steps:[atom('merkez','Küresel çelik tozu','#a8b2b5'),press(20,34,'Çok hafif sıkıştır. Gaz geçecek yol kalmalı.'),
+  sinter('çelik',1050,1300,1700,'Sıcaklık, ergime sıcaklığının (Kelvin) 0,7–0,9’udur. Demir için 1811 K × 0,7–0,9 ≈ 1000–1350 °C. Ortasını hedefle: 1050–1300 °C.','Kelvin ile 0,7–0,9 Te kuralı. Önce boyun oluşur, sonra boyun büyür ve gözenek küçülür.',1),poro(4.74,7.9)]},
+ {id:'disli',ch:'toz',n:'Toz metal dişli',t:1,say:'Elektrikli el aletine yılda bir milyon küçük dişli. Talaş kaldırmadan, ölçüsünde çıksın. Ucuz olsun.',m:'tmcelik',x:['takim','gri','super'],pay:1300,spec:['Seri üretim, az talaş','Ucuz toz'],start:'Sıvı çelik (depodan)',steps:[atom('su','Düzensiz çelik tozu','#9aa3a5'),mixlube,press(74,88,'Sıkı presle, gözenek az kalsın.'),debind,
+  sinter('çelik',1050,1300,1700,'Demir için 1811 K × 0,7–0,9. Ortası: 1050–1300 °C.','İtici güç yüzey enerjisinin azalmasıdır. İnce toz daha hızlı sinterlenir.',1)]},
+ {id:'kesici',ch:'toz',n:'WC-Co kesici uç',t:.1,say:'Torna ucu istiyorum. Çelik keserken aşınmasın. Volfram karbür diyorlar, dökebilir misin?',m:'wcco',x:['takim','beyaz','tmbronz'],pay:1800,spec:['Volfram karbür esaslı','Çok sert'],start:'WO₃ (depodan)',steps:[atom('ind','WC tozu','#5c666a'),
+  S('karistir','Karbür taneleri tek başına tutunmaz. Bağlayıcı metali karıştır.','WC + Co karışımı','#6d777b',P('toz:co','WC-Co’da bağlayıcı metal','WC tanelerini hangi metal bağlar?',[['Kobalt (Co)'],['Kalay (Sn)','Kalay düşük sıcaklıkta ergir, bronz elementidir.'],['Çinko (Zn)','Çinko pirinç elementidir, sinterlemede buharlaşır.']],'Adı üstünde: WC-Co.','Kobalt sinterlemede sıvılaşıp WC tanelerini sarar.')),
+  press(74,88,'Sıkı presle.'),debind,
+  sinter('WC-Co',1325,1475,2000,'Sıvı faz sinterlemesi: Co sıvılaşmalı ama WC katı kalmalı. 1325–1475 °C.'+EK,'Gerçek sıvı oluşumu yalnızca <b>sıvı faz sinterlemesinde</b> vardır, örneği WC-Co’dur.')]},
+ {id:'turbin',ch:'toz',n:'Türbin diski',t:.3,say:'Uçak motoru diski. Süper alaşım olacak. Tozda oksit, parçada gözenek istemiyorum, yorulmadan kırılır.',m:'super',x:['tmfiltre','gri','ost'],pay:2000,spec:['Oksitsiz toz','Gözeneksiz'],start:'Süper alaşım çubuk (depodan)',steps:[atom('gaz','Küresel süper alaşım tozu','#aebabd'),
+  S('pres','Tozu sıkıştır ama sıradan presleme gözenek bırakır.','Tam yoğun disk','#aebabd',P('toz:hip','HIP ile gözenek kapatma','Hangi yöntemi seçersin?',[['Sıcak izostatik presleme (HIP)'],['Tek yönlü soğuk presleme','Gözenek kalır. Gözenek çentik gibi davranır.'],['Preslemem, gevşek sinterlerim','En gözenekli sonucu verir, filtre için uygundur.']],'Gözenek azaltmak için her yönden sıcakta basınç uygulanır.','HIP sıcakta her yönden basar, gözenek kapanır. Gözenek kalsaydı gerilme yığar, tokluk ve yorulma ömrü düşerdi.'),
+   H('Basıncı yükselt. Yeşil bölgede bırak.','Basınç ver',84,96,'Yoğunluk','Tam yoğunluğa ulaştı.')),poro(8.12,8.2)]}
+];
+/* Müşterinin teslimdeki sorusu: [bölüm, soru, doğru, yanlış, yanlış, açıklama] */
+const QS=[
+['dokme','Gri dökme demire neden gri diyorsunuz?','Kırık yüzeyinin renginden','Boyandığı için','Gri cevherden yapıldığı için','Adlar kırık yüzeyin renginden gelir.'],
+['dokme','Çelik nerede bitip dökme demir nerede başlıyor?','Yaklaşık %2,1 C','%0,8 C','%4,3 C','Sınır yaklaşık %2,1 C. %4,3 ise ötektik noktadır.'],
+['dokme','Demirin en kolay ergidiği bileşim hangisi?','%4,3 C, ~1147 °C','%2,1 C, ~988 °C','%0,2 C, ~1600 °C','Ötektik nokta %4,3 C ve ~1147 °C’dir. 988 °C, Fe-FeS ötektiğidir.'],
+['dokme','Bende C %3,4, Si %1,8, P %0. Karbon eşdeğerim kaç?','4,0','5,2','3,4','CE = %C + (%Si + %P)/3 = 3,4 + 0,6 = 4,0.'],
+['dokme','Gri dökümde çatlak neden kolay yürüyor?','Lamel uçları keskin, gerilme yığıyor','Grafit küre şeklinde','İçinde hiç grafit yok','Keskin lamel uçları gerilmeyi yığar ve çatlağı başlatır.'],
+['dokme','Temperlerken içeride ne oluyor?','Fe₃C → 3Fe + C','Fe + C → Fe₃C','Mg grafiti yuvarlıyor','Sementit parçalanır, karbon rozet grafit olur.'],
+['celik','İkincil çelik üretimini neden yapıyorsunuz?','Gaz ve kükürt gidermek, bileşimi ayarlamak','Cevheri zenginleştirmek','Çeliği ucuza ergitmek','Gaz gidermek, kükürdü azaltmak, C, Mn, Si ayarı ve alaşımlama için.'],
+['celik','Kükürt çeliğe ne yapar?','Sıcak kırılganlık','Soğuk kırılganlık','Sertleşebilirlik','S → sıcak kırılganlık. P → soğuk kırılganlık.'],
+['celik','Peki fosfor?','Soğuk kırılganlık','Sıcak kırılganlık','Tokluk artışı','P gevreklik verir: soğuk kırılganlık.'],
+['celik','Hem mukavemeti hem tokluğu artıran yol var mı?','Taneyi küçültmek','Karbonu artırmak','Fosfor eklemek','Hall-Petch: σy = σ₀ + k·d^(−1/2). Tane küçülünce ikisi de artar.'],
+['celik','Çelikte silisyum ne sağlıyor?','Oksidasyon direnci','Sıcak kırılganlığı önleme','Paslanmazlık','Si oksidasyon direnci sağlar, sünekliği azaltır.'],
+['celik','Azot kalsaydı ne olurdu?','Yaşlanma gevrekliği','Flake çatlağı','Hiçbir şey, azot inerttir','Azot yaşlanma gevrekliği, hidrojen flake çatlağı yapar.'],
+['celik','Sürekli döküm neden ingottan iyi?','Yüksek verim, az enerji, homojen yapı','Daha yavaş ama daha süslü','Sıvı metal gerekmez','Yüksek verim, daha az enerji, daha homojen yapı.'],
+['celik','Sürekli dökümde katı kabuk nerede oluşuyor?','Su soğutmalı bakır kalıpta','Tandişte','Potada','İlk kabuk bakır kalıpta oluşur, sonra su spreyi soğutur.'],
+['celik','Pota fırınında neler yapılıyor?','Isıtma, alaşımlama, kükürt giderme','Yalnızca gaz giderme','Cevher indirgeme','LF: ısıtma, alaşımlama, kükürt giderme. VD/RH: gaz giderme.'],
+['celik','Karbonu artırsak ne kaybederiz?','Süneklik ve kaynaklanabilirlik','Sertlik','Mukavemet','Sertlik ve mukavemet yükselir, süneklik ve kaynaklanabilirlik düşer.'],
+['alum','Alüminyumu neden suda elektroliz etmiyorsunuz?','Katotta Al yerine H₂ çıkar','Su çok pahalı','Alümina suda patlar','Al çok aktiftir, sulu çözeltide önce H₂ çıkar.'],
+['alum','Kriyolit ne işe yarıyor?','İşlem sıcaklığını ~960 °C’ye indirir','Anodu soğutur','Kırmızı çamuru çöktürür','Al₂O₃ ~2070 °C’de ergir. Kriyolitte çözününce ~960 °C yeter.'],
+['alum','Geri dönüşüm ne kadar enerji harcıyor?','Birincil üretimin ~%5’i','Yarısı','Aynısı','Birincil üretim 13–15 kWh/kg. Geri dönüşüm bunun ~%5’i.'],
+['alum','1 kilo alüminyum kaç kWh yiyor?','13–15','1–2','90–100','Yaklaşık 13–15 kWh/kg.'],
+['alum','40 ton boksitten kaç ton alüminyum çıkar?','10 ton','20 ton','40 ton','4 boksit → 2 alümina → 1 Al. 20 ton, alümina miktarıdır.'],
+['alum','Kırmızı çamur neden sorun?','Çok bazik','Çok asidik','Radyoaktif gaz çıkarır','Yüksek bazikliği nedeniyle çevre sorunudur.'],
+['alum','Karbon anotları neden sürekli değiştiriyorsunuz?','CO₂’ye dönüşüp tükeniyorlar','Alüminyumla kaplanıyorlar','Kriyolitte ergiyorlar','C + 2O²⁻ → CO₂ + 4e⁻.'],
+['alum','Alüminyum hücrenin neresinde toplanıyor?','Dipte, katotta','Üstte, anotta','Köpükte','Katotta Al³⁺ + 3e⁻ → Al olur, sıvı Al dipte toplanır.'],
+['bakir','Kablo bakırı neden bu kadar saf olmalı?','Safsızlık elektronları saçar','Saf bakır daha hafiftir','Rengi güzel olsun diye','Az miktarda safsızlık bile iletkenliği düşürür.'],
+['bakir','Anot bakırda kalan asıl kirlilik ne?','Çözünmüş oksijen, Ni, As, Sb, soy metaller','Yalnızca kum','Yalnızca alüminyum','Cu₂O, Ni, As, Sb, Bi, soy metaller. H₂ de bir miktar olabilir. Hocan H₂ dediyse slayttan bak.'],
+['bakir','Blister ne kadar saf?','%98–99','%50–70','%99,99','Mat %50–70, blister %98–99, anot ~%99,5, katot %99,99.'],
+['bakir','Oksitli cevheri hangi yolla işlersiniz?','Hidrometalurji','Pirometalurji','Flotasyon ve konvertör','Oksitli → hidro. Sülfürlü → piro.'],
+['bakir','Elektrokazanımla rafinasyonun farkı ne?','Kazanımda anot çözünmez','Kazanımda elektrik kullanılmaz','İkisi aynı şey','Rafinasyonda anot Cu’dur ve çözünür. Kazanımda Cu çözeltiden gelir.'],
+['bakir','Altın gümüş çıkıyormuş, nerede birikiyor?','Anot çamurunda','Katotta','Elektrolitte','Au, Ag, Se, Te çözünmez, anot çamuruna çöker.'],
+['bakir','Konvertör neden yakıtsız çalışıyor?','Tepkimeler ekzotermik','Elektrikle ısıtılıyor','Zaten soğuk çalışıyor','FeS ve Cu₂S’nin oksitlenmesi ısı verir.'],
+['bakir','Bakır neden bu kadar önemli?','Korozyon direnci ve elektrik iletkenliği','En hafif metal olması','En yüksek sertlik','Yüksek korozyon direnci ve elektrik iletkenliği.'],
+['sinif','Bir çelik paslanmaz sayılmak için en az ne ister?','~%10,5 Cr','~%8 Ni','~%2 C','En az yaklaşık %10,5 Cr gerekir.'],
+['sinif','Paslanmazı paslanmaz yapan nedir?','İnce Cr₂O₃ filmi','Nikel boyası','Yüksek karbon','Yüzeyde koruyucu, ince Cr₂O₃ filmi oluşur.'],
+['sinif','304’ün kristal yapısı ne?','YMK','HMK','Kübik değil','Östenitik 304 YMK’dir. Ferritik 430 HMK’dir.'],
+['sinif','Matkap ucu kızarınca neden yumuşamıyor?','Sert karbürleri var','Çok nikel içerir','Lamel grafiti var','W, Mo, V, Cr karbürleri sıcak sertlik sağlar.'],
+['sinif','Düşük alaşımlı ne demek?','Toplam alaşım kabaca %5 altında','Karbon %5 altında','Hiç alaşım yok','Cr, Ni, Mo, V toplamı kabaca %5 altındadır. Örnek: 4140, 4340.'],
+['sinif','Orta karbonlu çelik hangi aralık?','%0,2–0,5','%0,05–0,1','%2–4','Notlara göre orta: 0,2–0,5. Callister’da 0,25–0,60 geçer.'],
+['toz','Sinterlemeyi yürüten güç ne?','Yüzey enerjisinin azalması','Yerçekimi','Kalıbın basıncı','İtici güç yüzey enerjisinin azalmasıdır. İnce toz daha hızlı sinterlenir.'],
+['toz','Neden bunu dökmüyorsunuz da tozdan yapıyorsunuz?','Net şekle yakın, az talaş','Toz her zaman daha ucuz','Tozdan her boy ve şekil çıkar','Avantaj: az talaş, net şekil, W ve Mo gibi yüksek ergiyenler. Toz ve kalıp ise pahalıdır.'],
+['toz','Yeşil parça gerçekten yeşil mi?','Hayır, sinterlenmemiş demek','Evet, oksitten','Evet, boyadan','Yeşil parça: sıkıştırılmış, sinterlenmemiş parça.'],
+['toz','Su atomizasyonunda toz nasıl oluşuyor?','Su damlası ile ergiyik damlası çarpışıyor','Metal suda çözünüyor','Metal suyla öğütülüyor','★ Su damlası ile ergiyik metal damlası çarpışır, farklı parçacıklar oluşur.'],
+['toz','Küresel çelik tozunu ne verir?','Merkezkaç atomizasyon','Su atomizasyonu','Mekanik öğütme','★ Merkezkaç atomizasyonla küresel çelik tozu elde edilir. Gaz da küresel verir.'],
+['toz','Gözenek parçaya ne yapar?','Mukavemeti ve darbe tokluğunu düşürür','Tokluğu artırır','Yorulma ömrünü uzatır','Gözenek çentik gibi davranır. Mukavemet azalır, darbe tokluğu büyük ölçüde azalır.'],
+['toz','Sinterlemenin ilk aşaması ne?','Taneler arası boyun oluşumu','Tane büyümesi','Kapalı gözenek','Boyun oluşumu → boyun büyümesi → kapalı gözenek ve tane büyümesi.'],
+['toz','Mekanik alaşımlama ne için?','Sıvı halde karışmayan elementler için','Tozu renklendirmek için','Yağlayıcıyı uçurmak için','Sıvıda karışamayan elementler toz halinde mekanik alaşımlanır.'],
+['toz','Karmaşık küçük parçayı tozdan yapamaz mısınız?','Metal enjeksiyon kalıplamayla (MIM) olur','Hiçbir yolla olmaz','Yalnızca dövmeyle olur','Şekil sınırı klasik presleme içindir. MIM ile karmaşık küçük parçalar yapılır.']
+];
+/* ================= ÇİZİMLER ================= */
+const INK='#13211f',ME='#93a7aa',MD='#566b71',ML='#c6d3d3',BR='#b4553d',BD='#8c3d2c',YL='#f2bf3b';
+const r=(x,y,w,h,f,rx=4,x2='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" ${x2}/>`;
+const c=(x,y,R,f,x2='')=>`<circle cx="${x}" cy="${y}" r="${R}" fill="${f}" ${x2}/>`;
+const p=(d,f,x2='')=>`<path d="${d}" fill="${f}" ${x2}/>`;
+const ln=(d,s=INK,w=4,x2='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" ${x2}/>`;
+const tx=(x,y,t,s=16,f='#fff',x2='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="middle" font-weight="700" stroke="none" ${x2}>${t}</text>`;
+const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const LIQ='fill="var(--liq)"';
+/* sıvı: --fill (0-1) ile yükselir */
+const liq=(x,y,w,h,f='var(--liq)')=>`<g stroke="none"><rect class="liq" x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" style="transform-origin:${x}px ${y+h}px"/></g>`;
+const bubs=(x,y,w,h,n=9,s=5)=>{const R=rng(s+x);let o='<g class="bubs" stroke="none">';for(let i=0;i<n;i++)o+=`<circle cx="${x+R()*w}" cy="${y+h}" r="${3+R()*6}" fill="#fff" opacity=".55" style="--h:${-h+10}px;animation-delay:${-R()*3}s"/>`;return o+'</g>'};
+const flame=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="none"><g class="flame"><path d="M0 0C-22-8-20-34-6-54C-4-40 4-44 4-62C22-42 24-12 0 0Z" fill="#ff7a1c"/><path d="M1-2C-9-8-9-20-1-32C3-22 11-14 1-2Z" fill="#ffd84d"/></g></g>`;
+const bolts=(x,y,n,d,v)=>{let o='';for(let i=0;i<n;i++)o+=c(v?x:x+i*d,v?y+i*d:y,4,MD,'stroke-width="2"');return o};
+const mach={
+ kirma:()=>r(300,300,300,50,MD)+p('M340 120L560 120L500 210L400 210Z',ML)+r(385,205,130,95,ME)+`<g class="spin" style="transform-origin:420px 250px">${c(420,250,30,YL)}${ln('M420 226V274M396 250H444')}</g><g class="spin rev" style="transform-origin:482px 250px">${c(482,250,30,YL)}${ln('M482 226V274M458 250H506')}</g>`+[[370,100,20],[410,84,26],[455,96,22],[500,86,24],[530,106,15]].map(([x,y,s])=>p(`M${x-s} ${y+s*.7}L${x-s*.6} ${y-s*.6}L${x+s*.3} ${y-s}L${x+s} ${y}L${x+s*.7} ${y+s*.8}Z`,'var(--batch)')).join('')+r(560,310,250,18,INK,9)+c(580,319,14,ME)+c(790,319,14,ME)+p('M620 308Q690 250 770 308Z','var(--batch)')+r(330,340,30,12,INK)+r(540,340,30,12,INK),
+ tank:(o={})=>r(330,140,240,200,o.body||ML,18)+`<g>${r(348,158,204,164,'#e7f0ef',10)}${liq(350,160,200,160)}${bubs(360,170,180,150)}</g>`+(o.foam?p('M340 160Q350 130 380 144Q395 118 425 138Q450 112 475 138Q505 120 520 142Q550 130 560 160Z','#dfe7dc'):'')+(o.stir!==0?r(442,70,16,190,MD)+`<g class="spin3">${p('M400 256L450 246L500 256L500 270L450 260L400 270Z',MD)}</g>`+r(415,50,70,40,YL,6):'')+r(345,335,20,15,INK)+r(535,335,20,15,INK)+ln('M570 200H660V300',MD,14)+ln('M330 290H250V240',MD,14)+c(250,232,14,'#d9482b')+bolts(340,152,9,27),
+ filtre:()=>r(250,300,400,20,MD)+r(260,320,24,30,INK)+r(616,320,24,30,INK)+[0,1,2,3,4,5,6,7].map(i=>r(300+i*38,140,28,155,i%2?ML:ME)+`<rect x="${309+i*38}" y="155" width="10" height="125" fill="var(--batch)" stroke="none"/>`).join('')+r(262,120,34,185,YL)+r(606,120,34,185,YL)+ln('M640 210H710',MD,16)+c(716,210,20,'#d9482b')+ln('M330 295V340M406 295V340M482 295V340M558 295V340','var(--batch)',5,'class="drip"'),
+ kalsin:()=>`<g transform="rotate(6 450 220)">${r(210,170,480,100,BR,16)}${r(270,160,26,120,MD)}${r(590,160,26,120,MD)}<g class="kiln">${ln('M340 180L370 260M420 180L450 260M500 180L530 260',BD,6)}</g></g>`+c(222,196,38,'var(--hot)')+c(222,196,20,'#ffe27a','class="glow"')+r(270,290,30,60,MD)+r(590,300,34,50,MD)+p('M680 210L760 250V340H680Z',ML)+p('M700 340Q720 300 755 340Z','var(--batch)')+r(120,230,70,120,ME)+flame(180,215,.7),
+ yuksek:()=>p('M390 60H510L545 210L520 310H380L355 210Z',BR)+ln('M379 110H521M366 160H534M356 210H544M366 260H533',BD,4)+r(395,30,110,34,MD)+r(365,308,170,42,ME)+c(450,284,26,'var(--hot)','class="glow"')+ln('M355 235H270V120',MD,18)+r(230,60,80,64,ML,12)+ln('M520 326H640',INK,16)+ln('M520 326H640','var(--hot)',8)+p('M630 310H730L715 350H645Z',MD)+flame(450,34,.8)+p('M560 330L400 60L430 60L600 330Z',ME,'opacity=".0"'),
+ izabe:()=>r(270,170,360,150,BR,20)+[0,1,2,3].map(i=>ln(`M${290+i%2*20} ${200+i*28}H${610-i%2*20}`,BD,3)).join('')+r(360,200,180,96,INK,12)+liq(366,206,168,84,'var(--hot)')+`<rect x="366" y="206" width="168" height="18" fill="#5a4a42" stroke="none"/>`+r(300,90,40,82,MD)+r(560,60,46,112,ME)+r(290,320,30,30,INK)+r(580,320,30,30,INK)+ln('M630 280H720V320',INK,16)+ln('M630 280H720V320','var(--hot)',8)+p('M680 316H770L755 350H695Z',MD)+`<g class="smoke" stroke="none">${c(583,40,14,'#dfe7e6')}${c(600,20,18,'#dfe7e6')}</g>`,
+ konvertor:()=>r(290,240,40,110,MD)+r(570,240,40,110,MD)+`<g class="tilt" style="transform-origin:450px 230px">${p('M370 130L420 80H480L530 130V280Q530 320 490 320H410Q370 320 370 280Z',ME)}${p('M392 150H508V272Q508 298 482 298H418Q392 298 392 272Z','var(--hot)')}${bubs(400,160,100,130,8)}</g>`+c(350,220,22,YL)+c(550,220,22,YL)+ln('M450 20V120',MD,12)+flame(450,86,1.1),
+ anotf:()=>r(180,150,260,130,BR,60)+r(230,280,30,70,MD)+r(360,280,30,70,MD)+c(230,215,24,'var(--hot)','class="glow"')+ln('M430 250H530',INK,14)+ln('M430 250H530','var(--hot)',7)+`<g class="spin3x"><ellipse cx="640" cy="300" rx="140" ry="42" fill="${ML}"/>${[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3;return p(`M${640+Math.cos(a)*95-20} ${300+Math.sin(a)*24-9}h40v16h-40z`,'#c86a3a')}).join('')}</g>`+r(620,320,40,30,INK)+flame(310,152,.7),
+ hucre:(o={})=>r(250,150,400,180,ML,14)+r(266,166,368,148,'#e7f0ef',8)+liq(268,190,364,122)+(o.hot?r(268,280,364,32,'#e3ebee',2):'')+(o.hot?[330,420,510].map(x=>r(x,110,56,130,'#2b3436')).join('')+ln('M320 104H580',YL,14):[300,372,444,516,588].map((x,i)=>r(x,130,22,160,i%2?'#e08a56':o.inert?'#59676b':'#a9582f')).join('')+ln('M290 124H620',YL,12))+(o.hot?'':r(268,302,364,12,'#4e4437',2))+bubs(290,200,330,100,10)+r(100,220,100,110,MD,8)+tx(150,264,'+ −',30,YL)+r(120,282,60,26,'#13211f',4)+tx(150,302,o.v||'DC',16,'#8fe3a0')+ln('M150 220V90H330V110',INK,6)+ln('M200 300H250',INK,6)+r(270,330,24,20,INK)+r(606,330,24,20,INK),
+ ergit:()=>p('M320 170H580L560 310Q556 340 520 340H380Q344 340 340 310Z',MD)+p('M345 190H555L540 296Q536 318 512 318H388Q364 318 360 296Z',INK)+`<g stroke="none"><path class="glow" d="M348 210H552L540 296Q536 318 512 318H388Q364 318 360 296Z" fill="var(--hot)"/></g>`+bubs(370,215,160,90,7)+r(310,150,280,26,ME,8)+[390,440,490].map(x=>r(x,30,22,150,'#2b3436')).join('')+r(370,24,162,22,YL)+p('M580 180L640 170L630 200L574 204Z',MD)+r(345,338,30,12,INK)+r(525,338,30,12,INK)+ln('M250 350V120H380',ME,14),
+ pota:(o={})=>p('M330 110H570L545 320H355Z',ME)+p('M350 130H550L530 304H370Z',INK)+`<g stroke="none"><path class="glow" d="M352 150H548L530 304H370Z" fill="var(--hot)"/><path d="M351 146H549L547 166H353Z" fill="#8a7a66"/></g>`+bubs(385,165,130,135,10)+r(312,96,276,22,MD)+c(320,190,18,YL)+c(580,190,18,YL)+r(440,318,20,24,MD)+ln('M450 340H640V300',MD,8)+r(615,190,50,112,'#4a86a8',20)+tx(640,250,'Ar',20)+(o.vac?p('M300 96Q450 -20 600 96Z',ML)+ln('M450 40V14H730V80',MD,20)+r(690,80,84,70,YL,8)+c(732,115,22,'#fff')+ln('M732 115L720 103',INK,4):''),
+ kum:()=>r(280,190,340,150,'#c39a5e',8)+ln('M280 262H620',INK,4)+p('M330 210H350V290H540V230H560V310H330Z',INK,'opacity=".0"')+`<g>${r(350,226,200,84,'#4a3a22',10)}${liq(352,228,196,80,'var(--hot)')}</g>`+r(410,176,24,54,'#4a3a22')+p('M396 170H448L434 192H410Z',MD)+`<g class="pour" stroke="none"><rect x="415" y="110" width="14" height="118" fill="var(--hot)"/></g><g class="ladle" style="transform-origin:330px 80px">${p('M290 50H390L376 116H304Z',MD)}${r(282,40,116,14,ME)}</g>`+ln('M340 0V40',INK,5)+r(520,160,20,70,'#4a3a22')+r(262,330,376,20,MD),
+ surekli:()=>p('M360 14H480L468 74H372Z',ME)+p('M340 88H520L505 124H355Z',BR)+`<g stroke="none"><rect x="352" y="94" width="156" height="12" fill="var(--hot)"/><rect x="412" y="72" width="14" height="22" fill="var(--hot)"/></g>`+r(385,124,30,62,'#cf7a45')+r(445,124,30,62,'#cf7a45')+ln('M430 124V190Q430 310 560 310H800',INK,38)+ln('M430 124V190Q430 310 560 310H800','#c9471f',28)+ln('M430 124V190Q430 310 560 310H800','#ff9b3a',14,'stroke-dasharray="26 14" class="flow"')+[[392,214],[404,254],[468,206],[482,240]].map(([x,y])=>c(x,y,12,ME)).join('')+[600,660,720,780].map(x=>c(x,342,12,ME)).join('')+[[372,220],[380,262]].map(([x,y])=>ln(`M${x-26} ${y}L${x-6} ${y}`,'#6fc0e0',5,'class="spray"')).join('')+r(690,230,24,70,YL),
+ hadde:()=>r(330,60,60,290,MD)+r(510,60,60,290,MD)+r(330,46,240,30,YL)+`<g class="spin" style="transform-origin:450px 150px">${c(450,150,52,ML)}${ln('M450 108V192M408 150H492',ME)}</g><g class="spin rev" style="transform-origin:450px 268px">${c(450,268,52,ML)}${ln('M450 226V310M408 268H492',ME)}</g>`+p('M80 188H440L460 202H820V216H460L440 230H80Z','var(--hot)')+r(100,240,20,110,ME)+r(220,240,20,110,ME)+r(660,226,20,124,ME)+r(780,226,20,124,ME)+c(110,238,12,MD)+c(230,238,12,MD)+c(670,226,12,MD)+c(790,226,12,MD),
+ dovme:()=>r(310,40,40,310,MD)+r(550,40,40,310,MD)+r(300,24,300,40,YL)+`<g class="ram">${r(434,60,32,80,ML)}${r(380,130,140,70,ME)}${r(400,198,100,16,MD)}</g>`+p('M360 286H540L560 350H340Z',MD)+r(385,254,130,32,'var(--hot)',10),
+ atom:()=>p('M380 20H520L500 74H400Z',MD)+`<g stroke="none"><path d="M392 32H508L496 66H404Z" fill="var(--hot)"/><rect x="444" y="74" width="12" height="60" fill="var(--hot)"/></g>`+p('M330 110H570V250L480 330H420L330 250Z',ML)+p('M346 126H554V244L476 314H424L346 244Z','#22363a')+ln('M300 130L425 152M600 130L475 152','#7fd0ea',8,'class="spray"')+`<g class="fall" stroke="none">${(()=>{const R=rng(9);let o='';for(let i=0;i<34;i++)o+=`<circle cx="${385+R()*130}" cy="${160+R()*30}" r="${2+R()*4}" fill="#ffb040" style="animation-delay:${-R()*2}s"/>`;return o})()}</g>`+r(400,328,100,22,ME)+p('M410 328Q450 300 490 328Z','var(--batch)'),
+ pres:()=>r(320,40,34,310,MD)+r(546,40,34,310,MD)+r(306,24,288,40,YL)+`<g class="ramh">${r(428,60,44,74,ML)}${r(405,130,90,36,ME)}</g>`+r(350,200,200,110,ME)+r(405,190,90,120,INK,2)+`<g stroke="none"><rect x="409" y="222" width="82" height="86" fill="var(--batch)"/></g>`+r(330,310,240,40,MD)+c(640,150,34,'#fff')+ln('M640 150L658 132','#d9482b',5)+ln('M580 150H606',MD,8),
+ oda:()=>r(290,90,320,240,BR,10)+[0,1,2,3,4,5].map(i=>ln(`M290 ${130+i*36}H610`,BD,3)).join('')+r(350,140,200,150,INK,12)+`<rect class="glow" x="358" y="148" width="184" height="134" rx="8" fill="var(--hot)" stroke="none"/>`+r(390,232,120,34,'var(--batch)',8)+r(370,266,160,10,MD)+r(630,170,70,100,MD,8)+r(640,182,50,26,INK)+tx(665,201,'°C',15,'#ffb347')+c(665,238,14,'#d9482b')+r(540,36,40,56,ME)+r(310,330,34,20,INK)+r(556,330,34,20,INK),
+ lab:()=>r(180,300,540,18,'#d8b27a')+r(210,318,24,34,MD)+r(666,318,24,34,MD)+p('M400 290H540V300H400Z',INK)+p('M500 290Q560 200 500 120L480 132Q524 206 474 290Z',ME)+`<g transform="rotate(-24 470 130)">${r(446,60,48,120,ML,8)}${r(454,40,32,24,INK)}${r(456,180,28,26,MD)}</g>`+r(400,238,110,12,MD)+c(450,234,12,'var(--batch)')+r(250,250,70,50,'#fff')+ln('M262 268H306M262 282H292',MD,3)+r(590,220,30,80,'#a9dbe4',8)+r(632,240,30,60,'#e8b93c',8)
+};
+const SM={maden:0,kirma:mach.kirma,flotasyon:()=>mach.tank({foam:1}),lic:()=>mach.tank(),filtre:mach.filtre,coktur:()=>mach.tank({body:'#b7cdd0'}),sx:()=>mach.tank({body:'#d2c08a'}),kalsin:mach.kalsin,yuksek:mach.yuksek,izabe:mach.izabe,konvertor:mach.konvertor,anotf:mach.anotf,tuz:()=>mach.hucre({hot:1}),rafine:()=>mach.hucre(),kazanim:()=>mach.hucre({inert:1}),ergit:mach.ergit,pota:()=>mach.pota(),vakum:()=>mach.pota({vac:1}),kum:mach.kum,surekli:mach.surekli,hadde:mach.hadde,dovme:mach.dovme,atom:mach.atom,karistir:()=>mach.tank({body:'#c7b7a0'}),pres:mach.pres,debind:mach.oda,sinter:mach.oda,emdir:()=>mach.tank({body:'#c9a964',stir:0}),isil:mach.oda,lab:mach.lab};
+const rock=(x,y,s,col,id)=>`<g ${id?`class="rock" data-ore="${id}" tabindex="0" role="button" aria-label="${ORES[id][0]}"`:''}><path d="M${x-s} ${y}L${x-s*.8} ${y-s*.7}L${x-s*.2} ${y-s*1.1}L${x+s*.5} ${y-s*.9}L${x+s} ${y}Z" fill="${col}"/><path d="M${x-s*.2} ${y-s*1.1}L${x+s*.05} ${y-s*.45}L${x-s*.8} ${y-s*.7}Z" fill="#fff" opacity=".28" stroke="none"/><path d="M${x+s*.05} ${y-s*.45}L${x+s*.5} ${y-s*.9}L${x+s} ${y}L${x+s*.3} ${y}Z" fill="#000" opacity=".18" stroke="none"/>`;
+function mine(small,ext){
+ const ks=Object.keys(ORES).filter(k=>ext||!['rutil','altin'].includes(k)),nc=ext?5:4;const hill=`<path d="M0 230L120 90L230 190L360 60L520 210L640 110L780 220L840 170L901 230V430H0Z" fill="#6f9a86"/><path d="M0 240Q200 200 450 240T901 240V430H0Z" fill="#d1a968"/><path d="M0 330Q300 300 450 318T901 330V900H0Z" fill="#b98d50"/>`;
+ let o=`<g stroke="none"><rect x="-900" y="-600" width="2700" height="1000" fill="#9fd0d6"/>${c(760,70,34,'#ffe08a')}${small?hill:[-900,0,900].map(x=>`<g transform="translate(${x} 0)">${hill}</g>`).join('')}</g>`;
+ if(small)return o+rock(300,330,110,'#c9703f')+'</g>'+rock(520,340,90,'#2f9d72')+'</g>'+rock(680,330,70,'#9b3f34')+'</g>';
+ ks.forEach((k,i)=>{const x=ext?66+(i%5)*136+(i>=nc?40:0):95+(i%4)*165+(i>3?50:0),y=i>=nc?385:252;o+=rock(x,y,46,ORES[k][2],k)+`<g stroke="none"><rect x="${x-56}" y="${y-14}" width="112" height="34" rx="6" fill="#13211f"/><text x="${x}" y="${y+1}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${ORES[k][0]}</text><text x="${x}" y="${y+15}" text-anchor="middle" font-size="11" fill="#d6e2df">${ORES[k][1]}</text></g></g>`});
+ return o+`<g transform="translate(790 262)">${r(-38,20,84,44,'#e4502b')}${r(48,34,40,32,YL)}${p('M-34 20Q4 -34 42 20Z','var(--batch)','class="load"')}${c(-18,70,13,INK)}${c(24,70,13,INK)}${c(68,70,13,INK)}</g>`;
+}
+function scene(st,ext){
+ if(st=='maden')return`<svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMid meet" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round">${mine(0,ext)}</svg>`;
+ const lab=st=='lab';
+ let win='';for(let i=-5;i<10;i++)win+=`<rect x="${30+i*180}" y="36" width="120" height="110" rx="4" fill="#e9b96a" opacity=".55"/><path d="M${90+i*180} 36V146M${30+i*180} 91H${150+i*180}" stroke="#35606a" stroke-width="6"/>`;
+ return`<svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMid meet" stroke="${INK}" stroke-width="4" stroke-linejoin="round"><g stroke="none"><rect x="-900" y="-600" width="2700" height="1000" fill="${lab?'#7fb0ac':'#35606a'}"/>${win}<rect x="-900" y="180" width="2700" height="8" fill="#2b515a"/><rect x="-900" y="340" width="2700" height="600" fill="#a88a63"/><rect x="-900" y="340" width="2700" height="8" fill="#c4a579"/><path d="M0 420L90 348M200 420L250 348M400 420L410 348M600 420L570 348M800 420L730 348" stroke="#92754f" stroke-width="3"/></g>${SM[st]()}<g class="fx"></g></svg>`;
+}
+const thumb=st=>`<svg viewBox="${st=='maden'?'150 120 640 300':'180 0 540 360'}" stroke="${INK}" stroke-width="7" stroke-linejoin="round" aria-hidden="true">${st=='maden'?mine(1):SM[st]()}</svg>`;
+/* müşteri */
+const SK=['#f0c39c','#d99c6c','#b87649','#8a5433','#f5d2b3'],HR=['#2a1c16','#5a3520','#a5682a','#7d7f80','#141414'],CL=['#d9482b','#2f7f86','#e0a32c','#5b6fa8','#5f8f4e','#8c4a6c'];
+function person(seed,mood){
+ const R=rng(seed*7919+13);for(let i=0;i<4;i++)R();const pick=a=>a[Math.floor(R()*a.length)],sk=pick(SK),h=pick(HR),cl=pick(CL),hs=Math.floor(R()*5),hat=Math.floor(R()*4),gl=R()<.3,mu=R()<.35;
+ let o=p('M40 330Q40 214 150 208Q260 214 260 330Z',cl)+p('M118 208L150 250L182 208Z','#fff')+r(128,170,44,48,sk,12);
+ if(hs==1)o+=p('M72 110Q66 210 96 220H204Q234 210 228 110Z',h);
+ o+=`<ellipse cx="150" cy="118" rx="66" ry="74" fill="${sk}"/>`+c(84,124,12,sk)+c(216,124,12,sk);
+ o+=[p('M82 108Q80 34 150 36Q220 34 218 108Q196 70 150 72Q104 70 82 108Z',h),p('M80 116Q74 32 150 34Q226 32 220 116Q206 66 150 78Q100 66 80 116Z',h),p('M82 96Q90 40 150 40Q214 40 218 96Q180 62 120 76Z',h),p('M84 92Q70 60 98 54Q104 26 134 38Q150 18 170 36Q200 28 204 56Q230 64 216 92Q180 62 150 66Q110 62 84 92Z',h),''][hs];
+ if(hat==1)o+=p('M76 84Q80 20 150 18Q220 20 224 84Z',YL)+r(64,78,172,14,YL,7);
+ if(hat==2)o+=p('M78 80Q84 28 150 28Q216 28 222 80Z',cl)+p('M190 72Q250 72 262 90Q220 90 190 86Z',cl);
+ const m=mood>=70?0:mood>=40?1:2;
+ o+=c(124,120,7,INK,'stroke="none" class="eye"')+c(176,120,7,INK,'stroke="none" class="eye"')+ln(m==2?'M108 100L134 108M192 100L166 108':'M110 104Q122 96 136 103M164 103Q178 96 190 104',INK,5)+ln('M150 126Q142 144 152 146',INK,3.5);
+ if(mu)o+=p('M116 158Q134 146 150 154Q166 146 184 158Q166 166 150 161Q134 166 116 158Z',h);
+ o+=m==0?p('M124 164Q150 190 176 164Q150 172 124 164Z','#fff'):ln(m==1?'M130 170H170':'M128 176Q150 160 172 176',INK,5);
+ if(gl)o+=c(124,120,18,'none')+c(176,120,18,'none')+ln('M142 120H158',INK,4);
+ return`<svg viewBox="0 0 300 330" stroke="${INK}" stroke-width="5" stroke-linejoin="round" aria-hidden="true">${o}</svg>`;
+}
+const usta=()=>`<svg viewBox="50 10 200 210" stroke="${INK}" stroke-width="6" stroke-linejoin="round" aria-hidden="true">${p('M40 330Q40 214 150 208Q260 214 260 330Z','#2f7f86')}${r(128,170,44,48,'#d99c6c',12)}<ellipse cx="150" cy="118" rx="66" ry="74" fill="#d99c6c"/>${p('M74 84Q80 16 150 14Q220 16 226 84Z','#e4502b')}${r(62,78,176,14,'#e4502b',7)}${c(124,116,18,'#cfeaf0')}${c(176,116,18,'#cfeaf0')}${ln('M142 116H158')}${c(124,116,6,INK)}${c(176,116,6,INK)}${p('M102 156Q128 138 150 150Q172 138 198 156Q180 176 150 164Q120 176 102 156Z','#e8e8e4')}${ln('M136 180Q150 188 164 180',INK,5)}</svg>`;
+/* mikroyapı */
+function mikro(t,seed=3){
+ const R=rng(seed*331+7);let o='';const dark=t=='sementit';
+ o+=`<circle cx="100" cy="100" r="96" fill="${dark?'#75614f':'#e6e2d6'}"/>`;
+ const pt=()=>{const a=R()*6.28,d=Math.sqrt(R())*86;return[100+Math.cos(a)*d,100+Math.sin(a)*d]};
+ if(t!='sementit')for(let i=0;i<14;i++){const[x,y]=pt();o+=ln(`M${x-18} ${y}Q${x} ${y-14} ${x+16} ${y+4}`,'#cfc9b8',2)}
+ if(t=='lamel')for(let i=0;i<40;i++){const[x,y]=pt(),a=R()*3.14,l=12+R()*18,k=(R()-.5)*22,dx=Math.cos(a)*l,dy=Math.sin(a)*l;o+=p(`M${x-dx} ${y-dy}Q${x-dy/l*k} ${y+dx/l*k} ${x+dx} ${y+dy}Q${x-dy/l*(k+7)} ${y+dx/l*(k+7)} ${x-dx} ${y-dy}Z`,'#23282a')}
+ if(t=='kure'){const P=[];let g=0;while(P.length<15&&g++<900){const q=pt();if(P.every(z=>Math.hypot(z[0]-q[0],z[1]-q[1])>33))P.push(q)}P.forEach(([x,y])=>{const s=7+R()*6;o+=c(x,y,s+6,'#fbfaf5')+c(x,y,s,'#23282a')})}
+ if(t=='rozet'){const P=[];let g=0;while(P.length<11&&g++<900){const q=pt();if(P.every(z=>Math.hypot(z[0]-q[0],z[1]-q[1])>40))P.push(q)}P.forEach(([x,y])=>{const n=7+Math.floor(R()*4);let d='';for(let j=0;j<n*2;j++){const a=j*Math.PI/n,s=j%2?5+R()*3:12+R()*7;d+=(j?'L':'M')+(x+Math.cos(a)*s)+' '+(y+Math.sin(a)*s)}o+=p(d+'Z','#23282a')})}
+ if(t=='sementit'){for(let i=0;i<26;i++){const[x,y]=pt(),a=R()*180,l=30+R()*40;o+=`<rect x="${x-l/2}" y="${y-4}" width="${l}" height="${5+R()*7}" rx="3" fill="#f7f4ea" transform="rotate(${a} ${x} ${y})"/>`}}
+ const id='m'+t+seed;
+ return`<svg viewBox="0 0 200 200" aria-hidden="true"><clipPath id="${id}"><circle cx="100" cy="100" r="94"/></clipPath><g clip-path="url(#${id})">${o}</g><circle cx="100" cy="100" r="95" fill="none" stroke="${INK}" stroke-width="8"/></svg>`;
+}
+/* ürünler, 100x100 */
+const PR={
+ motor:r(16,36,68,44,'#7b8b90')+[30,50,70].map(x=>c(x,36,9,INK)+c(x,36,5,ML)).join('')+r(10,76,80,10,MD)+ln('M26 56H74M26 66H74',MD,3),
+ disk:c(50,50,40,ML)+c(50,50,20,MD)+c(50,50,8,INK)+[0,1,2,3,4,5,6,7].map(i=>c(50+30*Math.cos(i*.785),50+30*Math.sin(i*.785),3,INK)).join(''),
+ cene:p('M20 14H80L74 88H26Z',MD)+[0,1,2,3,4].map(i=>p(`M${26+i*10} 20L${30+i*10} 14L${34+i*10} 20V82H${26+i*10}Z`,ML,'stroke-width="2"')).join(''),
+ krank:ln('M6 50H94',MD,12)+[22,46,70].map((x,i)=>r(x-7,i%2?46:22,16,34,ME)).join('')+c(92,50,8,ML),
+ boru:p('M14 26H44Q78 26 78 60V88H48V62Q48 56 42 56H14Z',ME)+r(8,20,14,42,MD)+r(42,78,42,14,MD),
+ insaat:[24,42,60,78].map(y=>ln(`M8 ${y}L92 ${y-10}`,INK,13)+ln(`M8 ${y}L92 ${y-10}`,ME,7)+[0,1,2,3,4,5,6].map(i=>ln(`M${16+i*11} ${y-5-i*1.3}l4 8`,INK,2)).join('')).join(''),
+ levha:p('M10 62L60 40L94 54L44 78Z',ML)+p('M10 50L60 28L94 42L44 66Z',ME)+p('M10 38L60 16L94 30L44 54Z',ML),
+ ray:p('M30 12H70V30H58V68L84 78V90H16V78L42 68V30H30Z',ME),
+ aks:ln('M10 80L86 20',INK,18)+ln('M10 80L86 20',ME,11)+c(18,74,14,MD)+c(80,25,11,MD),
+ jant:c(50,50,41,ML)+c(50,50,32,INK)+[0,1,2,3,4].map(i=>`<path d="M46 50L43 20H57L54 50Z" fill="${ML}" transform="rotate(${i*72} 50 50)"/>`).join('')+c(50,50,9,ME),
+ folyo:p('M26 30L92 44V84L26 68Z',ML)+c(26,49,20,ME)+c(26,49,8,INK)+ln('M56 44V68M76 52V72','#fff',3),
+ kablo:c(46,52,34,'#d9824f')+c(46,52,24,'#c86a3a')+c(46,52,13,INK)+ln('M80 52Q96 60 88 88',INK,9)+ln('M80 52Q96 60 88 88','#e08a56',4),
+ katot:r(20,22,60,68,'#d9824f')+r(8,14,84,11,ME)+ln('M32 40V76M46 36V80M62 42V74','#ecae84',4),
+ musluk:p('M20 40H62Q84 40 84 62V76H66V64Q66 58 60 58H20Z','#e8bd3f')+r(12,32,14,34,'#c79a2c')+r(42,18,10,24,'#c79a2c')+r(28,12,38,10,'#e8bd3f'),
+ can:p('M50 14Q76 16 76 52Q78 68 90 78H10Q22 68 24 52Q24 16 50 14Z','#b9783a')+c(50,84,9,INK)+r(42,6,16,12,MD)+ln('M22 66H78','#8b5524',4),
+ tank:r(22,16,56,66,ML,24)+ln('M22 38H78M22 60H78',ME,3)+ln('M30 80V94M70 80V94',INK,6)+r(42,8,16,10,MD),
+ kapak:r(24,8,52,84,ML,6)+ln('M24 36H76',INK,3)+ln('M32 18V30M32 44V62',MD,4)+c(62,54,6,'#d9482b')+r(54,20,12,8,'#e0a32c'),
+ bicak:p('M36 62L84 10Q94 34 60 66L48 74Z',ML)+p('M36 60L50 74L22 96L10 84Z',INK),
+ matkap:p('M42 60L38 16L50 4L62 16L58 60Z',ME)+ln('M40 24L60 34M41 38L60 48M42 50L58 58',INK,3)+r(40,58,20,36,MD),
+ burc:p('M20 34V72Q50 94 80 72V34Z','#b9783a')+`<ellipse cx="50" cy="34" rx="30" ry="15" fill="#d69a56"/><ellipse cx="50" cy="34" rx="17" ry="8" fill="${INK}"/>`+[[30,60],[44,70],[60,66],[72,56],[38,54]].map(([x,y])=>c(x,y,2.5,INK,'stroke="none"')).join('')+p('M84 74Q74 90 84 94Q94 90 84 74Z','#e6b422'),
+ filtre:r(26,12,48,76,ME,8)+[0,1,2,3,4,5].map(i=>[0,1,2].map(j=>c(37+j*13,24+i*11,3.4,INK,'stroke="none"')).join('')).join('')+r(20,8,60,10,MD)+r(20,82,60,10,MD),
+ disli:[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="43" y="6" width="14" height="20" fill="${ME}" transform="rotate(${i*36} 50 50)"/>`).join('')+c(50,50,32,ME)+c(50,50,11,INK),
+ kesici:p('M50 8L92 84H8Z','#e0b23a')+c(50,58,12,INK)+ln('M50 22L78 74H22Z','#f3d684',3),
+ turbin:[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<path d="M46 26L42 6L56 8L54 26Z" fill="${ML}" transform="rotate(${i*30} 50 50)"/>`).join('')+c(50,50,26,ME)+c(50,50,10,INK)
+};
+const prod=(id,cls='')=>`<svg class="prod ${cls}" viewBox="0 0 100 100" stroke="${INK}" stroke-width="3" stroke-linejoin="round" aria-hidden="true">${PR[id]}</svg>`;
+const heat=T=>{const s=[[20,[74,82,86]],[450,[92,60,54]],[700,[168,42,24]],[950,[222,80,24]],[1200,[250,136,32]],[1450,[255,186,66]],[1700,[255,226,138]],[2100,[255,248,216]]];let a=s[0],b=s[s.length-1];for(let i=0;i<s.length-1;i++)if(T>=s[i][0]&&T<=s[i+1][0]){a=s[i];b=s[i+1];break}const k=Math.max(0,Math.min(1,(T-a[0])/((b[0]-a[0])||1)));return`rgb(${a[1].map((v,i)=>Math.round(v+(b[1][i]-v)*k)).join(',')})`};
+/* ================= FİNAL DIŞI EK BÖLÜMLER ================= */
+CH.push(['dunya','Dünyadan cevher yolları','Yeşil çelik, çinko, altın, titanyum',1],['modern','Modern şekillendirme','Ekstrüzyon, basınçlı döküm, tek kristal, 3B baskı',1]);
+Object.assign(ST,{
+ dri:{n:'Doğrudan indirgeme',d:'Demir cevherini ergitmeden, katı haldeyken gazla indirgeyip sünger demir yapar.'},
+ kavurma:{n:'Kavurma fırını',d:'Sülfürlü cevheri havada ısıtıp okside çevirir.'},
+ kroll:{n:'Kroll reaktörü',d:'Titanyum klorürü magnezyumla indirgeyip titanyum süngeri yapar.'},
+ var:{n:'Vakum ark ergitme (VAR)',d:'Havayla tepkiyen metali vakumda ark ile ergitip külçe yapar.'},
+ galvaniz:{n:'Galvaniz banyosu',d:'Çeliği ergimiş çinkoya daldırıp kaplar.'},
+ ekstruzyon:{n:'Ekstrüzyon presi',d:'Isıtılmış katı takozu kalıp deliğinden iterek uzun profil çıkarır.'},
+ basinc:{n:'Basınçlı döküm',d:'Sıvı metali çelik kalıba yüksek basınçla saniyeden kısa sürede doldurur.'},
+ hassas:{n:'Hassas döküm (kayıp mum)',d:'Mum modelin etrafına seramik kabuk örüp içine metal döker.'},
+ lazer:{n:'Metal 3B baskı',d:'Metal tozunu lazerle katman katman ergitip parça örer.'}});
+Object.assign(ORES,{rutil:['Rutil','TiO₂','#7a3b2e','titanyum cevheri.'],altin:['Altın cevheri','tonda 4 g Au','#d9b23c','çok seyrek altın içerir.']});
+Object.assign(MATS,{
+ yesil:['Hidrojenle indirgenmiş çelik','kömür yerine hidrojenle üretilir, bacadan CO₂ yerine su buharı çıkar'],
+ galv:['Galvanizli çelik','çinko kaplıdır, kaplama çizilse bile çinko çeliğin yerine paslanır'],
+ altinm:['Altın','paslanmaz ve kararmaz, cevherde tonda birkaç gram bulunur'],
+ titan:['Ti-6Al-4V titanyum','hafif, çok mukavemetli ve vücutla uyumludur'],
+ al6063:['6063 alüminyum (Al-Mg-Si)','kolay ekstrüzyon yapılır, yaşlandırmayla sertleşir'],
+ alsi:['Al-Si döküm alaşımı','silisyum sayesinde çok akıcıdır, ince cidarı doldurur'],
+ tekk:['Tek kristal nikel süper alaşımı','tane sınırı yoktur, sıcakta yük altında akmaz (sürünmez)'],
+ tibaski:['3B baskı titanyum','içi kafesli ve hafif şekiller kalıpsız yapılır']});
+const HIPS=P('toz:hip','HIP ile gözenek kapatma','İçeride minik gözenekler kalmış olabilir. Nasıl kapatırsın?',[['Sıcak izostatik presleme (HIP)'],['Soğuk çekiçleme','İnce kafes şekli ezilir.'],['Yağ emdirme','Gözenek kapanmaz, içi yağ dolar.']],'Her yönden, sıcakta basınç uygulanır.','Ti-6Al-4V için tipik HIP: yaklaşık 920 °C ve 100 MPa, argonla. Yorulma ömrü uzar.');
+const poolAl=(els,q,tip,why,c,n,out)=>S('ergit','Önce metali ergit ve alaşımını kur.',out,'#dfe6e8',M(c,n,q,els,tip,why),T('ek:alergit','Alüminyum alaşımı ergitme sıcaklığı','Ocağı ayarla.',660,760,1200,'Al 660 °C’de ergir. 680–740 °C civarı yeter.','Fazla ısı hidrojen çözündürür, gözenek yapar.'));
+OR.push(
+ {id:'yesil',ch:'dunya',n:'Yeşil çelik sac',t:10,say:'Elektrikli otomobil üretiyorum. 10 ton çelik sac lazım ama kömürsüz üretilsin, bacadan karbondioksit çıkmasın istiyorum.',m:'yesil',x:['gri','yuksekC','takim'],pay:1700,spec:['Kömür kullanılmayacak','Düşük karbonlu sac'],steps:[ore('hematit',2,FE2),
+  S('dri','Kömür yok, yani yüksek fırın da yok. Cevheri katı haldeyken gazla indirgeyen yere git.','Sünger demir (DRI)','#7d7f80',
+   P('ek:h2','Kömürsüz indirgeyici','Demir oksitteki oksijeni ne alacak?',[['Hidrojen (H₂)'],['Kok','Kok kömürden gelir, CO₂ çıkarır.'],['Argon','Argon inerttir, oksijen almaz.'],['Oksijen','Demir zaten oksitli, indirgemen gerek.']],'Fe₂O₃ + 3H₂ → 2Fe + 3H₂O.','Fe₂O₃ + 3H₂ → 2Fe + 3H₂O. Klasik yolda ton çelik başına yaklaşık 1,9 ton CO₂ çıkar, burada bacadan su buharı çıkar.'),
+   T('ek:drisic','Doğrudan indirgeme sıcaklığı','Şaft fırınını ısıt.',780,1000,1800,'Demir ergimeyecek, katı kalacak: yaklaşık 800–1000 °C.','Demir hiç ergimedi, katı ve gözenekli kaldı. Bu yüzden adı sünger demir.')),
+  steelMelt([E('C',0,1.2,.02,.04,.2,'Düşük karbonlu sac için C 0,2 altında olmalı.')],'Sünger demiri elektrik ark ocağında ergit, karbonu ayarla.','Düşük karbonlu: C < 0,2.','Elektrik ark ocağı (EAF) enerjisini elektrikten alır. Hurdayı da bu ocak ergitir.','celik:dusukC','Düşük karbonlu çelik sınırı'),
+  pota(deox,argon),cc('slab','Slab'),roll('Sac',1050,1250,1600,'Çelik')]},
+ {id:'cati',ch:'dunya',n:'Galvanizli çatı sacı',t:2,say:'Çatım sürekli paslanıyor. Sacı çinkoyla kapla. 2 ton çinko lazım, onu da cevherinden üret.',m:'galv',x:['dusukC','al','pirinc'],pay:1800,spec:['Çinko kaplama','Çinko cevherden üretilecek'],steps:[ore('sfalerit',10,'Cevherin %10’u çinko. Tonajın 10 katını kaz.'),crush('Öğütülmüş sfalerit','#8a7a3c'),
+  S('flotasyon','ZnS sülfürlü bir mineral. Köpükle zenginleştir.','Çinko konsantresi','#6f6232',P('ek:znflot','Sülfür minerallerinin zenginleştirilmesi','Çinko minerali nerede toplandı?',[['Köpükte'],['Dipteki çamurda','Dipte gang kalır.'],['Suda çözündü','Flotasyon çözmez, yüzdürür.']],'Bakırdaki gibi: sülfür kabarcığa tutunur.','Sülfürlü mineraller (CuFeS₂, ZnS, PbS) hep flotasyonla zenginleşir.',{fx:'bub'})),
+  S('kavurma','ZnS asitte kolay çözünmez. Önce okside çevir.','Çinko oksit (kalsin)','#e6d9a8',T('ek:kavsic','Kavurma sıcaklığı','Fırını ısıt.',850,1000,1600,'Sfalerit yaklaşık 850–1000 °C’de kavrulur, ergimez.','2ZnS + 3O₂ → 2ZnO + 2SO₂.'),
+   P('ek:so2','Kavurma gazı','Bacadan SO₂ çıkıyor. Ne yaparsın?',[['Sülfürik asit üretirim'],['Atmosfere bırakırım','Asit yağmuru yapar, üstelik değerli bir hammaddedir.'],['Suya bırakırım','Çevreyi kirletir. SO₂ yakalanıp asit yapılır.']],'SO₂’den H₂SO₄ yapılır, o da bir sonraki adımda işine yarar.','SO₂ → H₂SO₄. Bu asit hemen sonraki liçte kullanılır.')),
+  S('lic','Oksidi çözeltiye al.','ZnSO₄ çözeltisi','#cfe0e4',P('ek:znlic','Çinko oksit liçi','Tanka ne doldurursun?',[['H₂SO₄ çözeltisi'],['Siyanür çözeltisi','Siyanür altın liçinde kullanılır.'],['Ergimiş kriyolit','Kriyolit alüminyum elektrolizi içindir.']],'ZnO + H₂SO₄ → ZnSO₄ + H₂O.','ZnO + H₂SO₄ → ZnSO₄ + H₂O. Oksitli bakırın liçine çok benzer.',{fx:'bub'})),
+  S('kazanim','Çinko çözeltide. Elektrikle katotta topla.','Katot çinko','#b9c6cb',P('ek:znsaf','Çinko çözeltisi neden çok temiz olmalı','Elektrolizden önce çözeltiyi neden temizliyoruz?',[['Safsızlık varsa çinko yerine H₂ çıkar'],['Rengi güzel olsun diye','Renk değil, akım verimi meselesi.'],['Çinko daha ağır olsun diye','Safsızlık yoğunluğu değil, tepkimeyi etkiler.']],'Çinko hidrojenden daha aktiftir.','Temiz çözeltide çinko toplanır. Dünyadaki çinkonun çoğu bu yolla üretilir: kavurma, liç, elektrokazanım.')),
+  S('galvaniz','Çinko hazır. Çelik sacı içine daldır.','Galvanizli sac','#c3d0d4',T('ek:galsic','Sıcak daldırma galvaniz sıcaklığı','Çinko banyosunu ısıt.',440,470,900,'Çinko 420 °C’de ergir. Banyo yaklaşık 450 °C’dir.','Çinko 420 °C’de ergir, 450 °C’de çeliği iyi ıslatır.'),
+   P('ek:kurban','Kurban anot koruması','Kaplama çizilirse ne olur?',[['Çinko çeliğin yerine paslanır'],['Çelik hemen paslanır','Bu, kalay kaplamada (teneke) olur.'],['Çinko kendini boyar','Koruma elektrokimyasaldır.']],'Çinko demirden daha aktiftir.','Çinko daha aktif olduğu için kendini feda eder. Buna kurban anot koruması denir.'))]},
+ {id:'kulce',ch:'dunya',n:'Altın külçe',t:.001,tq:'1 kg',say:'Kuyumcuyum. Bana 1 kilo altın lazım. Topraktan, sıfırdan çıkar.',m:'altinm',x:['pirinc','bronz','cu'],pay:2400,spec:['1 kg','Kararmayacak'],steps:[ore('altin',250000,'Tonda 4 gram altın var. 1000 g ÷ 4 = 250 ton kaz.'),crush('Öğütülmüş altın cevheri','#c4a64a'),
+  S('lic','Altın gözle görülmeyecek kadar ince. Çözeltiye al.','Altın siyanür çözeltisi','#a9d3c4',P('ek:siyanur','Altın liçinin çözücüsü','Altını seyreltik hangi çözelti çözer?',[['Siyanür çözeltisi, hava ile'],['Sülfürik asit','Altın soy metaldir, H₂SO₄ onu çözmez.'],['NaOH','NaOH boksit içindir.'],['Saf su','Altın suda çözünmez.']],'Elsner: 4Au + 8CN⁻ + O₂ + 2H₂O → 4[Au(CN)₂]⁻ + 4OH⁻.','Elsner: 4Au + 8CN⁻ + O₂ + 2H₂O → 4[Au(CN)₂]⁻ + 4OH⁻. Oksijen de gerekir, bu yüzden hava verilir.',{fx:'bub'}),
+   P('ek:ph','Siyanür liçinde pH','Ortam nasıl olmalı?',[['Bazik, pH 10–11 (kireçle)'],['Asidik, pH 3','Zehirli HCN gazı çıkar. Ölümcül bir hatadır.'],['Nötr, pH 7','Siyanürün çoğu yine HCN’ye döner.']],'Asitte siyanür zehirli gaza (HCN) döner.','Kireç pH’ı 10–11’de tutar, siyanür çözeltide kalır ve HCN gazı çıkmaz.')),
+  S('filtre','Çözelti çok seyrek. Altını aktif karbona tuttur ve eleyerek ayır.','Altın yüklü karbon','#3a3f41',P('ek:karbon','Aktif karbon','Altını seyrek çözeltiden ne toplar?',[['Aktif karbon taneleri'],['Kum','Kum altını tutmaz.'],['Tuz','Tuz çözünür, altını toplamaz.']],'Gözenekli, çok geniş yüzeyli bir malzeme.','Altın karbonun yüzeyine tutunur (adsorpsiyon). Karbon elenir, altın sıcak çözeltiyle geri alınır.')),
+  S('kazanim','Karbondan alınan derişik çözeltiyi elektrolize sok.','Altın katot çamuru','#d9b23c',P('ek:aukat','Altın elektrokazanımı','Altın hangi elektrotta toplanır?',[['Katotta'],['Anotta','Anotta yükseltgenme olur. Metal katotta indirgenir.'],['İkisinde de','Metal iyonu yalnızca elektron aldığı yerde toplanır.']],'Metal iyonu elektron alır, yani indirgenir.','Metal hep katotta toplanır: bakırda, çinkoda, alüminyumda ve altında.')),
+  S('kum','Altını ergitip külçeye dök.','Altın külçe','#e8c13f',T('ek:audok','Altın döküm sıcaklığı','Potayı ısıt.',1080,1250,1700,'Altın 1064 °C’de ergir. Biraz üstüne çık: 1080–1250 °C.','Altın 1064 °C’de ergir.'),H('Külçe kalıbını doldur. Çizgide bırak.','Dök',82,94,'Kalıp doluluğu','250 ton kayadan 1 kilo altın çıktı.',{pour:1}))]},
+ {id:'protez',ch:'dunya',n:'Titanyum kalça protezi',t:1,say:'Hastaneden geliyorum. Kalça protezi serisi için 1 ton metal lazım. Hafif, çok sağlam ve vücudun kabul edeceği bir şey.',m:'titan',x:['ost','al','bronz'],pay:2600,spec:['Vücutla uyumlu','Hafif ve mukavemetli'],steps:[ore('rutil',2,'Kayıplarla birlikte 2 ton rutilden 1 ton titanyum çıkar. Tonajın 2 katını kaz.'),
+  S('kroll','Titanyum oksidi karbonla indirgesen karbür olur. Özel bir reaktör gerekiyor.','Titanyum süngeri','#9a9fa0',P('ek:klor','Titanyum klorürleme','Rutili önce neye çevirirsin?',[['Klor ve karbonla TiCl₄’e'],['Doğrudan karbonla metale','Titanyum karbonla TiC yapar, metal gevrekleşir.'],['Asitle TiSO₄’e','Kroll prosesinde ara ürün TiCl₄’tür.']],'TiO₂ + 2Cl₂ + 2C → TiCl₄ + 2CO.','TiO₂ + 2Cl₂ + 2C → TiCl₄ + 2CO. TiCl₄ sıvıdır, damıtılarak temizlenir.',{fx:'steam'}),
+   P('ek:mg','Kroll indirgeyicisi','TiCl₄’ten kloru hangi metal alır?',[['Magnezyum'],['Bakır','Bakır kloru titanyumdan alacak kadar aktif değil.'],['Demir','Demir titanyumla alaşım yapıp kirletir.']],'Kroll: TiCl₄ + 2Mg → Ti + 2MgCl₂.','TiCl₄ + 2Mg → Ti + 2MgCl₂. Ortam argondur, çünkü sıcak titanyum oksijen ve azotu yutar.'),
+   T('ek:krollsic','Kroll sıcaklığı','Reaktörü ısıt.',800,900,1600,'Magnezyum sıvı, titanyum katı kalmalı: 800–900 °C.','Mg 650 °C’de ergir, Ti 1668 °C’de. Titanyum bu yüzden katı sünger halinde kalır.')),
+  S('var','Süngeri külçe yapmak için ergit. Hava değmemeli.','Ti-6Al-4V külçe','#b3b9ba',M('ek:ti64','Ti-6Al-4V bileşimi','Alaşımı kur. Adı oranı söylüyor.',[E('Al',0,12,.25,5.5,6.75,'6Al: yaklaşık %6 alüminyum.'),E('V',0,8,.25,3.5,4.5,'4V: yaklaşık %4 vanadyum.')],'Ti-6Al-4V: %6 Al, %4 V.','Dünyada en çok kullanılan titanyum alaşımı budur.'),
+   P('ek:var','Neden vakum ark','Neden normal ocak değil?',[['Sıcak Ti oksijen ve azotu yutup gevrekleşir'],['Titanyum elektriği iletmez','İletir, zaten arkla ergitilir.'],['Titanyum hiç ergimez','1668 °C’de ergir.']],'Titanyum sıcakken havayla tepkir.','VAR’da metal kendisi elektrottur, vakumda arkla erir ve su soğutmalı bakır potada katılaşır.')),
+  S('dovme','Külçeyi sıcakken protez şekline döv.','Dövme titanyum protez','#c0c6c7',T('ek:tidov','Titanyum dövme sıcaklığı','Dövme sıcaklığına getir.',880,990,1600,'Ti-6Al-4V yaklaşık 900–980 °C’de dövülür.','Bu sıcaklıkta metal yumuşar ama tane fazla büyümez.'),{k:'hammer',q:'İbre yeşildeyken çekici indir. 4 isabet gerekiyor.',why:'Protez dövmeyle yorulmaya dayanıklı olur. Her adımda tekrar yük altında kalacak.'})]},
+
+ {id:'profil',ch:'modern',ag:1,n:'Pencere profili',t:2,say:'Pencere doğraması yapıyorum. İçi boşluklu, altı metre boyunda, her yeri aynı kesitte profil istiyorum. Hafif olsun.',m:'al6063',x:['alsi','dusukC','pirinc'],pay:1600,spec:['Uzun, sabit kesit','İçi boşluklu'],start:'Geri dönüşüm alüminyumu (depodan)',steps:[
+  poolAl([E('Mg',0,3,.05,.45,.9,'6063’te Mg %0,45–0,9 arasındadır.'),E('Si',0,12,.1,.2,.6,'6063’te Si %0,2–0,6 arasındadır.')],'Mg ve Si ekle.','6063: %0,45–0,9 Mg, %0,2–0,6 Si.','Mg ve Si sonradan Mg₂Si çökeltisi yapıp alaşımı sertleştirecek.','ek:6063','6063 bileşimi (Al-Mg-Si)','Sıvı 6063'),
+  S('surekli','Presin kovanına girecek şekli dök.','Alüminyum takoz (biyet)','#cfd9dc',P('ek:biyet','Ekstrüzyon yarı ürünü','Ekstrüzyon için hangi kesiti dökersin?',[['Yuvarlak takoz (biyet)'],['Slab','Slab haddeye gider, levha olur.'],['Blum','Blum ray ve profil haddesine gider.']],'Presin kovanı silindiriktir.','Kovan yuvarlak olduğu için takoz da yuvarlaktır.')),
+  S('ekstruzyon','Sabit kesitli ve içi boş. Diş macunu gibi kalıptan it.','Profil (T4)','#cfd9dc',T('ek:ekssic','Ekstrüzyon sıcaklığı','Takozu ısıt.',430,510,900,'Metal katı ama çok yumuşak olmalı: yaklaşık 450–500 °C.','Alüminyum 660 °C’de ergir. 450–500 °C’de katıdır ama kolay akar.'),H('Zımbayı it. Basınç yeşile gelince bırak.','İt',62,82,'Basınç','İçi boş karmaşık kesit tek seferde çıktı. Hadde bunu yapamaz.'),
+   P('ek:eksneden','Ekstrüzyonun üstünlüğü','Bu parçayı neden haddeleyemezdin?',[['İçi boşluklu karmaşık kesit hadde ile çıkmaz'],['Alüminyum haddelenemez','Folyo haddelenerek yapılır.'],['Hadde daha sıcak ister','Sorun sıcaklık değil, şekil.']],'Kesite bak: içinde odacıklar var.','Ekstrüzyon: sabit kesit, uzun boy, içi boş karmaşık şekil.')),
+  S('isil','Profil şu an yumuşak. Düşük sıcaklıkta bekleterek sertleştir.','Profil (T6)','#cfd9dc',T('ek:t6','Yapay yaşlandırma (T6) sıcaklığı','Fırını ayarla.',165,205,600,'Yaklaşık 175–200 °C’de birkaç saat.','Düşük ısıda çok ince Mg₂Si çökeltileri oluşur.'),
+   P('ek:cokelme','Çökelme sertleşmesi','Alüminyum burada nasıl sertleşti?',[['İnce çökeltiler dislokasyonları durdurur'],['Martenzit oluştu','Martenzit çelikte olur.'],['Karbon arttı','Burada karbon yok.']],'Mg₂Si tanecikleri engel gibi durur.','Çelik martenzitle, bu alüminyum çökelmeyle sertleşir. Fazla beklersen çökelti irileşir ve yumuşar (aşırı yaşlanma).'))]},
+ {id:'sanziman',ch:'modern',ag:1,n:'Şanzıman kutusu',t:3,say:'Otomobil fabrikasıyım. Günde bin tane ince cidarlı şanzıman kutusu lazım. Hafif, ölçüsü tam, hızlı.',m:'alsi',x:['al6063','gri','ost'],pay:1700,spec:['Seri üretim','İnce cidar'],start:'Geri dönüşüm alüminyumu (depodan)',steps:[
+  poolAl([E('Si',0,14,.25,7,12,'Akıcılık için silisyum yüksek olmalı: %7–12.')],'Alaşım ince cidarı doldursun. Ne kadar silisyum?','Al-Si döküm alaşımlarında Si yaklaşık %7–12’dir.','Silisyum akıcılığı artırır, katılaşma çekmesini azaltır.','ek:alsi','Al-Si döküm alaşımı','Sıvı Al-Si'),
+  S('basinc','Kum kalıp günde bin parça vermez. Çelik kalıplı, hızlı bir yöntem seç.','Döküm kutu','#cfd9dc',P('ek:kalip','Kalıcı kalıp','Kalıbı neyden yaparsın?',[['Takım çeliği, tekrar tekrar kullanılır'],['Kum, her parçada kırılır','Günde bin parça için yavaş kalır.'],['Mum','Mum hassas dökümde model olur.']],'Kalıp binlerce kez kullanılmalı.','Kalıp pahalıdır ama yüz binlerce parçaya yeter. Seri üretimde ucuza gelir.'),H('Pistonu it. Basınç yeşile gelince bırak.','Enjekte et',76,90,'Basınç','Metal kalıbı bir saniyeden kısa sürede doldurdu.',{}),
+   P('ek:hava','Basınçlı dökümün zayıf yanı','Kalıp çok hızlı doldu. Risk ne?',[['Hava sıkışır, gözenek kalır'],['Metal donmaz','İnce cidar çok hızlı donar.'],['Karbon kapar','Kalıpta karbon kaynağı yok.']],'Hızlı akan metal önündeki gazı yutar.','Sıkışan gaz gözenek yapar. Yüksek sıkıştırma basıncı ve kalıbı vakumlamak bunu azaltır.'))]},
+ {id:'kanat',ch:'modern',n:'Jet motoru kanatçığı',t:.1,say:'Jet motorunun en sıcak yerine kanatçık. Kızgın gazın içinde dönüyor, merkezkaçtan uzuyor. Uzamasın.',m:'tekk',x:['tibaski','al6063','takim'],pay:3000,spec:['Sürünmeye dayanmalı','İçinde soğutma kanalı'],start:'Nikel süper alaşımı (depodan)',steps:[
+  S('hassas','İçinde soğutma kanalı olan çok hassas bir şekil. Mumla başlayan yönteme git.','Tek kristal kanatçık','#aebabd',O('ek:mum','Kayıp mum döküm sırası','Adımları sırayla yap.',['Mum model yap','Seramik çamuruna daldır','Mumu erit, boşalt','Kabuğu pişir','Vakumda metali dök','Seramiği kır'],'Mum → seramik kabuk → mumu boşalt → pişir → dök → kabuğu kır.','Binlerce yıllık yöntem: bronz heykeller de böyle dökülürdü.'),
+   T('ek:supdok','Nikel süper alaşımı döküm sıcaklığı','Metali ısıt.',1430,1580,2000,'Nikel süper alaşımları yaklaşık 1500 °C’de dökülür.','Vakumda dökülür, çünkü içindeki Al ve Ti havada oksitlenir.'),
+   P('ek:tek','Tek kristal nasıl olur','Katılaşmayı nasıl yönetirsin?',[['Alttan yukarı yavaşça, tane seçiciden geçirerek'],['Her yerden hızla soğutarak','Çok sayıda küçük tane oluşur.'],['Karıştırarak','Karıştırma yeni taneler başlatır.']],'Kıvrımlı seçiciden yalnızca bir tane geçebilir.','Sarmal seçici tek bir taneyi geçirir, o tane bütün kanadı doldurur.')),
+  S('lab','Tek kristal mi, kontrol et.','Onaylı kanatçık','#aebabd',P('ek:surunme','Sürünme ve tane sınırı','Yüksek sıcaklıkta neden tane sınırı istemiyoruz?',[['Taneler sınırdan kayar, parça uzar'],['Tane sınırı parçayı ağırlaştırır','Ağırlıkla ilgisi yok.'],['Tane sınırı ışığı saçar','Mekanik bir sorun bu.']],'Sıcakta zayıf halka tane sınırıdır.','Oda sıcaklığında ince tane iyidir (Hall-Petch). Çok yüksek sıcaklıkta tersine, tane sınırı zayıf noktadır.'))]},
+ {id:'braket',ch:'modern',n:'Uydu braketi',t:.02,tq:'20 kg',say:'Uyduya bağlantı parçası. Uzaya giden her gram para. İçi kafes gibi boş, tek parça ve titanyum olsun. Sadece birkaç tane lazım.',m:'tibaski',x:['titan','alsi','tekk'],pay:2700,spec:['İçi kafes yapılı','Az adet, kalıpsız'],start:'Ti-6Al-4V çubuk (depodan)',steps:[
+  atom('gaz','Küresel titanyum tozu','#aeb4b5'),
+  S('lazer','Kalıp yok, kafes şekil var. Katman katman ör.','Basılmış braket','#b9c0c1',P('ek:gaz3b','Baskı odası gazı','Odayı neyle doldurursun?',[['Argon'],['Hava','Titanyum oksijeni ve azotu yutar, gevrekleşir. Toz tutuşabilir.'],['Oksijen','Titanyum tozu yanar.']],'Titanyum sıcakta her şeyle tepkir, inert gaz iste.','Oda argonla dolar. Toz küresel olduğu için ince ve düzgün serilir.'),H('Lazer katmanları işliyor. Son katmanda bırak.','Lazeri aç',84,96,'Katman','Parça bitti. Erimeyen toz elenip yeniden kullanılır.'),
+   P('ek:ne3b','3B baskı ne zaman mantıklı','Şanzıman kutusunu da böyle bassak olur mu?',[['Hayır, seri üretimde yavaş ve pahalı'],['Evet, her zaman daha ucuz','Az adette ve karmaşık şekilde avantajlıdır.'],['Hayır, metal basılamaz','Az önce bastık.']],'Adet ve şekle bak.','3B baskı: az adet, karmaşık şekil, hafiflik. Çok adette basınçlı döküm kazanır.')),
+  S('isil','Lazer parçayı çok hızlı ısıtıp soğuttu, içi gergin. Tablasından ayırmadan rahatlat.','Gerilmesi giderilmiş braket','#b9c0c1',T('ek:gerilme','Gerilme giderme (Ti-6Al-4V)','Fırını ayarla.',620,800,1300,'Yaklaşık 650–800 °C.','Isı iç gerilmeyi gevşetir. Yapılmazsa parça tabladan kesilince eğilir.')),
+  S('pres','Uzayda yorulmadan kırılmasın. Kalan gözenekleri kapat.','Tam yoğun braket','#b9c0c1',HIPS)]}
+);
+QS.push(
+['dunya','Yeşil çelikte bacadan ne çıkıyor?','Su buharı','Karbondioksit','Kükürt dioksit','Fe₂O₃ + 3H₂ → 2Fe + 3H₂O.'],
+['dunya','Sünger demir neden sünger gibi?','Oksijen giderken yerinde gözenek kalıyor','İçine su emdirildiği için','Ergiyip köpürdüğü için','Demir katı kalır, çıkan oksijenin yeri boşalır.'],
+['dunya','Hurdayı en çok hangi ocak ergitir?','Elektrik ark ocağı','Yüksek fırın','Kalsinasyon fırını','EAF enerjiyi elektrikten alır ve hurdayla çalışabilir.'],
+['dunya','Konserve kutusu kalaylı, çatı çinkolu. Çizilince farkı ne?','Çinko çeliği korur, kalay korumaz','İkisi de aynı korur','Kalay daha iyi korur','Çinko demirden aktiftir ve feda olur. Kalay daha soydur, çizikte demir paslanır.'],
+['dunya','Siyanürle çalışırken en büyük tehlike ne?','Asitle karışıp HCN gazı çıkması','Bazla karışması','Suyun kaynaması','pH düşerse zehirli HCN gazı çıkar. Kireçle pH 10–11’de tutulur.'],
+['dunya','Titanyum bol bulunuyor, neden pahalı?','Metal haline getirmesi zor ve kesikli','Cevheri çok nadir','Çok ağır','Kroll prosesi yavaş, parti parti ve enerji yoğundur.'],
+['dunya','Çinko ve bakırın sülfürlü cevherinde ortak ilk zenginleştirme ne?','Flotasyon','Siyanür liçi','Kalsinasyon','Sülfürler hava kabarcığına tutunur.'],
+['modern','Ekstrüzyonla ne yapılmaz?','Boyu boyunca kesiti değişen parça','Uzun boru','Pencere profili','Kalıp deliği sabit olduğu için kesit de sabittir.'],
+['modern','Basınçlı dökümü neden az adette kullanmıyorsunuz?','Çelik kalıp çok pahalı','Alüminyum bulunmuyor','Parça çok büyük oluyor','Kalıp maliyeti ancak binlerce parçaya bölününce mantıklı olur.'],
+['modern','Bronz heykeller nasıl dökülürdü?','Kayıp mumla','Basınçlı dökümle','Ekstrüzyonla','Kayıp mum döküm binlerce yıllıktır.'],
+['modern','Tek kristal ne demek?','Parçada hiç tane sınırı yok','Parça saydam','Tek elementten yapılmış','Bütün parça aynı kristal yönündedir.'],
+['modern','Alüminyumu fazla yaşlandırırsan?','Çökelti irileşir, yumuşar','Martenzit olur, kırılır','Hiçbir şey değişmez','Buna aşırı yaşlanma denir.'],
+['modern','3B baskıda tozun küresel olması neden iyi?','İnce ve düzgün serilir','Daha ucuzdur','Daha çok oksitlenir','Küresel toz akıcıdır. Gaz atomizasyonu bu yüzden seçilir.'],
+['modern','Sıcakta uzayan parçanın derdine ne denir?','Sürünme','Flake','Sıcak kırılganlık','Yüksek sıcaklıkta sabit yük altında yavaş uzamaya sürünme denir.']);
+/* makineler */
+Object.assign(mach,{
+ dri:()=>p('M400 40H500L520 90V230L480 290H420L380 230V90Z',ML)+p('M412 60H488L502 96V222L470 270H430L398 222V96Z','var(--hot)')+[[425,110],[455,96],[478,126],[432,150],[462,164],[440,196],[474,206]].map(([x,y])=>c(x,y,12,'var(--batch)')).join('')+r(426,288,48,34,MD)+r(390,322,120,28,ME)+ln('M520 200H640V170',MD,14)+r(596,90,88,84,'#4a86a8',26)+tx(640,140,'H₂',28)+ln('M380 100H290V60',MD,14)+`<g class="smoke" stroke="none">${c(290,40,14,'#eef6f6')}${c(272,22,17,'#eef6f6')}</g>`+tx(290,130,'H₂O',18),
+ kavurma:()=>r(340,70,220,250,BR,24)+[0,1,2,3].map(i=>r(364,96+i*54,172,30,INK)+r(368,100+i*54,164,22,'var(--hot)',4,'class="glow"')+[0,1,2,3].map(j=>c(390+j*40+i*4,112+i*54,7,'var(--batch)')).join('')).join('')+r(442,40,16,280,MD)+r(330,320,240,30,MD)+ln('M560 110H660V60',MD,18)+r(620,60,84,150,'#d6cb7c',16)+tx(662,145,'SO₂',22,INK)+flame(300,350,.8),
+ kroll:()=>r(330,110,240,240,BR,16)+r(372,80,156,240,MD,20)+r(390,110,120,192,INK,12)+liq(394,130,112,168,'var(--hot)')+p('M398 296Q410 236 440 250Q456 216 478 246Q504 240 502 296Z','var(--batch)')+r(360,64,180,26,ME)+ln('M420 64V24H280V110',MD,12)+r(236,110,88,96,'#c9d8a8',12)+tx(280,166,'TiCl₄',22,INK)+ln('M480 64V24H640V120',MD,12)+r(598,120,84,86,'#4a86a8',20)+tx(640,170,'Ar',24),
+ 'var':()=>r(370,150,160,170,'#cf7a45',8)+r(392,150,116,150,INK)+liq(396,200,108,96,'var(--hot)')+r(420,40,60,130,'var(--batch)')+r(442,0,16,44,MD)+p('M430 172L446 188L440 190L462 206L452 188L460 186L470 172Z','#dff4ff','class="glow"')+p('M340 150V70Q340 30 400 30H500Q560 30 560 70V150','none')+r(330,320,240,30,MD)+ln('M530 280H620',"#6fc0e0",10)+ln('M370 280H280','#6fc0e0',10)+r(620,170,80,120,YL,8)+tx(660,238,'vakum',18,INK),
+ galvaniz:()=>r(280,190,340,150,MD,8)+`<g stroke="none">${r(296,206,308,118,INK)}${r(300,220,300,100,'#c9d5d9')}</g>`+bubs(310,226,280,84,6)+r(280,50,20,140,ME)+r(600,50,20,140,ME)+r(270,34,360,24,YL)+ln('M400 58V100M500 58V100',INK,5)+p('M370 100H530V262H370Z','var(--batch)')+ln('M396 104V258M424 104V258M452 104V258M480 104V258M508 104V258',ME,4)+flame(330,370,.7)+flame(450,370,.7)+flame(570,370,.7),
+ ekstruzyon:()=>r(220,120,150,130,MD,10)+`<g class="ramx">${r(350,170,110,30,ML)}</g>`+r(430,130,130,110,ME,8)+r(446,154,100,62,INK)+r(450,158,92,54,'var(--batch)',4)+r(560,110,34,150,YL,4)+r(594,168,240,34,'var(--batch)',2)+r(594,178,240,14,INK,2)+[[250,250],[340,250],[450,240],[560,260]].map(([x,y])=>r(x,y,26,350-y,MD)).join('')+[640,710,780].map(x=>r(x-8,206,16,144,MD)+c(x,206,12,ME)).join(''),
+ basinc:()=>r(430,70,60,250,ME)+r(496,70,60,250,ML)+p('M490 120H520V150H536V240H520V276H490Z','var(--hot)')+r(396,60,34,270,MD)+r(556,60,34,270,MD)+ln('M396 90H590M396 304H590',MD,12)+`<g class="ramx">${r(200,262,130,24,ML)}</g>`+r(300,250,130,48,MD)+r(330,262,100,24,'var(--hot)')+r(180,240,40,110,YL)+p('M330 200H372L362 246H340Z',ME)+r(380,330,230,20,INK),
+ hassas:()=>ln('M450 20V70',INK,6)+p('M430 60H470L480 96H420Z',MD)+[[360,110],[450,120],[540,110]].map(([x,y])=>p(`M${x-26} ${y}Q${x-40} ${y+90} ${x-24} ${y+170}H${x+24}Q${x+40} ${y+80} ${x+22} ${y}Z`,'#e6d9bd')+p(`M${x-10} ${y+20}Q${x-22} ${y+90} ${x-8} ${y+150}H${x+8}Q${x+20} ${y+80} ${x+8} ${y+20}Z`,'var(--hot)')).join('')+ln('M360 112V92H540V112',MD,12)+r(300,290,300,30,MD)+r(320,320,30,30,INK)+r(550,320,30,30,INK)+r(640,230,90,120,'#d9a08a',10)+tx(685,296,'mum',20,INK)+p('M240 350L250 280H200L190 350Z','#efe6d2')+tx(220,324,'SiO₂',15,INK),
+ lazer:()=>r(290,60,320,270,ME,12)+r(316,90,268,190,'#22363a',6)+r(410,60,80,30,YL)+ln('M450 92L438 232','#ff5a4a',5,'class="glow"')+c(438,234,8,'#ffe48a','class="glow" stroke="none"')+r(330,250,240,26,'var(--batch)',2)+`<g fill="none" stroke="#dfe8e8" stroke-width="4"><path d="M396 250V206H484V250M396 206L440 250L484 206M396 228H484"/></g>`+r(330,276,240,10,MD)+r(630,150,70,120,MD,8)+r(640,164,50,34,INK)+tx(665,188,'3B',18,'#8fe3a0')+r(310,330,40,20,INK)+r(550,330,40,20,INK)});
+for(const k of ['dri','kavurma','kroll','var','galvaniz','ekstruzyon','basinc','hassas','lazer'])SM[k]=mach[k];
+Object.assign(PR,{
+ yesil:p('M10 62L60 40L94 54L44 78Z',ML)+p('M10 50L60 28L94 42L44 66Z',ME)+p('M56 20Q86 8 88 30Q74 46 56 20Z','#4fa564')+ln('M58 22Q74 24 84 34','#13211f',2),
+ cati:p('M6 66L30 26H94L70 66Z','#c3d0d4')+ln('M22 64L46 28M38 64L62 28M54 64L78 28',MD,3)+p('M6 66V76H70V66ZM70 66L94 26V36L70 76Z',ME),
+ kulce:p('M22 40H70L86 74H6Z','#f0cb4a')+p('M22 40L32 26H64L70 40Z','#f8e08a')+tx(46,64,'999',14,INK),
+ protez:c(66,20,14,ML)+p('M56 26L40 40Q28 60 34 94H46Q48 66 58 52L70 32Z',ME)+ln('M40 60L46 62M38 72L45 74',INK,3),
+ profil:p('M14 30L60 12L90 24L44 44Z',ML)+p('M14 30L44 44V88L14 72Z',ME)+p('M44 44L90 24V66L44 88Z','#b2bfc2')+p('M20 40L28 44V56L20 52ZM32 46L39 49V61L32 58ZM20 58L39 67V78L20 68Z',INK,'stroke-width="1"'),
+ sanziman:p('M14 40Q14 18 42 18Q66 18 70 34L90 42V70L70 78Q62 88 42 88Q14 88 14 62Z','#c6d1d4')+c(42,53,22,INK)+c(42,53,15,ME)+[[22,28],[62,28],[22,78],[62,80],[84,50],[84,64]].map(([x,y])=>c(x,y,4,INK)).join(''),
+ kanat:p('M36 62Q20 34 40 6Q66 14 62 62Z',ML)+[[42,22],[42,34],[44,46],[50,28],[52,42]].map(([x,y])=>c(x,y,2.6,INK,'stroke="none"')).join('')+r(24,62,50,10,ME)+p('M34 72H64L58 80L62 86L54 94H44L36 86L40 80Z',MD),
+ braket:`<g fill="none" stroke="${INK}" stroke-width="11"><path d="M16 80H84L50 18ZM34 50H66L50 80Z"/></g><g fill="none" stroke="${ML}" stroke-width="5"><path d="M16 80H84L50 18ZM34 50H66L50 80Z"/></g>`+[[16,80],[84,80],[50,18]].map(([x,y])=>c(x,y,10,ME)+c(x,y,4,INK)).join('')});
+const BOOK={
+celik:`<h3>İkincil çelik üretimi</h3><p>Çelik fırından alındıktan sonra kimyasal bileşiminin değiştirilmesi. ★ Amaç: gaz gidermek, kükürdü azaltmak, C, Mn, Si’yi istenen seviyeye getirmek ve alaşımlamak.</p>
+<table><tr><th>İşlem</th><th>Nasıl</th><th>Not</th></tr><tr><td>Oksijen giderme</td><td>Al ilavesi, cüruf sıyırma, vakum</td><td><span class="f">2[Al] + 3[O] → Al₂O₃</span> FeMn, FeSi de olur</td></tr><tr><td>Kükürt giderme</td><td>Bazik cüruf, düşük oksijen, iyi karıştırma</td><td><span class="f">[S] + CaO → CaS + [O]</span></td></tr><tr><td>Gaz giderme</td><td>Vakum (VD/RH)</td><td><span class="f">[H] = K·√p(H₂)</span> H: flake, N: yaşlanma gevrekliği</td></tr><tr><td>Homojenizasyon</td><td>Argonla karıştırma</td><td>İnert, inklüzyonu cürufa taşır</td></tr></table>
+<p>Pota fırını (LF): ısıtma, alaşımlama, kükürt giderme. VD/RH: gaz giderme.</p>
+<h3>Sürekli döküm</h3><p>Pota → tandiş → su soğutmalı bakır kalıp (kabuk) → su spreyi → doğrultma → kesme.</p><ul><li>Slab (yassı): levha, sac</li><li>Blum (büyük kare): ray, profil</li><li>Kütük (küçük kare): inşaat demiri, tel</li></ul><p>İngottan üstün: yüksek verim, az enerji, homojen yapı.</p>
+<h3>Karbon ve elementler</h3><p>Hocanın sınırları: düşük < 0,2, orta 0,2–0,5, yüksek > 0,5. (Callister: 0,25 / 0,60 / 1,4)</p><ul><li><b>C:</b> sertlik ve mukavemet. Artınca perlit/sementit artar, süneklik ve kaynaklanabilirlik düşer.</li><li><b>Mn:</b> sertleşebilirlik. MnS yaparak sıcak kırılganlığı önler.</li><li><b>Si:</b> oksidasyon direnci, sünekliği azaltır.</li><li><b>P:</b> gevreklik, soğuk kırılganlık.</li><li><b>S:</b> süneklik ve tokluğu azaltır, sıcak kırılganlık (Fe-FeS ~988 °C).</li></ul>
+<p>Mukavemeti etkileyenler: alaşım elementleri, perlit ve sementit, tane boyutu, ısıl işlem, soğuk deformasyon, inklüzyonlar.</p><p>Hall-Petch: <span class="f">σy = σ₀ + k·d^(−1/2)</span> Tane küçülünce mukavemet de tokluk da artar.</p>`,
+sinif:`<h3>Çelik sınıfları</h3><table><tr><th>Tür</th><th>Bileşim</th><th>Yapı ve özellik</th><th>Örnek</th></tr><tr><td>Düşük alaşımlı</td><td>Toplam alaşım ~%5 altı (Cr, Ni, Mo, V)</td><td>Sertleşebilirlik, tokluk</td><td>4140, 4340</td></tr><tr><td>Östenitik</td><td>18Cr 8Ni</td><td>YMK, manyetik değil, sünek</td><td>304</td></tr><tr><td>Ferritik</td><td>%15–20 Cr</td><td>HMK, manyetik</td><td>430</td></tr><tr><td>Martenzitik</td><td>Daha fazla karbon</td><td>Su verilerek sertleşir</td><td>420, bıçak</td></tr><tr><td>Takım</td><td>Yüksek C, W, Mo, V, Cr</td><td>Sert karbür: aşınma direnci, sıcak sertlik</td><td>Matkap ucu</td></tr></table><p>Paslanmazlık için en az ~%10,5 Cr gerekir. Yüzeyde ince, koruyucu Cr₂O₃ filmi oluşur.</p>`,
+dokme:`<h3>Dökme demirler</h3><p>%2–4 C, %1–3 Si. Çelik sınırı ~%2,1 C. Ötektik %4,3 C ve ~1147 °C. Ergimesi kolay, akıcılığı iyi.</p><p>Karbon eşdeğeri: <span class="f">CE = %C + (%Si + %P)/3</span></p>
+<table><tr><th>Tür</th><th>Karbon</th><th>Nasıl elde edilir</th><th>Süneklik</th><th>Kullanım</th></tr><tr><td>Gri</td><td>Lamel grafit</td><td>Yavaş soğuma, yüksek Si</td><td>Çok düşük</td><td>Motor bloğu</td></tr><tr><td>Beyaz</td><td>Sementit (Fe₃C)</td><td>Hızlı soğuma, düşük Si</td><td>Yok denecek kadar az</td><td>Aşınma parçaları</td></tr><tr><td>Küresel</td><td>Küre grafit</td><td>Sıvıya az Mg veya Ce</td><td>Yüksek</td><td>Krank mili, boru</td></tr><tr><td>Temperli (TDD)</td><td>Rozet grafit</td><td>Beyazı 800–900 °C’de uzun tavla</td><td>İyi</td><td>Boru bağlantıları</td></tr></table>
+<ul><li>Gri: perlit ağırlıklı. Beyaz: sementit ağırlıklı. Adlar kırık yüzey renginden gelir.</li><li>Lamel uçları keskin: gerilme yığar, çatlak ilerler. Kürede uç yok, yapı süreksiz: çatlak ilerlemez.</li><li>Grinin avantajı: titreşim sönümleme, işlenebilirlik, basma dayanımı.</li><li>Temperleme: <span class="f">Fe₃C → 3Fe + C</span></li></ul>`,
+alum:`<h3>Boksit → alümina → alüminyum</h3><p><b>4 birim boksit → 2 birim Al₂O₃ → 1 birim Al</b></p><ol><li>Kırma, öğütme</li><li>NaOH ile liç (140–250 °C, basınçlı): <span class="f">Al(OH)₃ + NaOH → NaAl(OH)₄</span></li><li>Sıvı/katı ayırma: kırmızı çamur (Fe₂O₃, SiO₂, TiO₂) kalır. Çok baziktir, çevre sorunu.</li><li>Al(OH)₃ çöktürme: soğut, tohum kristali ekle. NaOH geri kazanılır.</li><li>Al(OH)₃ ayırma</li><li>Kalsinasyon (~1000 °C ve üzeri): <span class="f">2Al(OH)₃ → Al₂O₃ + 3H₂O</span></li></ol><p>2, 3 ve 4. adımlar hidrometalurjidir.</p><div class="fix">Düzeltme: alümina NaOH’de önce <b>çözünür</b>, çökelme sonra gelir.</div>
+<h3>Hall-Héroult (ergimiş tuz elektrolizi)</h3><p><span class="f">2Al₂O₃ + 3C → 4Al + 3CO₂</span></p><ul><li>Katot: <span class="f">Al³⁺ + 3e⁻ → Al</span> sıvı Al dipte toplanır</li><li>Anot: <span class="f">C + 2O²⁻ → CO₂ + 4e⁻</span> karbon anot tükenir</li><li>Kriyolit (Na₃AlF₆): ~2070 °C yerine ~960 °C’de çalışmayı sağlar</li><li>Sulu çözelti olmaz: katotta H₂ çıkar</li><li>Enerji 13–15 kWh/kg. Geri dönüşüm ~%5’i.</li></ul>`,
+bakir:`<h3>Bakır</h3><p>Önemi: yüksek korozyon direnci, elektrik iletkenliği. Pirinç = Cu + Zn. Bronz = Cu + Sn.</p><p>Mineraller: kalkopirit CuFeS₂, kalkozin Cu₂S (sülfürlü), kuprit Cu₂O (oksitli), malakit (karbonatlı).</p>
+<h3>Sülfürlü cevher: pirometalurji</h3><table><tr><th>Aşama</th><th>Ürün</th><th>Cu</th></tr><tr><td>Cevher</td><td></td><td>%0,5–1</td></tr><tr><td>Flotasyon</td><td>Konsantre</td><td>%25–30</td></tr><tr><td>Ergitme</td><td>Mat (Cu₂S·FeS)</td><td>%50–70</td></tr><tr><td>Konvertisaj</td><td>Blister</td><td>%98–99</td></tr><tr><td>Ateşte rafinasyon</td><td>Anot bakır</td><td>~%99,5</td></tr><tr><td>Elektrolitik rafinasyon</td><td>Katot bakır</td><td>%99,99</td></tr></table>
+<p>Konvertisaj: <span class="f">2FeS + 3O₂ → 2FeO + 2SO₂</span> <span class="f">Cu₂S + O₂ → 2Cu + SO₂</span> Ekzotermik. FeO, SiO₂ ile cürufa geçer.</p><p>Ateşte rafinasyon: önce hava, sonra indirgeyici gaz (poling).</p><div class="fix">Anot bakırda kalan: Cu₂O, Ni, As, Sb, Bi, soy metaller. Kendi notunda “H₂ kalır” yazıyor. Hocan özellikle H₂ dediyse slayttan teyit et.</div>
+<h3>Oksitli cevher: hidrometalurji</h3><p>H₂SO₄ ile liç → solvent ekstraksiyon → elektrokazanım. <span class="f">CuO + H₂SO₄ → CuSO₄ + H₂O</span></p>
+<h3>Rafinasyon ve kazanım farkı</h3><table><tr><th></th><th>Elektrolitik rafinasyon</th><th>Elektrokazanım</th></tr><tr><td>Anot</td><td>Saf olmayan Cu, çözünür</td><td>Çözünmez</td></tr><tr><td>Cu kaynağı</td><td>Anot</td><td>Çözelti</td></tr></table><p>Elektrolit CuSO₄ + H₂SO₄. Au, Ag, Se, Te anot çamuruna çöker. Ni, Fe, Zn çözeltide kalır. Safsızlık elektronları saçar, iletkenliği düşürür.</p>`,
+toz:`<h3>Toz metalurjisi</h3><p>Sıra: toz üretimi → karıştırma → presleme → bağlayıcı giderme → sinterleme → son işlemler.</p><ul><li>Mekanik alaşımlama: sıvı halde karışmayan elementler için.</li><li>Artı: az talaş, net şekle yakın, W ve Mo, WC-Co. Eksi: pahalı toz ve kalıp, boyut sınırı, kalıntı gözenek.</li><li>Klasik preste şekil dökümden basittir. MIM ile karmaşık küçük parça olur.</li><li>Yağlayıcı: kalıp sürtünmesini azaltır. Bağlayıcı: tozu bir arada tutar.</li><li>Yeşil parça: sıkıştırılmış, sinterlenmemiş.</li></ul>
+<h3>Atomizasyon</h3><table><tr><th>Tür</th><th>Tane</th><th>Sonuç</th></tr><tr><td>★ Su</td><td>Düzensiz</td><td>İyi kilitlenme, fazla oksit, ucuz. Su damlası ile ergiyik damlası çarpışır.</td></tr><tr><td>Gaz (Ar, N₂)</td><td>Küresel</td><td>Akıcı, düşük oksit, MIM ve 3B baskı, pahalı</td></tr><tr><td>★ Merkezkaç</td><td>Küresel</td><td>Temiz, dar boyut dağılımı, küresel çelik tozu</td></tr></table><p>Oksijen afinitesi yüksekse (Ti, Al, süper alaşım) inert gaz veya vakum. Diğerleri: öğütme (gevrek), oksit indirgeme (sünger demir, W), elektroliz (Cu), karbonil (Fe, Ni).</p>
+<h3>Sinterleme</h3><ul><li>Sıcaklık: ergime sıcaklığının (K) ~0,7–0,9’u. İtici güç: yüzey enerjisinin azalması.</li><li>Boyun oluşumu → boyun büyümesi, gözenek küçülmesi → kapalı gözenek, tane büyümesi.</li><li>Atmosfer: H₂, N₂, Ar veya vakum.</li></ul><div class="fix">Katı hal sinterlemesinde ergime olmaz, bağ difüzyonla kurulur. Gerçek sıvı yalnızca sıvı faz sinterlemesinde vardır (WC-Co). Kendi notunda “yüzeysel ergime” yazıyor. Hocan öyle dediyse slayttan teyit et.</div>
+<h3>Gözenek</h3><p><span class="f">% gözenek = (1 − ρparça/ρteorik) × 100</span></p><p>★ Gözeneklilik kontrol edilebilir: yüksek sıcaklık filtresi, yağlı yatak. Zararı: mukavemet azalır, darbe tokluğu büyük ölçüde azalır, yorulma ömrü düşer. Azaltmak için HIP.</p>`
+};
+Object.assign(BOOK,{
+dunya:`<div class="fix">Bu bölüm finalin PDF’inde yok. Meraktan ve genel kültür için eklendi, final provasında çıkmaz.</div>
+<h3>Yeşil çelik: doğrudan indirgeme (DRI) ve ark ocağı</h3><p><span class="f">Fe₂O₃ + 3H₂ → 2Fe + 3H₂O</span> Cevher katı haldeyken, yaklaşık 800–1000 °C’de indirgenir. Çıkan sünger demir elektrik ark ocağında ergitilir. Yüksek fırın yolu ton çelikte yaklaşık 1,9 ton CO₂ çıkarır.</p>
+<h3>Çinko: kavurma, liç, elektrokazanım</h3><ol><li>Flotasyon</li><li>Kavurma: <span class="f">2ZnS + 3O₂ → 2ZnO + 2SO₂</span> SO₂’den H₂SO₄ yapılır</li><li>Liç: <span class="f">ZnO + H₂SO₄ → ZnSO₄ + H₂O</span></li><li>Elektrokazanım: çözelti çok temiz olmalı, yoksa H₂ çıkar</li></ol><p>Galvaniz: çelik yaklaşık 450 °C’deki çinkoya daldırılır. Çinko kurban anottur.</p>
+<h3>Altın: siyanür liçi</h3><p><span class="f">4Au + 8CN⁻ + O₂ + 2H₂O → 4[Au(CN)₂]⁻ + 4OH⁻</span> pH kireçle 10–11’de tutulur, düşerse zehirli HCN gazı çıkar. Sonra aktif karbon, elektrokazanım, döküm.</p>
+<h3>Titanyum: Kroll prosesi</h3><p><span class="f">TiO₂ + 2Cl₂ + 2C → TiCl₄ + 2CO</span> <span class="f">TiCl₄ + 2Mg → Ti + 2MgCl₂</span> 800–900 °C, argon altında. Sünger, vakum ark ocağında (VAR) külçe yapılır. En yaygın alaşım Ti-6Al-4V.</p>`,
+modern:`<div class="fix">Bu bölüm finalin PDF’inde yok, final provasında çıkmaz.</div>
+<h3>Hangi parça hangi yöntem</h3><table><tr><th>Yöntem</th><th>Ne zaman</th><th>Zayıf yanı</th></tr><tr><td>Ekstrüzyon</td><td>Uzun, sabit kesit, içi boş</td><td>Kesit boyunca değişemez</td></tr><tr><td>Basınçlı döküm</td><td>Çok adet, ince cidar</td><td>Pahalı kalıp, gaz gözeneği</td></tr><tr><td>Hassas döküm</td><td>Karmaşık, hassas, yüksek sıcaklık alaşımı</td><td>Çok adımlı, yavaş</td></tr><tr><td>Metal 3B baskı</td><td>Az adet, kafes yapı, kalıpsız</td><td>Yavaş, pahalı toz, iç gerilme</td></tr></table>
+<h3>Yaşlandırma (T6)</h3><p>6063 alüminyum yaklaşık 175–200 °C’de bekletilir, ince Mg₂Si çökeltileri dislokasyonları durdurur. Fazla beklerse irileşir ve yumuşar. Çelik ise martenzitle sertleşir.</p>
+<h3>Tek kristal kanatçık</h3><p>Kayıp mum: mum model → seramik kabuk → mumu boşalt → pişir → vakumda dök → kabuğu kır. Sarmal seçici tek taneyi geçirir. Tane sınırı olmadığı için sürünmeye dayanır.</p>
+<h3>Metal 3B baskı</h3><p>Küresel toz, argon ortamı, lazerle katman katman ergitme. Sonra gerilme giderme (yaklaşık 650–800 °C) ve HIP (yaklaşık 920 °C, 100 MPa).</p>`});
+/* ================= DÜKKÂNLAR VE GELİŞTİRMELER ================= */
+/* ad, fiyat, tente rengi, duvar rengi, duvar çizgisi */
+const SHOP={
+ dokme:['Dökümcü',0,'#e4502b','#d9a958','#b98a42'],
+ celik:['Çelikçi',1500,'#4c7f96','#a9bcc0','#8aa0a5'],
+ alum:['Alüminyumcu',2000,'#8fa3ab','#cfd6cf','#b0bab1'],
+ bakir:['Bakırcı',2500,'#c96a35','#dca27a','#bd8159'],
+ sinif:['Bıçakçı ve paslanmazcı',2000,'#2f7f86','#9cc4be','#7da9a3'],
+ toz:['Toz metalci',2500,'#8c5a86','#cbb3c6','#ac91a7'],
+ dunya:['Dünya ticaret ofisi',8000,'#2d8a5c','#a8cba0','#88ae80'],
+ modern:['Teknopark',10000,'#4b5fb0','#aab6dc','#8b98c2']};
+const UP=[
+ ['kamyon','Turbo motor',2000,'Kamyon haritada iki kat hızlı gider.'],
+ ['kahve','Ustaya kahve makinesi',2500,'Her siparişte ustaya ilk sorun ücretsiz olur.'],
+ ['tabela','Işıklı tabela',3000,'Her siparişin ödemesi %20 artar. Dükkânda tabelan yanar.'],
+ ['sabir','Rahat koltuk',3500,'Müşteri beklerken keyfi yerinde olur, memnuniyet %30 daha az düşer.'],
+ ['cicek','Salon bitkisi',600,'Yalnızca süs. Tezgâhın yanında durur.'],
+ ['kedi','Dükkân kedisi',1500,'Yalnızca süs. Bütün gün tezgâhta oturur.'],
+ ['altin','Altın kamyon',5000,'Yalnızca süs. Haritada herkes seni tanır.']];
+const RENT=100;
+const catArt=`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round"><path d="M70 96Q104 92 98 60Q94 50 88 58Q92 82 66 84Z" fill="#e39a3b"/><path d="M22 98Q18 56 46 52Q76 54 76 98Z" fill="#e39a3b"/><path d="M22 20L30 34H54L62 20L66 44Q62 62 42 62Q22 62 18 44Z" fill="#e39a3b"/><path d="M34 98V80M58 98V80" fill="none"/></g><g fill="${INK}"><circle cx="33" cy="43" r="3.6"/><circle cx="51" cy="43" r="3.6"/><path d="M39 49h6l-3 4z"/></g>`;
+const plantArt=`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round"><path d="M50 70Q18 60 14 24Q44 30 50 70Z" fill="#4fa564"/><path d="M50 70Q82 58 88 20Q56 28 50 70Z" fill="#3f8d54"/><path d="M50 70Q34 36 50 4Q66 36 50 70Z" fill="#5fb974"/><path d="M28 68H72L66 98H34Z" fill="#c9622f"/></g>`;
+/* dükkân cephesi */
+function front(ch,locked){const [n,,col,wall]=SHOP[ch],id=OR.find(o=>o.ch==ch).id;let st='';for(let i=0;i<6;i++)st+=`<path d="M${14+i*22} 44L${10+i*23.4} 66Q${21.7+i*23.4} 78 ${33.4+i*23.4} 66L${36+i*22} 44Z" fill="${i%2?'#fbfdfc':col}"/>`;
+ return`<svg class="front" viewBox="0 0 160 130" stroke="${INK}" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="44" width="128" height="82" fill="${wall}"/><rect x="30" y="10" width="100" height="34" rx="5" fill="${col}"/><g transform="translate(66 13) scale(.28)">${PR[id]}</g>${st}<rect x="28" y="80" width="62" height="34" fill="#a9dbe4"/><rect x="104" y="78" width="28" height="48" fill="#7a5529"/>${locked?`<g><path d="M20 78H140V126H20Z" fill="#8d9a9b"/><path d="M20 90H140M20 102H140M20 114H140" stroke-width="3"/><rect x="66" y="92" width="28" height="22" rx="4" fill="#f2bf3b"/><path d="M71 92V84Q71 76 80 76Q89 76 89 84V92" fill="none"/></g>`:''}</svg>`}
+const isOpen=ch=>SV.shops.includes(ch);
+/* dükkân içi: duvar, tabela, süsler */
+function shopTop(ch){const [n,,col,w,l]=SHOP[ch];return`<div class="shop" style="--w1:${w};--w2:${l}"><div class="shopbg"></div><div class="board ${SV.up.tabela?'neon':''}" style="--sc:${col}">${n}</div>`}
+const deco=()=>`<div class="deco">${SV.up.cicek?`<svg viewBox="0 0 100 100">${plantArt}</svg>`:''}${SV.up.kedi?`<svg viewBox="0 0 110 100">${catArt}</svg>`:''}</div>`;
+const lack=p=>p>SV.money?`${tl(p-SV.money)} daha lazım`:'';
+/* menüdeki dükkân başlığı */
+const shopHead=(id,n,d)=>{const s=SHOP[id],op=isOpen(id),k=lack(s[1]);return`<header>${front(id,!op)}<div class="sh"><h2>${s[0]}</h2><span><b>${n}.</b> ${d}</span></div>${op?`<button class="btn w s" data-ch="${id}">Tüm vardiya</button>`:`<div class="buy"><button class="btn y" data-buy="${id}" ${k?'disabled':''}>Dükkânı aç: ${tl(s[1])}</button>${k?`<small>${k}</small>`:''}</div>`}</header>`};
+function buyShop(id){const p=SHOP[id][1];if(isOpen(id)||SV.money<p)return;SV.money-=p;SV.shops.push(id);save();sfx.cash();menu();
+ const o=OR.find(o=>o.ch==id),v=document.createElement('div');v.className='veil';v.innerHTML=`<div class="card open" role="dialog" aria-label="Yeni dükkân">${front(id)}<h2>${SHOP[id][0]} açıldı!</h2><p>${OR.filter(o=>o.ch==id).length} yeni sipariş seni bekliyor. Bu şube, başka dükkânlarda bitirdiğin her siparişte de sana ${tl(RENT)} kazandırır.</p><div class="row"><button class="btn" id="fst">İlk müşteriyi al</button><button class="btn w" id="ltr">Sonra</button></div></div>`;
+ document.body.append(v);$('#fst').focus();v.close=()=>{v.remove()};$('#ltr').onclick=v.close;$('#fst').onclick=()=>{v.remove();start([o.id])}}
+function upDlg(){if($('.veil'))return;const v=document.createElement('div');v.className='veil';document.body.append(v);v.close=()=>{v.remove();menu()};
+ const draw=()=>{v.innerHTML=`<div class="card" role="dialog" aria-label="Geliştirmeler"><h2>Geliştirmeler</h2><p>Kasanda <b>${tl(SV.money)}</b> var. Aldıkların bütün dükkânlarında geçerli.</p><ul class="miss">${UP.map(([k,n,p,d])=>`<li class="ow"><span><b>${n}</b>${d}</span>${SV.up[k]?'<b class="own">Sende var</b>':`<div class="buy"><button class="btn y s" data-u="${k}" ${lack(p)?'disabled':''}>${tl(p)}</button>${lack(p)?`<small>${lack(p)}</small>`:''}</div>`}</li>`).join('')}</ul><button class="btn w" id="uc">Kapat</button></div>`;
+  $('#uc').onclick=v.close;$('#uc').focus({preventScroll:true});$$('[data-u]',v).forEach(b=>b.onclick=()=>{const u=UP.find(x=>x[0]==b.dataset.u);if(SV.up[u[0]]||SV.money<u[2])return;SV.money-=u[2];SV.up[u[0]]=1;save();sfx.cash();top();draw()})};draw()}
+/* ustaya sorma bedeli */
+const askCost=()=>{if(SV.up.kahve&&!G.help){toast('Usta kahvesini içiyor, bu ücretsiz',1)}else hit(5)};
+const askLbl=()=>SV.up.kahve&&!G.help?'Ustaya sor (ücretsiz)':'Ustaya sor (−5)';
+/* ================= HARİTA ================= */
+const MW=1600,MH=990,MY=423,RH=228;
+/* istasyon: [satır, x] */
+const POS={maden:[0,190],kirma:[0,500],flotasyon:[0,700],lic:[0,900],filtre:[0,1100],coktur:[0,1300],sx:[0,1500],
+ kalsin:[1,100],yuksek:[1,300],izabe:[1,500],konvertor:[1,700],anotf:[1,900],tuz:[1,1100],rafine:[1,1300],kazanim:[1,1500],
+ dukkan:[2,100],ergit:[2,300],pota:[2,500],vakum:[2,700],kum:[2,900],surekli:[2,1100],hadde:[2,1300],dovme:[2,1500],
+ atom:[3,100],karistir:[3,300],pres:[3,500],debind:[3,700],sinter:[3,900],emdir:[3,1100],isil:[3,1300],lab:[3,1500],
+ dri:[4,90],kavurma:[4,267],kroll:[4,444],var:[4,621],galvaniz:[4,798],ekstruzyon:[4,975],basinc:[4,1152],hassas:[4,1329],lazer:[4,1510]};
+const EXR=4,rowY=r=>r*RH+(r>3?92:0);let MB=0;const isExt=()=>!!(G&&CH.find(c=>c[0]==ord(G.id).ch)[3]);
+/* bölge: ad, satır, x1, x2, zemin, isim x'i */
+const REG=[['Maden dağları',0,0,800,'#b7a37c',600],['Hidrometalurji gölü',0,800,1600,'#8fc7b2',1200],['Pirometalurji vadisi',1,0,1000,'#d19a72',670],['Elektrik santrali',1,1000,1600,'#d6cb7c',1200],
+ ['Çarşı',2,0,200,'#e3b56b',100],['Çelik mahallesi',2,200,800,'#a5b8b7',500],['Şekillendirme sanayisi',2,800,1600,'#bcb68c',1200],['Toz metalurjisi çölü',3,0,1200,'#e8cb8e',600],['Laboratuvar tepesi',3,1200,1600,'#a6cc9b',1400]];
+const LINK=[[400,1000,1400],[200,800,1400],[200,800,1200],[533,1063]];
+const roadY=(row,x)=>rowY(row)+206+9*Math.sin(x/150+row*1.7);
+const linkX=(k,y)=>k+7*Math.sin(y/45);
+/* iki istasyon arası yol noktaları */
+function routePts(a,b){
+ const [ra,xa]=POS[a],[rb,xb]=POS[b],P=[[xa,roadY(ra,xa)]];let r=ra,x=xa;
+ const along=to=>{const n=Math.max(1,Math.round(Math.abs(to-x)/20)),s=x;for(let i=1;i<=n;i++){const q=s+(to-s)*i/n;P.push([q,roadY(r,q)])}x=to};
+ while(r!=rb){const d=rb>r?1:-1,L=LINK[Math.min(r,r+d)],k=[...L].sort((m,n)=>Math.abs(m-x)+Math.abs(m-xb)-Math.abs(n-x)-Math.abs(n-xb))[0];
+  const y1=roadY(r,k),y2=roadY(r+d,k);along(k);for(let i=1;i<12;i++){const y=y1+(y2-y1)*i/12;P.push([linkX(k,y)-(linkX(k,y1)*(1-i/12)+linkX(k,y2)*i/12)+k,y])}
+  P.push([k,y2]);r+=d}
+ along(xb);return P}
+const pd=P=>'M'+P.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+const two=n=>{if(n.length<15)return[n];const w=n.split(' ');if(w.length<2)return[n];let best=1,m=99;for(let i=1;i<w.length;i++){const v=Math.max(w.slice(0,i).join(' ').length,w.slice(i).join(' ').length);if(v<m){m=v;best=i}}return[w.slice(0,best).join(' '),w.slice(best).join(' ')]};
+const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="-8" width="6" height="12" fill="#6b4a2a"/><path d="M0 -44L18 -8H-18Z" fill="#3f7d58"/><path d="M0 -44L18 -8H4Z" fill="#2f6547"/></g>`;
+const peak=(x,y,s)=>`<path d="M${x-s} ${y}L${x} ${y-s*1.05}L${x+s} ${y}Z" fill="#8c7d63"/><path d="M${x} ${y-s*1.05}L${x+s} ${y}H${x+s*.15}Z" fill="#74674f"/><path d="M${x-s*.3} ${y-s*.73}L${x} ${y-s*1.05}L${x+s*.3} ${y-s*.73}L${x+s*.08} ${y-s*.62}L${x-s*.08} ${y-s*.76}Z" fill="#f4f7f5"/>`;
+const pylon=(x,y)=>`<g fill="none" stroke="#5d5a3a" stroke-width="3"><path d="M${x-12} ${y}L${x} ${y-54}L${x+12} ${y}M${x-17} ${y-40}H${x+17}M${x-8} ${y-18}H${x+8}"/></g>`;
+const shopArt=`<g stroke="${INK}" stroke-width="4" stroke-linejoin="round"><rect x="-58" y="-62" width="116" height="66" fill="#fbfdfc"/><path d="M-68 -62L-56 -94H56L68 -62Z" fill="var(--shop)"/><path d="M-34 -62L-28 -94M0 -62V-94M34 -62L28 -94" stroke="#fff" stroke-width="9"/><rect x="-46" y="-46" width="46" height="32" fill="#a9dbe4"/><rect x="14" y="-46" width="28" height="50" fill="#7a5529"/></g>`;
+const truckArt=`<g transform="scale(1)" stroke="${INK}" stroke-width="4" stroke-linejoin="round"><path class="cargo" d="M-40 -30Q-14 -54 12 -30Z" fill="var(--batch)"/><rect x="-44" y="-32" width="58" height="26" rx="3" fill="var(--trk)"/><path d="M14 -6V-28H30L42 -16V-6Z" fill="var(--cab)"/><path d="M22 -23H29L35 -16H22Z" fill="#cfeaf0" stroke-width="2.5"/><circle cx="-28" cy="-4" r="9" fill="${INK}"/><circle cx="-6" cy="-4" r="9" fill="${INK}"/><circle cx="29" cy="-4" r="9" fill="${INK}"/></g>`;
+const MAPBG=[];
+function mapBg(ext){
+ const ei=ext?1:0;if(MAPBG[ei])return MAPBG[ei];const R=rng(77);let o=`<rect x="-1600" y="-1200" width="4800" height="3400" fill="#7fae74"/>${ext?`<rect x="-1600" y="922" width="4800" height="1400" fill="#5fb0cc"/><path d="M120 962q18 -9 36 0t36 0M760 968q18 -9 36 0t36 0M1300 960q18 -9 36 0t36 0" fill="none" stroke="#cfeaf0" stroke-width="4" stroke-linecap="round"/>`:''}`;
+ const RG=ext?[...REG,['Dünya adası',4,0,1600,'#e9d3a0',800]]:REG;
+ RG.forEach(([n,row,a,b,col])=>{const y=rowY(row)+(row?-4:-1200),y2=rowY(row)+RH-4,L=a?a:-40,Q=b<MW?b:MW+40;let d=`M${L} ${y}`;for(let x=L;x<Q;x+=50)d+=`Q${x+25} ${y+(R()*14-7)} ${Math.min(Q,x+50)} ${y}`;
+  for(let q=y<0?0:y;q<y2-10;q+=56)d+=`Q${Q+(R()*22-11)} ${q+28} ${Q} ${Math.min(y2,q+56)}`;for(let x=Q;x>L;x-=50)d+=`Q${x-25} ${y2+(R()*14-7)} ${Math.max(L,x-50)} ${y2}`;o+=`<path d="${d}Z" fill="${col}"/>`});
+ o+=`<path d="M800 -1200V8Q850 34 910 22T1040 30T1180 22T1330 32T1480 20T1640 40L1700 230L1850 260V-1200Z" fill="#5fb0cc"/><path d="M850 4q18 -9 36 0t36 0M1330 8q18 -9 36 0t36 0" fill="none" stroke="#cfeaf0" stroke-width="4" stroke-linecap="round"/>`;
+ o+=peak(60,150,80)+peak(330,150,88)+peak(410,60,58)+peak(20,60,60)+peak(200,96,96)+peak(790,54,44);
+ const roads=[];for(let r=0;r<(ext?5:4);r++){const P=[];for(let x=r==4?20:r?-30:120;x<=1560;x+=20)P.push([x,roadY(r,x)]);roads.push(pd(P))}
+ LINK.slice(0,ext?4:3).forEach((L,r)=>L.forEach(k=>{if(r==3)o+=`<path d="M${k-24} 916V1002M${k+24} 916V1002" stroke="#8a5a34" stroke-width="9"/>`;const y1=roadY(r,k),y2=roadY(r+1,k),P=[[k,y1]];for(let i=1;i<12;i++){const y=y1+(y2-y1)*i/12;P.push([linkX(k,y)-(linkX(k,y1)*(1-i/12)+linkX(k,y2)*i/12)+k,y])}P.push([k,y2]);roads.push(pd(P))}));
+ const all=roads.join('');o+=`<path d="${all}" fill="none" stroke="${INK}" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/><path d="${all}" fill="none" stroke="#66716f" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="${all}" fill="none" stroke="#f3e3a0" stroke-width="2.5" stroke-dasharray="13 13"/>`;
+ [[600,174],[1000,176],[1200,170],[1400,176],[1200,400],[1600,400],[1000,630],[1200,626],[1600,630],[1400,860],[1590,862],[1196,640]].forEach(([x,y])=>o+=tree(x,y,.8+R()*.25));
+ for(let i=0;i<60;i++){const l=i%2,x=l?-60-R()*500:1660+R()*500,y=260+R()*(ext?620:760);o+=tree(x,y,.9+R()*.5)}for(let i=0;i<(ext?0:40);i++)o+=tree(R()*1600,975+R()*220,.9+R()*.5);
+ o+=pylon(1200,320)+pylon(1400,322)+`<path d="M1183 280Q1290 304 1383 282M1417 282Q1500 300 1640 276" fill="none" stroke="#5d5a3a" stroke-width="2"/>`;
+ o+=`<g fill="none" stroke="#caa866" stroke-width="4" stroke-linecap="round">${[[380,730],[600,800],[400,815],[985,735],[1000,850],[590,725]].map(([x,y])=>`<path d="M${x-26} ${y}Q${x} ${y-16} ${x+26} ${y}"/>`).join('')}</g>`;
+ RG.forEach(([n,row,,,,x])=>o+=`<text x="${x}" y="${rowY(row)+25}" class="rg">${n}</text>`);
+ return MAPBG[ei]=o}
+function mapPin(k,badge){
+ const [row,x]=POS[k],y=rowY(row),shop=k=='dukkan',L=two(shop?SHOP[ord(G.id).ch][0]:ST[k].n),w=Math.max(...L.map(s=>s.length))*11.4+22,h=L.length*21+9,py=roadY(row,x)-33-h,hh=py-y-34;
+ return`<g class="mp" ${shop?'':`data-s="${k}" tabindex="0" role="button" aria-label="${ST[k].n}"`}>${shop?'':`<title>${ST[k].d}</title>`}<rect x="${x-92}" y="${y+30}" width="184" height="${py+h-y-26}" fill="transparent"/><ellipse class="pad" cx="${x}" cy="${py-4}" rx="82" ry="15"/>${shop?`<g transform="translate(${x} ${py-4}) scale(.95)">${shopArt}</g>`:`<svg x="${x-80}" y="${y+34}" width="160" height="${hh}" viewBox="${k=='maden'?'195 190 560 170':'180 0 540 360'}" stroke="${INK}" stroke-width="8" stroke-linejoin="round" preserveAspectRatio="xMidYMax meet">${k=='maden'?rock(300,350,100,'#c9703f')+'</g>'+rock(500,354,90,'#2f9d72')+'</g>'+rock(665,350,72,'#9b3f34')+'</g>':SM[k]()}</svg>`}<rect class="plate" x="${x-w/2}" y="${py}" width="${w}" height="${h}" rx="7"/>${L.map((s,i)=>`<text class="pt" x="${x}" y="${py+21+i*21}">${s}</text>`).join('')}${badge?`<g class="bdg"><circle cx="${x+64}" cy="${y+52}" r="17"/><text x="${x+64}" y="${y+59}">${badge}</text></g>`:''}</g>`}
+function mapSvg(done,at,col){
+ const [r,x]=POS[at],ext=isExt();MB=r>3?MBX:0;
+ return`<svg class="map" viewBox="0 ${MY+MB-MH/2} ${MW} ${MH}" preserveAspectRatio="xMidYMid meet" style="--batch:${col};--shop:${SHOP[ord(G.id).ch][2]};--trk:${SV.up.altin?'#f0c22e':'#e4502b'};--cab:${SV.up.altin?'#fbe48a':'#f2bf3b'}">${mapBg(ext)}<path class="trail" d=""/>${Object.keys(POS).filter(k=>ext||POS[k][0]<4).map(k=>mapPin(k,done[k])).join('')}<g class="truck" transform="translate(${x} ${roadY(r,x)+5})"><g class="tf" transform="scale(.84)"><g>${truckArt}</g></g></g></svg>`}
+const MBX=318;
+function pan(svg,to){const a=MB,t0=performance.now();cancelAnimationFrame(raf);const f=n=>{const q=calm()?1:Math.min(1,Math.max(0,(n-t0)/450));MB=a+(to-a)*(1-(1-q)*(1-q));cam(svg,0,MW/2,MY);if(q<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* görünüm kutusu: k=0 tüm harita, k=1 noktaya yakın */
+function cam(svg,k,x,y){const w=MW-(MW-760)*k,h=w*MH/MW,cx=MW/2+(x-MW/2)*k,cy=MY+MB+(y-70-MY-MB)*k;svg.setAttribute('viewBox',`${cx-w/2} ${cy-h/2} ${w} ${h}`)}
+/* kamyonu sürer; bitince fn. Sürerken tıklarsan yolu atlar. */
+function drive(svg,a,b,fn,zoom=1){
+ const P=routePts(a,b),D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+ const tot=D[D.length-1],T=calm()||!tot?1:Math.min(2300,750+tot*.95)*(SV.up.kamyon?.5:1),tr=$('.truck',svg),tf=$('.tf',svg),t0=performance.now();let i=1,skip=0,flip=1,pu=0;
+ $('.trail',svg).setAttribute('d',tot?pd(P):'');tr.parentNode.append(tr);tr.classList.add('go');svg.addEventListener('pointerdown',()=>skip=1);
+ const step=n=>{let q=skip?1:Math.min(1,Math.max(0,(n-t0)/T));const e=q<.5?2*q*q:1-2*(1-q)*(1-q),d=e*tot;while(i<P.length-1&&D[i]<d)i++;const s=P[i-1]||P[0],z=P[i]||P[0],f=D[i]>D[i-1]?(d-D[i-1])/(D[i]-D[i-1]):1,x=s[0]+(z[0]-s[0])*f,y=s[1]+(z[1]-s[1])*f;
+  if(Math.abs(z[0]-s[0])>4)flip=z[0]<s[0]?-1:1;tr.setAttribute('transform',`translate(${x} ${y+5})`);tf.setAttribute('transform',`scale(${flip*.84} .84)`);
+  if(zoom)cam(svg,Math.sin(Math.min(1,q*1.6)*Math.PI/2)*.92,x,y);if(n-pu>150&&q<1){pu=n;beep(62+Math.random()*10,.14,'sawtooth',.025)}
+  if(q<1)raf=requestAnimationFrame(step);else{tr.classList.remove('go');fn()}};
+ raf=requestAnimationFrame(step)}
+function zoomOut(svg,at){const [r,x]=POS[at];MB=r>3?MBX:0;if(calm())return cam(svg,0,x,0);const y=roadY(r,x),t0=performance.now();cam(svg,.92,x,y);const f=n=>{const q=Math.min(1,Math.max(0,(n-t0)/650));cam(svg,.92*(1-q)*(1-q),x,y);if(q<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+/* ================= OYUN ================= */
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],main=$('#main');
+const KEY='dokumhane1';let SV={money:0,done:{},seen:{},st:{},snd:1,cur:null,own:[],up:{},shops:null};
+try{SV=Object.assign(SV,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(!SV.shops)SV.shops=['dokme',...new Set(OR.filter(o=>o.ch!='dokme'&&(SV.done[o.id]||SV.cur&&SV.cur.id==o.id)).map(o=>o.ch))];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(SV))}catch(e){}};
+let G=null,LOCK=0,keyH=null,raf=0,off=[];
+const ord=id=>OR.find(o=>o.id==id),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const num=x=>String(x).replace('.',','),tl=x=>x.toLocaleString('tr-TR')+' ₺';
+/* ses */
+let AC;const beep=(f,d=.12,t='square',v=.05,to)=>{if(!SV.snd)return;try{AC=AC||new(window.AudioContext||webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=t;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(AC.destination);o.start();o.stop(n+d)}catch(e){}};
+const sfx={ok(){beep(520,.1,'triangle',.12);setTimeout(()=>beep(780,.18,'triangle',.12),90)},no(){beep(180,.25,'sawtooth',.06,90)},tap(){beep(300,.05,'triangle',.08)},cash(){[660,880,1320].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle',.1),i*80))},ham(){beep(120,.18,'square',.14,50);beep(1900,.12,'triangle',.05,900)}};
+const toast=(t,g)=>{const d=document.createElement('div');d.className='toast'+(g?' g':'');d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),1150)};
+/* istatistik */
+const RANK=[[0,'Çırak'],[9,'Kalfa'],[25,'Usta'],[45,'Başusta'],[66,'Metalurji mühendisi'],[88,'Dünya ustası']];
+const stars=()=>Object.values(SV.done).reduce((a,b)=>a+b,0),rank=()=>RANK.filter(x=>stars()>=x[0]).pop()[1];
+function rec(id,n,ok,why){if(G.log[id])return;G.log[id]={n,ok,why};const s=SV.st[id]=SV.st[id]||{n,r:0,w:0};s.n=n;ok?s.r++:s.w++;if(ok&&s.w>0&&s.r%2==0)s.w--}
+const hit=n=>{if(SV.up.sabir)n=Math.max(1,Math.round(n*.7));G.sat=Math.max(10,G.sat-n);toast('Memnuniyet −'+n);sfx.no();const b=$('.sat i');if(b){b.style.width=G.sat+'%';$('.sat span').textContent=G.sat}const s=$('.scene');if(s){s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}};
+function top(){$('#top').innerHTML=`<button class="logo" id="home">Dökümhane</button>${G&&G.exam?`<span class="stat">Final provası ${G.qi+1}/${G.q.length}</span>`:G&&G.q.length>1?`<span class="stat">Vardiya ${G.qi+1}/${G.q.length}</span>`:''}<span class="stat rank">${rank()} · ★ ${stars()}/${OR.length*3}</span><span class="stat money">${tl(SV.money)}</span><button class="btn y s" id="bk">Defter</button><button class="btn w s" id="sn" aria-pressed="${!!SV.snd}">Ses ${SV.snd?'açık':'kapalı'}</button>`;
+ $('#home').onclick=()=>{menu()};$('#bk').onclick=()=>G&&G.exam?toast('Provada defter kapalı'):book(G?ord(G.id).ch:'dokme');$('#sn').onclick=()=>{SV.snd=SV.snd?0:1;save();top()}}
+function clean(){cancelAnimationFrame(raf);keyH=null;off.forEach(f=>f());off=[];LOCK=0}
+/* menü */
+function menu(){clean();G=null;top();
+ const weak=Object.entries(SV.st).filter(([k,s])=>s.w>0&&s.w>=s.r).sort((a,b)=>(b[1].w-b[1].r)-(a[1].w-a[1].r)).slice(0,5),cur=SV.cur;
+ const nxt=OR.find(o=>isOpen(o.ch)&&!SV.done[o.id])||OR.find(o=>isOpen(o.ch));
+ main.innerHTML=`<div class="menu scroll"><section class="hero"><div><h1>Müşteri kapıda, ocak yanıyor.</h1><p>Siparişi al, malzemeyi seç, cevheri doğadan topla. Ayrıştır, ergit, şekillendir ve teslim et. İlk karşılaştığın konuyu usta anlatır, sonrakinde senden bekler. Kazandığın parayla yeni dükkânlar aç.</p></div><div class="acts">${cur?`<button class="btn" id="cont">Devam et: ${ord(cur.id).n}</button>`:`<button class="btn" id="cont">Sıradaki müşteri: ${nxt.n}</button>`}<button class="btn y" id="exam">Final provası (5 sipariş)</button><button class="btn w" id="ups">Geliştirmeler</button></div></section>
+ ${weak.length?`<section class="weak"><h2>En çok takıldıkların</h2><ul>${weak.map(([k,s])=>`<li><span><b>${s.n}</b></span><button class="btn w s" data-c="${k}">Çalış</button></li>`).join('')}</ul></section>`:''}
+ ${ownBox()}${CH.map(([id,n,d,x],i)=>`${x&&!CH[i-1][3]?'<div class="extra"><h2>Final dışı: dünyadan yöntemler</h2><p>Bunlar ders notunda yok. Final provasında çıkmaz, merak ettikçe oyna.</p></div>':''}<section class="shelf ${isOpen(id)?'':'shut'}">${shopHead(id,n,d)}<div class="plank">${OR.filter(o=>o.ch==id).map(o=>`<button class="item ${SV.done[o.id]?'':'new'}" data-o="${o.id}" ${isOpen(id)?'':'disabled'}>${prod(o.id)}${o.n}<small>${SV.done[o.id]?'★'.repeat(SV.done[o.id])+'☆'.repeat(3-SV.done[o.id]):isOpen(id)?'henüz yapılmadı':'kilitli'}</small></button>`).join('')}</div></section>`).join('')}</div>`;
+ $('#cont').onclick=()=>cur?resume():start([nxt.id]);$('#exam').onclick=()=>start(examPick(),1);
+ $$('[data-o]').forEach(b=>b.onclick=()=>start([b.dataset.o]));$$('[data-ch]').forEach(b=>b.onclick=()=>start(OR.filter(o=>o.ch==b.dataset.ch).map(o=>o.id)));
+ $('#own').onclick=()=>ownDlg();$('#ups').onclick=upDlg;$$('[data-buy]').forEach(b=>b.onclick=()=>buyShop(b.dataset.buy));
+ $$('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c,qi=qs().findIndex((q,i)=>qkey(i)==k);if(qi>=0)return start([shuf(OR.filter(o=>o.ch==qs()[qi][0]))[0].id],0,qi);
+  const c=OR.filter(o=>k=='mal:'+o.m||o.steps.some((s,i)=>k==route(o,i)||s.tasks.some(t=>t.c==k)));start([(c[0]||OR[0]).id])})}
+const route=(o,i)=>'yol:'+(i?o.steps[i-1].out.split(' (')[0]:'basla')+'>'+o.steps[i].st;
+function examPick(){const w=o=>{const ks=['mal:'+o.m,...o.steps.flatMap(s=>s.tasks.map(t=>t.c).filter(Boolean))];return ks.reduce((a,k)=>{const s=SV.st[k];return a+(s?(s.w+.3)/(s.r+1):.6)},0)/ks.length+Math.random()*.25};
+ const chs=shuf(CH.filter(c=>!c[3]).map(c=>c[0])).slice(0,5);return chs.map(c=>OR.filter(o=>o.ch==c).sort((a,b)=>w(b)-w(a))[0].id)}
+function start(q,exam=0,fq=-1){G={q,qi:0,exam,ex:[0,0],fq};newOrder()}
+function newOrder(){const id=G.q[G.qi];Object.assign(G,{id,i:-1,t:0,sat:100,log:{},wr:0,pos:'dukkan',view:'shop',seed:OR.findIndex(o=>o.id==id)+1,help:0});keep();shop()}
+const keep=()=>{SV.cur=G?JSON.parse(JSON.stringify(G)):null;save()};
+function resume(){G=SV.cur;const o=ord(G.id);if(G.i<0)return shop();if(G.i>=o.steps.length)return deliver();G.view=='station'?station():floor()}
+/* yardımcılar */
+const qty=o=>o.tq||num(o.t)+' ton';
+const slip=()=>{const o=ord(G.id),s=o.steps[G.i-1],cur=s?[s.out,s.col]:[o.start||'Henüz yok','#93a7aa'];return`<aside class="slip"><div class="paper">${prod(o.id)}<h3>${o.n}</h3><p><b>${qty(o)}</b></p><p>${MATS[o.m][0]}</p><ul>${o.spec.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="mat">Elindeki malzeme<b><i class="chip" style="background:${cur[1]}"></i>${cur[0]}</b></div><div class="sat">Memnuniyet: <span>${G.sat}</span><div class="bar"><i style="width:${G.sat}%"></i></div></div><ol class="track">${o.steps.slice(0,G.i).map(s=>`<li>${ST[s.st].n}</li>`).join('')}</ol></aside>`};
+const talk=(h,cls='')=>{const t=$('.talk');t.className='talk '+cls;$('div',t).innerHTML=h;const c=$('.ctl');if(c)c.scrollTop=0};
+const talkBox=h=>`<div class="talk" aria-live="polite">${usta()}<div>${h}</div></div>`;
+function digits(sel){keyH=e=>{const n=+e.key;if(n>0){const b=$$(sel)[n-1];if(b&&!b.classList.contains('bad')&&!b.classList.contains('used'))b.click()}}}
+const next=(box,fn,l='Devam')=>{LOCK=1;keyH=null;box.innerHTML=`<button class="btn" id="nx">${l}</button>`;const b=$('#nx');b.onclick=()=>{LOCK=0;sfx.tap();fn()};b.focus({preventScroll:true})};
+const teach=(id,tip)=>!G.exam&&!SV.seen[id]?`<span class="who">Usta:</span> ${tip}`:null;
+/* dükkân */
+function shop(){clean();top();G.view='shop';const o=ord(G.id),id='mal:'+o.m;
+ main.innerHTML=`${shopTop(o.ch)}<div class="cust">${deco()}<div class="pp">${person(G.seed,G.sat)}</div><div class="say">${o.say}</div></div><div class="desk"><div class="act"><button class="btn" id="take">Siparişi al</button></div></div></div>`;
+ const b=$('#take');b.focus();b.onclick=()=>{sfx.tap();const fresh=teach(id,`Aklında tut: <b>${MATS[o.m][0]}</b> ${MATS[o.m][1]}.`);
+  $('.desk').innerHTML=talkBox(fresh||'<span class="who">Usta:</span> Müşteriyi dinledin. Ona ne üreteceğiz?')+`<div class="q"><span>İş emrine hangi malzemeyi yazıyorsun?</span></div><div class="opts act">${shuf([o.m,...o.x]).map((m,i)=>`<button class="opt" data-m="${m}"><kbd>${i+1}</kbd>${MATS[m][0]}</button>`).join('')}</div>`;
+  digits('.opt');$$('.opt').forEach(b=>b.onclick=()=>{if(LOCK)return;const m=b.dataset.m,ok=m==o.m;rec(id,'Malzeme seçimi: '+MATS[o.m][0],ok,`${MATS[o.m][0]} ${MATS[o.m][1]}.`);
+   if(ok){SV.seen[id]=1;b.classList.add('good');sfx.ok();talk(`<b>Doğru.</b> ${MATS[m][0]} ${MATS[m][1]}.`,'ok');next($('.act'),()=>{G.i=0;G.t=0;G.wr=0;floor()},'Kamyona bin')}
+   else{b.classList.add('bad');hit(10);talk(`${MATS[m][0]} ${MATS[m][1]}. Müşterinin istediği bu değil.`,'no')}})}}
+/* harita */
+const mapState=o=>{const done={};o.steps.slice(0,G.i).forEach((s,i)=>done[s.st]=(done[s.st]?done[s.st]+',':'')+(i+1));const pv=o.steps[G.i-1];return[done,G.pos||(pv?pv.st:'dukkan'),pv?pv.col:'#66716f']};
+function floor(){clean();G.view='floor';keep();top();const o=ord(G.id),s=o.steps[G.i],id=route(o,G.i),[done,at0,col]=mapState(o);let bad=0,at=at0;
+ main.innerHTML=slip()+`<div class="work"><div class="floor">${mapSvg(done,at,col)}<h2 class="sign">Kamyonu nereye sürüyorsun?</h2><button class="btn y s mh" id="help">${askLbl()}</button>${isExt()?'<button class="btn w s pn" id="pan"></button>':''}</div>${talkBox(teach(id,s.go)||(G.i?`<span class="who">Usta:</span> Kamyonda ${o.steps[G.i-1].out} var. Sırada neresi var?`:'<span class="who">Usta:</span> İş emri hazır, kamyon boş. Nereden başlıyoruz?'))}</div>`;
+ const svg=$('.map');zoomOut(svg,at);
+ const pb=$('#pan'),lab=()=>{if(pb)pb.textContent=MB>MBX/2?'↑ Ana karaya bak':'↓ Dünya adasına bak'};lab();if(pb){pb.onclick=()=>{if(LOCK)return;const to=MB>MBX/2?0:MBX;pan(svg,to);pb.textContent=to?'↑ Ana karaya bak':'↓ Dünya adasına bak'};svg.onwheel=e=>{if(LOCK)return;e.preventDefault();cancelAnimationFrame(raf);MB=Math.max(0,Math.min(MBX,MB+e.deltaY*.6));cam(svg,0,MW/2,MY);lab()}}
+ const mark=()=>{$(`.mp[data-s=${s.st}]`).classList.add('hint');if(pb){const to=POS[s.st][0]>3?MBX:POS[s.st][0]<2?0:MB;if(to!=MB){pan(svg,to);pb.textContent=to?'↑ Ana karaya bak':'↓ Dünya adasına bak'}}};
+ $('#help').onclick=()=>{if(LOCK)return;rec(id,rn(o),false,s.go);askCost();G.help++;talk(`<span class="who">Usta:</span> ${s.go}`);mark();$('#help').disabled=true};
+ const go=e=>{const k=e.dataset.s;if(LOCK||e.classList.contains('bad'))return;const ok=k==s.st;LOCK=1;cancelAnimationFrame(raf);rec(id,rn(o),ok,s.go);sfx.tap();talk(`<span class="who">Usta:</span> ${ST[k].n} yönüne gidiyoruz.`);
+  drive(svg,at,k,()=>{LOCK=0;at=G.pos=k;
+   if(ok){SV.seen[id]=1;G.t=0;G.wr=0;sfx.ok();return station()}
+   e.classList.add('bad');hit(bad?5:10);bad++;keep();const m=G.i?o.steps[G.i-1].out:(o.start||'');zoomOut(svg,k);lab();talk(`<b>${ST[k].n}:</b> ${ST[k].d} ${m?`Kamyonda “${m}” var, buranın sırası değil.`:'Kamyon daha boş.'}${bad>1?' '+s.go:''}`,'no');if(bad>1)mark()})};
+ $$('.mp[data-s]').forEach(e=>e.onclick=()=>go(e));keyH=e=>{const m=document.activeElement;if((e.key=='Enter'||e.key==' ')&&m&&m.matches&&m.matches('.mp[data-s]')){e.preventDefault();go(m)}}}
+/* ürünü dükkâna götür */
+function goHome(){clean();G.view='home';keep();top();const o=ord(G.id),[done,,col]=mapState(o),at=o.steps[o.steps.length-1].st;
+ main.innerHTML=slip()+`<div class="work"><div class="floor">${mapSvg(done,at,col)}<h2 class="sign">Teslimata gidiyoruz</h2></div>${talkBox(`<span class="who">Usta:</span> ${o.n} kamyonda. Müşteri dükkânda bekliyor.`)}</div>`;
+ LOCK=1;drive($('.map'),at,'dukkan',()=>{LOCK=0;deliver()})}
+const rn=o=>'Sıradaki işlem: '+ST[o.steps[G.i].st].n;
+/* istasyon */
+const HOT={dri:900,kavurma:950,kroll:850,var:1750,basinc:700,hassas:1500,konvertor:1300,anotf:1200,pota:1620,vakum:1620,kum:1400,surekli:1500,yuksek:1550,atom:1600,debind:600,izabe:1250};
+const LQ={rafine:'#3f9fd0',kazanim:'#3f9fd0',tuz:'#ffb75a',flotasyon:'#8a8f86',emdir:'#d9a521',karistir:'#9aa3a5',sx:'#d9b95a'};
+function setHot(T){const o=ord(G.id),e=$('.scene');e.style.setProperty('--hot',(o.ch=='alum'||o.ag)&&['kum','surekli','basinc','ergit'].includes(o.steps[G.i].st)?'#e6eced':heat(T))}
+function station(){clean();G.view='station';keep();top();const o=ord(G.id),s=o.steps[G.i];
+ main.innerHTML=slip()+`<div class="work"><div class="scene"><div class="sign">${ST[s.st].n}</div>${scene(s.st,isExt())}</div>${talkBox('')}<div class="ctl"></div></div>`;
+ const e=$('.scene'),pv=o.steps[G.i-1];e.style.setProperty('--batch',pv?pv.col:s.col);e.style.setProperty('--liq',LQ[s.st]||s.col);e.style.setProperty('--fill',s.st=='maden'||s.st=='kum'?0:.82);
+ const pt=[...s.tasks.slice(0,G.t)].reverse().find(t=>t.k=='temp');setHot(pt?(pt.lo+pt.hi)/2:HOT[s.st]||20);task()}
+function task(){const o=ord(G.id),s=o.steps[G.i],t=s.tasks[G.t];G.wr=0;LOCK=0;keyH=null;keep();
+ talk(t.c?(teach(t.c,t.tip)||'<span class="who">Usta:</span> Bunu daha önce yaptık. Göster kendini.'):'<span class="who">Usta:</span> Elin titremesin.');
+ const c=$('.ctl');c.innerHTML=`<div class="q"><span>${t.q||(t.k=='ore'?'Hangi cevheri kazıyorsun? Kayaya tıkla.':'')}</span>${t.c?`<button class="btn y s" id="help">${askLbl()}</button>`:''}</div><div class="act"></div>`;
+ if(t.c)$('#help').onclick=()=>{rec(t.c,t.n,false,t.why);askCost();G.help++;talk(`<span class="who">Usta:</span> ${t.tip}`);$('#help').disabled=true};
+ K[t.k](t,$('.act',c),s,o)}
+function win(t,box){if(t.c){rec(t.c,t.n,true,t.why);SV.seen[t.c]=1}sfx.ok();const h=$('#help');if(h)h.remove();talk('<b>Oldu.</b> '+t.why,'ok');if(t.fx)fx(t.fx);
+ next(box,()=>{const o=ord(G.id),s=o.steps[G.i];if(++G.t<s.tasks.length)return task();G.i++;G.t=0;G.pos=s.st;keep();G.i>=o.steps.length?goHome():floor()})}
+function lose(t,msg,n=10){if(t.c)rec(t.c,t.n,false,t.why);G.wr++;hit(G.wr>1?Math.min(n,5):n);talk(msg+(G.wr>1&&t.tip?` <b>İpucu:</b> ${t.tip}`:''),'no')}
+function fx(k){const g=$('.fx');if(!g)return;let h='';for(let i=0;i<26;i++){const a=-Math.PI*Math.random(),d=60+Math.random()*150;h+=`<circle class="p" cx="${420+Math.random()*60}" cy="150" r="${k=='steam'?14:k=='bub'?7:4}" fill="${{spark:'#ffd24a',steam:'#eef5f5',bub:'#d8f1f5'}[k]}" stroke="none" style="--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;animation-delay:${Math.random()*.25}s"/>`}g.innerHTML=h}
+const run=v=>$('.scene').classList.toggle('run',v);
+const K={
+ pick(t,b){const os=shuf(t.opts);b.innerHTML=`<div class="opts">${os.map((x,i)=>`<button class="opt"><kbd>${i+1}</kbd><span>${x[0]}</span></button>`).join('')}</div>`;digits('.opt');
+  $$('.opt',b).forEach((e,i)=>e.onclick=()=>{if(LOCK)return;if(os[i]===t.opts[0])return win(t,b);e.classList.add('bad');lose(t,os[i][1]);if(G.wr>1)$$('.opt',b)[os.indexOf(t.opts[0])].classList.add('hint')})},
+ micro(t,b){const os=shuf(['lamel','sementit','kure','rozet']);b.innerHTML=`<div class="opts">${os.map((x,i)=>`<button class="opt m" aria-label="Görüntü ${i+1}"><kbd>${i+1}</kbd>${mikro(x,G.seed+i)}</button>`).join('')}</div>`;digits('.opt');
+  const N={lamel:'Bu lamel grafit: gri dökme demir.',sementit:'Bu sementit ağı: beyaz dökme demir.',kure:'Bu küre grafit: küresel dökme demir.',rozet:'Bu rozet grafit: temperli dökme demir.'};
+  $$('.opt',b).forEach((e,i)=>e.onclick=()=>{if(LOCK)return;if(os[i]==t.a)return win(t,b);e.classList.add('bad');lose(t,N[os[i]])})},
+ temp(t,b){let v=20;b.innerHTML=`<div class="row"><output class="read">20 °C</output><button class="btn w s" data-d="-10" aria-label="10 derece azalt">−10</button><input class="heat" type="range" min="20" max="${t.max}" step="5" value="20" aria-label="Sıcaklık"><button class="btn w s" data-d="10" aria-label="10 derece artır">+10</button><button class="btn" id="set">Bu sıcaklıkta tut</button></div>`;
+  const i=$('input',b),up=()=>{v=+i.value;$('.read',b).textContent=v+' °C';setHot(v)};i.oninput=up;$$('[data-d]',b).forEach(e=>e.onclick=()=>{i.value=+i.value+ +e.dataset.d;up()});up();
+  $('#set').onclick=()=>v<t.lo?lose(t,`${v} °C düşük kaldı.`,G.wr?5:8):v>t.hi?lose(t,`${v} °C fazla.`,G.wr?5:8):win(t,b)},
+ mix(t,b){b.innerHTML=`<div class="els">${t.els.map(([s,mn,mx,st])=>`<label class="el"><b>${s}</b><input type="range" min="${mn}" max="${mx}" step="${st}" value="${mn}"><output>%0</output></label>`).join('')}</div><button class="btn" id="set">Numune al</button>`;
+  const E=$$('.el',b);setHot(1500);E.forEach(e=>$('input',e).oninput=()=>{const x=$('input',e);$('output',e).textContent='%'+num(+(+x.value).toFixed(2));e.classList.remove('bad','good')});
+  $('#set').onclick=()=>{let f=null;t.els.forEach(([s,,,,lo,hi,no],i)=>{const v=+$('input',E[i]).value,ok=v>=lo-1e-6&&v<=hi+1e-6;E[i].classList.toggle('bad',!ok);E[i].classList.toggle('good',ok);if(!ok&&!f)f=`${s} %${num(v)}, ${v<lo?'az':'fazla'}. ${no}`});f?lose(t,f,8):win(t,b)}},
+ hold(t,b){let v=0,on=0,last=0;b.innerHTML=`<div class="row"><b>${t.label}</b><div class="gauge"><div class="zone" style="left:${t.lo}%;width:${t.hi-t.lo}%"></div><div class="v" style="width:0"></div></div><button class="btn" id="hb">${t.verb} (basılı tut)</button></div>`;
+  const sc=$('.scene'),bt=$('#hb'),up=()=>{$('.v',b).style.width=v+'%';if(t.pour)sc.style.setProperty('--fill',v/100);sc.style.setProperty('--ram',v/100)};
+  const loop=n=>{if(!on)return;const d=Math.min(50,n-last);last=n;v+=d*(.024+v*.00026);up();if(v>=100){v=100;stop();return}raf=requestAnimationFrame(loop)};
+  const go=()=>{if(on||LOCK)return;on=1;run(true);last=performance.now();raf=requestAnimationFrame(loop);beep(110,.25,'triangle',.08,170)};
+  const stop=()=>{if(!on)return;on=0;run(false);cancelAnimationFrame(raf);if(v>=t.lo&&v<=t.hi){win(t,b)}else if(v>t.hi){lose(t,t.pour?'Taştı! Kalıbı boşaltıp yeniden dök.':'Fazla kaçtı. Yenisini koyduk, tekrar dene.',3);v=0;up()}else talk('Az kaldı, basmaya devam et.')};
+  bt.onpointerdown=e=>{e.preventDefault();bt.focus();go()};const kd=e=>{if((e.code=='Space'||e.code=='Enter')&&!LOCK&&!$('.veil')){e.preventDefault();go()}},ku=e=>{if((e.code=='Space'||e.code=='Enter')&&on){e.preventDefault();stop()}};
+  const evs=[['pointerup',stop],['pointercancel',stop],['blur',stop],['keydown',kd],['keyup',ku]];evs.forEach(([n,f])=>addEventListener(n,f));off.push(()=>evs.forEach(([n,f])=>removeEventListener(n,f)));bt.focus({preventScroll:true})},
+ hammer(t,b){let n=0,x=0;b.innerHTML=`<div class="row"><b id="hn">0/4</b><div class="gauge"><div class="zone" style="left:41%;width:18%"></div><div class="nd"></div></div><button class="btn" id="hb">Vur</button></div>`;const t0=performance.now();setHot(1120);
+  const loop=()=>{x=50+50*Math.sin((performance.now()-t0)/620);const e=$('.nd',b);if(!e)return;e.style.left=x+'%';raf=requestAnimationFrame(loop)};loop();
+  const h=$('#hb');h.focus({preventScroll:true});h.onclick=()=>{if(LOCK)return;const s=$('.scene');s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit');sfx.ham();if(x>=40&&x<=60){n++;fx('spark');$('#hn').textContent=n+'/4';if(n>3){cancelAnimationFrame(raf);win(t,b)}}else{hit(2);talk('Iska. İbre yeşile girince vur.','no')}}},
+ slots(t,b){const val=[null,null,null];let a=0;const ch=shuf(t.chips);
+  const draw=(bad=[])=>{b.innerHTML=`<div class="slots">${t.slots.map((s,i)=>`<button class="slot ${i==a?'on':''} ${val[i]?'full':''} ${bad.includes(i)?'bad':''}"><small>${s[0]}</small><b>${val[i]||'boş'}</b></button>`).join('')}</div><div class="opts">${ch.map((c,i)=>`<button class="opt ${val.includes(c)?'used':''}"><kbd>${i+1}</kbd>${c}</button>`).join('')}</div>`;
+   $$('.slot',b).forEach((e,i)=>e.onclick=()=>{val[i]=null;a=i;draw()});$$('.opt',b).forEach((e,i)=>e.onclick=()=>{if(LOCK)return;sfx.tap();val[a]=ch[i];a=val.indexOf(null);draw();if(a<0)chk()});digits('.ctl .opt')};
+  const chk=()=>{const bad=t.slots.map((s,i)=>val[i]!=s[1]?i:-1).filter(i=>i>=0);if(!bad.length)return win(t,b);const w=bad.map(i=>`${t.slots[i][0]}: “${val[i]}” olmaz.`).join(' ');bad.forEach(i=>val[i]=null);a=bad[0];draw(bad);lose(t,w)};draw()},
+ order(t,b){let n=0;const os=shuf(t.seq);b.innerHTML=`<div class="opts">${os.map((x,i)=>`<button class="opt"><kbd>${i+1}</kbd><span>${x}</span></button>`).join('')}</div>`;digits('.opt');
+  $$('.opt',b).forEach((e,i)=>e.onclick=()=>{if(LOCK)return;if(os[i]==t.seq[n]){n++;sfx.tap();e.classList.add('good','used');$('kbd',e).textContent=n+'.';if(n==t.seq.length)win(t,b)}else lose(t,n?`“${t.seq[n-1]}” adımından sonra “${os[i]}” gelmez.`:`“${os[i]}” ilk adım değil.`,6)})},
+ ore(t,b,s,o){b.innerHTML='<p>Haritadaki kaynaklardan birini seç.</p>';const R=$$('.rock');keyH=e=>{if(e.key=='Enter'&&document.activeElement.dataset&&document.activeElement.dataset.ore)document.activeElement.dispatchEvent(new Event('click'))};
+  R.forEach(e=>e.onclick=()=>{if(LOCK||e.classList.contains('bad')||$('#set'))return;const k=e.dataset.ore;if(k!=t.a){e.classList.add('bad');return lose(t,`${ORES[k][0]}: ${ORES[k][3]}`)}
+   e.classList.add('good');sfx.ok();$('.scene').style.setProperty('--batch',ORES[k][2]);const need=Math.round(o.t*t.ratio*100)/100;let v=0;$('.q span').textContent=`${qty(o)} ürün için kaç ton ${ORES[k][0].toLowerCase()} kazacaksın?`;
+   talk(SV.seen['ton:'+t.a]||G.exam?'<span class="who">Usta:</span> Kamyonu doğru tonajda doldur.':`<span class="who">Usta:</span> ${t.calc}`);
+   b.innerHTML=`<div class="row"><output class="read">0 t</output>${[1,5,10,50].map(n=>`<button class="btn w s" data-n="${n}">+${n} t</button>`).join('')}<button class="btn w s" data-n="0">Boşalt</button><button class="btn" id="set">Kamyonu gönder</button></div>`;
+   $$('[data-n]',b).forEach(q=>q.onclick=()=>{v=+q.dataset.n?Math.min(999,v+ +q.dataset.n):0;sfx.tap();$('.read',b).textContent=v+' t';$('.scene').style.setProperty('--fill',Math.min(1.15,v/need))});
+   $('#set').onclick=()=>{if(Math.abs(v-need)<.01){SV.seen['ton:'+t.a]=1;win(t,b)}else lose({...t,c:0,tip:''},`${v} ton ${v<need?'yetmez':'fazla'}. ${t.calc}`,5)}})}
+};
+/* kendi soruların */
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const qs=()=>QS.concat(SV.own.map(o=>[o.ch,esc(o.q),esc(o.a),esc(o.b),esc(o.c),esc(o.w||o.a),o.id])),qkey=i=>i<QS.length?'soru:'+i:'ozel:'+SV.own[i-QS.length].id;
+const ownBox=()=>`<section class="ownb"><div><h2>Kendi soruların</h2><p>${SV.own.length?`${SV.own.length} sorun var. Müşteriler teslimatta bunları soracak.`:'Hocanın sorduğu ya da unuttuğun bir şeyi yaz, müşteriler teslimatta sana sorsun.'}</p></div><button class="btn y" id="own">Soru ekle</button></section>`;
+function ownDlg(){const v=document.createElement('div');v.className='veil';document.body.append(v);let ch='dokme';
+ const close=()=>{v.remove();menu()};
+ const draw=()=>{v.innerHTML=`<div class="card" role="dialog" aria-label="Kendi soruların"><h2>Soru ekle</h2><form id="of"><label>Konu<select name="ch">${CH.map(c=>`<option value="${c[0]}" ${c[0]==ch?'selected':''}>${c[1]}</option>`).join('')}</select></label><label>Soru<input name="q" required maxlength="160" placeholder="Örnek: Tandişin görevi ne?"></label><label>Doğru cevap<input name="a" required maxlength="80"></label><div class="two"><label>Yanlış cevap 1<input name="b" required maxlength="80"></label><label>Yanlış cevap 2<input name="c" required maxlength="80"></label></div><label>Açıklama (istersen)<input name="w" maxlength="240"></label><p class="err" role="alert"></p><div class="row"><button class="btn">Kaydet</button><button class="btn w" type="button" id="oc">Kapat</button></div></form>${SV.own.length?`<h3>Eklediklerin</h3><ul class="miss">${SV.own.map(o=>`<li class="ow"><span><b>${esc(o.q)}</b>${esc(o.a)}</span><button class="btn w s" data-del="${o.id}">Sil</button></li>`).join('')}</ul>`:''}</div>`;
+  const f=$('#of');$('[name=q]',f).focus();$('#oc').onclick=close;
+  f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries([...new FormData(f)].map(([k,x])=>[k,x.trim()]));const er=$('.err',f);if(!d.q||!d.a||!d.b||!d.c)return er.textContent='Soru, doğru cevap ve iki yanlış cevap boş kalamaz.';if(new Set([d.a,d.b,d.c].map(x=>x.toLocaleLowerCase('tr'))).size<3)return er.textContent='Üç cevap birbirinden farklı olmalı.';ch=d.ch;SV.own.push({...d,id:Date.now().toString(36)});save();toast('Soru eklendi',1);draw()};
+  $$('[data-del]',v).forEach(b=>b.onclick=()=>{SV.own=SV.own.filter(o=>o.id!=b.dataset.del);delete SV.st['ozel:'+b.dataset.del];save();draw()})};
+ v.close=close;draw()}
+/* teslim */
+function pickQ(ch){if(G.fq>=0){const q=G.fq;G.fq=-1;return q}const w=i=>{const s=SV.st[qkey(i)];return(s?(s.w*2+.2)/(s.r+1):i<QS.length?1.5:3)+Math.random()*.4};return qs().map((q,i)=>i).filter(i=>qs()[i][0]==ch).sort((a,b)=>w(b)-w(a))[0]}
+function deliver(){clean();G.view='deliver';keep();top();const o=ord(G.id),qi=pickQ(o.ch),q=qs()[qi],id=qkey(qi),os=shuf([q[2],q[3],q[4]]);
+ main.innerHTML=`${shopTop(o.ch)}<div class="cust">${deco()}<div class="pp">${person(G.seed,G.sat)}</div><div class="say">${prod(o.id)}${G.sat>=90?'Tam istediğim gibi olmuş.':G.sat>=65?'Biraz uzun sürdü ama eline sağlık.':'Bitmesine şaşırdım. Neyse, alıyorum.'} Bir şey merak ettim: <b>${q[1]}</b></div></div><div class="desk">${talkBox('<span class="who">Usta:</span> Müşteriye düzgün cevap ver, bahşiş bırakır.')}<div class="opts act">${os.map((x,i)=>`<button class="opt"><kbd>${i+1}</kbd>${x}</button>`).join('')}</div></div></div>`;
+ digits('.opt');$$('.opt').forEach((b,i)=>b.onclick=()=>{if(LOCK)return;const ok=os[i]==q[2];rec(id,'Müşteri sorusu: '+q[1],ok,q[5]);b.classList.add(ok?'good':'bad');ok?sfx.ok():sfx.no();talk(`<b>${ok?'Doğru.':'Hayır, doğrusu: '+q[2]+'.'}</b> ${q[5]}`,ok?'ok':'no');next($('.act'),()=>result(ok),'Parayı al')})}
+function result(tip){const o=ord(G.id),n=G.sat>=90?3:G.sat>=65?2:1,pay=Math.round(o.pay*G.sat/1000)*10,tp=tip?150:0,bon=SV.up.tabela?Math.round(pay*.02)*10:0,rent=(SV.shops.length-(isOpen(o.ch)?1:0))*RENT,L=Object.values(G.log),good=L.filter(x=>x.ok).length,miss=L.filter(x=>!x.ok);
+ SV.money+=pay+tp+bon+rent;const can=CH.filter(c=>!isOpen(c[0])&&SHOP[c[0]][1]<=SV.money);SV.done[o.id]=Math.max(SV.done[o.id]||0,n);G.ex[0]+=good;G.ex[1]+=L.length;const last=G.qi>=G.q.length-1,ex=G.exam&&last,score=Math.round(G.ex[0]/G.ex[1]*100);
+ if(last)SV.cur=null;else{G.qi++;const k=G.q[G.qi];SV.cur={...JSON.parse(JSON.stringify(G)),id:k,i:-1,t:0,sat:100,log:{},wr:0,pos:'dukkan',seed:OR.findIndex(x=>x.id==k)+1};G.qi--}save();top();sfx.cash();
+ const v=document.createElement('div');v.className='veil';v.innerHTML=`<div class="card" role="dialog" aria-label="Sipariş sonucu"><div class="big">${prod(o.id)}<div><h2>${ex?`Prova notun: ${score}/100`:o.n+' teslim edildi'}</h2><div class="stars" aria-label="${n} yıldız">${'★'.repeat(n)+'☆'.repeat(3-n)}</div></div></div><dl><dt>Ödeme</dt><dd>${tl(pay)}</dd><dt>Bahşiş</dt><dd>${tl(tp)}</dd>${bon?`<dt>Işıklı tabela primi</dt><dd>${tl(bon)}</dd>`:''}${rent>0?`<dt>Diğer şubelerin geliri</dt><dd>${tl(rent)}</dd>`:''}<dt><b>Kasa</b></dt><dd>${tl(SV.money)}</dd><dt>İlk denemede doğru</dt><dd>${good}/${L.length}</dd></dl>${can.length?`<p class="can">Yeni dükkân açacak paran var: ${can.map(c=>SHOP[c[0]][0]).join(', ')}.</p>`:''}${miss.length?`<h3>Bu siparişte takıldıkların</h3><ul class="miss">${miss.map(m=>`<li><b>${m.n}</b>${m.why}</li>`).join('')}</ul>`:'<p><b>Hiç takılmadan bitirdin.</b></p>'}<div class="row"><button class="btn" id="go">${last?'Dükkâna dön':'Sıradaki müşteri'}</button>${last&&!G.exam?`<button class="btn w" id="ag">Aynısını tekrar yap</button>`:''}</div></div>`;
+ document.body.append(v);$('#go').focus();$('#go').onclick=()=>{v.remove();if(last)menu();else{G.qi++;newOrder()}};if($('#ag'))$('#ag').onclick=()=>{v.remove();start([o.id])}}
+/* defter */
+function book(ch){if($('.veil'))return;const v=document.createElement('div');v.className='veil';document.body.append(v);const close=()=>{v.remove();$('#bk').focus()};
+ const d=k=>{v.innerHTML=`<div class="card book" role="dialog" aria-label="Defter"><div class="tabs">${CH.map(([id,n])=>`<button class="${id==k?'on':''}" data-k="${id}">${n}</button>`).join('')}<button class="btn s" id="cl">Kapat</button></div><div class="page">${BOOK[k]}</div></div>`;$$('[data-k]',v).forEach(b=>b.onclick=()=>d(b.dataset.k));$('#cl').onclick=close};d(ch);$('#cl').focus();v.onclick=e=>{if(e.target==v)close()}}
+addEventListener('keydown',e=>{if(e.key=='Escape'&&$('.book')){$('.veil').remove();return}if(e.key=='Escape'&&$('.veil')&&$('.veil').close){$('.veil').close();return}if(e.metaKey||e.ctrlKey||$('.veil'))return;if(keyH)keyH(e)});
+menu();
+})()</script></body></html>
